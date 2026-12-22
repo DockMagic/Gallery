@@ -1,0 +1,11 @@
+{
+ "slug": "frosted-lab",
+ "name": "Clean Room",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 2,
+ "summary": "Clean Room gives your Dock the look of a bright laboratory bench, with white pads, fine measuring marks and a single teal accent.",
+ "style": "White enamel, pale grey grid, teal accent ticks",
+ "animation": "A thin teal scan line passes every few seconds and hover draws calipers.",
+ "permissions": []
+}

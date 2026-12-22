@@ -1,0 +1,23 @@
+{
+ "slug": "cosmos-wire",
+ "name": "Cosmos Wire",
+ "kind": "widget",
+ "category": "News",
+ "complexity": 2,
+ "summary": "Catch up on space news from a tiny teletype in your Dock.",
+ "style": "teletype paper roll",
+ "animation": "Unread headlines type out once while the paper roll feeds upward with a small jolt.",
+ "permissions": [
+  "network:api.spaceflightnewsapi.net",
+  "links:arstechnica.com",
+  "links:europeanspaceflight.com",
+  "links:science.nasa.gov",
+  "links:spaceflightnow.com",
+  "links:spacenews.com",
+  "links:spacepolicyonline.com",
+  "links:www.esa.int",
+  "links:www.nasa.gov",
+  "links:www.nasaspaceflight.com",
+  "links:www.spacescout.info"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "meeting-cost-stopwatch",
+ "name": "Meeting Meter",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 2,
+ "summary": "Watch the cost of a meeting add up on a little black taxi meter.",
+ "style": "Taxi fare meter, amber LED",
+ "animation": "Digits roll like a fare meter while the clock runs.",
+ "permissions": []
+}

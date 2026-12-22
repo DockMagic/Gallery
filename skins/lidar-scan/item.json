@@ -1,0 +1,11 @@
+{
+ "slug": "lidar-scan",
+ "name": "Point Cloud",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 3,
+ "summary": "Tiny dots trace rolling hills that rise to meet your pointer.",
+ "style": "Black, depth-coloured points, perspective wireless landscape",
+ "animation": "The point terrain drifts and hovering raises a small peak under the tile.",
+ "permissions": []
+}

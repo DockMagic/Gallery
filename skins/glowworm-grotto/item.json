@@ -1,0 +1,11 @@
+{
+ "slug": "glowworm-grotto",
+ "name": "Glowworm Grotto",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 4,
+ "summary": "Blue-green lights hang from fine silk threads and shimmer in a still pool beneath your Dock.",
+ "style": "bioluminescent dark cave",
+ "animation": "Dots breathe out of phase; hover triggers a falling drop and ring.",
+ "permissions": []
+}

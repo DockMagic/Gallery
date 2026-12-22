@@ -1,0 +1,11 @@
+{
+ "slug": "moon-phase-calendar",
+ "name": "Moon Ledger",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 3,
+ "summary": "Follow the Moon through the month in grainy black and white, with a touch of safelight red.",
+ "style": "Silver gelatin darkroom photo",
+ "animation": "The terminator shadow sweeps smoothly as you move through days.",
+ "permissions": []
+}

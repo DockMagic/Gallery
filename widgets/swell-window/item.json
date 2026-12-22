@@ -1,0 +1,15 @@
+{
+ "slug": "swell-window",
+ "name": "Swell Window",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 4,
+ "summary": "Watch an indigo wave roll across your Dock and find a morning or afternoon that suits your surfing.",
+ "style": "indigo woodblock print",
+ "animation": "Layered wave curls roll with parallax, speed and height tied to swell period.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:marine-api.open-meteo.com",
+  "network:api.open-meteo.com"
+ ]
+}

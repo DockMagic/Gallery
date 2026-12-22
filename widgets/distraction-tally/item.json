@@ -1,0 +1,11 @@
+{
+ "slug": "distraction-tally",
+ "name": "Urge Counter",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 1,
+ "summary": "Tap a steel clicker whenever your attention drifts and see what pulls you away most often.",
+ "style": "Clicker counter in brushed steel",
+ "animation": "The thumb button depresses and number wheels advance.",
+ "permissions": []
+}

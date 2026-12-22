@@ -1,0 +1,11 @@
+{
+ "slug": "flow-timer-candle",
+ "name": "Candle Focus",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 3,
+ "summary": "Light a cream candle and watch it burn down as you focus on one task.",
+ "style": "Warm chiaroscuro still life",
+ "animation": "The flame flickers and wax drips as the candle shortens.",
+ "permissions": []
+}

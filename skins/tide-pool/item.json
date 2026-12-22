@@ -1,0 +1,11 @@
+{
+ "slug": "tide-pool",
+ "name": "Tide Pool",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 5,
+ "summary": "Look down into a rocky tide pool where sunlight drifts over pebbles and anemones respond to your pointer.",
+ "style": "top-down aquatic naturalism",
+ "animation": "Caustics wobble slowly, ripples spread on hover, anemones unfurl.",
+ "permissions": []
+}

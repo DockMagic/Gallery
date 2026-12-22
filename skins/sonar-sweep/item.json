@@ -1,0 +1,11 @@
+{
+ "slug": "sonar-sweep",
+ "name": "Sonar Sweep",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 3,
+ "summary": "A soft beam circles a midnight teal Dock like a sonar scope on a quiet night watch.",
+ "style": "Teal-black, concentric arcs, bearing ticks, soft blips",
+ "animation": "A sweep arc rotates lazily and leaves fading blips; hover pings a ring.",
+ "permissions": []
+}

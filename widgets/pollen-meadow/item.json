@@ -1,0 +1,14 @@
+{
+ "slug": "pollen-meadow",
+ "name": "Pollen Meadow",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 3,
+ "summary": "A tiny watercolour meadow shows which pollen is highest in your European city today.",
+ "style": "watercolour botanical plate",
+ "animation": "Stems sway and release drifting pollen puffs on high days, resting still on low days.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:air-quality-api.open-meteo.com"
+ ]
+}

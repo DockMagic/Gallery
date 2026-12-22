@@ -1,0 +1,11 @@
+{
+ "slug": "river-delta",
+ "name": "Braided River",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 3,
+ "summary": "Turquoise and jade channels wind between pale silt and deep green sandbars, like a river seen from above.",
+ "style": "aerial cartographic nature, light",
+ "animation": "Flow lines drift along channels and quicken near the hovered island.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "canyon-strata",
+ "name": "Canyon Strata",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 1,
+ "summary": "Warm light drifts across a slot canyon wall carved into flowing bands of sandstone.",
+ "style": "smooth sandstone curves",
+ "animation": "Light direction eases slowly across the layers.",
+ "permissions": []
+}

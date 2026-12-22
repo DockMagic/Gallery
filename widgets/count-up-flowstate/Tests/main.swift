@@ -1,0 +1,37 @@
+import Foundation
+var cal = Calendar(identifier:.gregorian)
+cal.timeZone = TimeZone(secondsFromGMT:25200)!
+let midnight = Date(timeIntervalSince1970:86400-25200)
+var book = Ledger(label:"  Study  ")
+book.progress = 0
+book.finish(0, at:midnight)
+expect(book.entries.isEmpty,"ignore zero")
+book.finish(1801, at:midnight)
+expectEqual(book.credit,360.2)
+expectEqual(book.entries.first?.label,"Study")
+book.finish(5,at:midnight)
+expectEqual(book.entries.count,1)
+expectEqual(book.today(midnight.addingTimeInterval(-1),calendar:cal).count,0)
+expectEqual(book.today(midnight.addingTimeInterval(86399),calendar:cal).count,1)
+expectEqual(book.today(midnight.addingTimeInterval(86400),calendar:cal).count,0)
+book.rest = midnight
+let copy = try! Ledger.parse(book.encode())
+expect(copy.resting(midnight.addingTimeInterval(360)),"fractional credit")
+expect(!copy.resting(midnight.addingTimeInterval(361)),"expired")
+expectEqual(copy.entries.first?.seconds,1801)
+book.progress = 15.7
+let restored = try! Ledger.parse(book.encode())
+expectEqual(restored.progress,15.7)
+expect((try? Ledger.parse("{")) == nil,"invalid JSON")
+book.credit = -1
+let bad = try! book.encode()
+expect((try? Ledger.parse(bad)) == nil,"reject negative")
+expectEqual(clockText(0),"00:00")
+expectEqual(clockText(3599.9),"59:59")
+expectEqual(clockText(3600),"1:00:00")
+expectEqual(clockText(90061),"25:01:01")
+expectEqual(lap(0),0)
+expectEqual(lap(1800),1)
+expectEqual(lap(3600),1)
+expectEqual(lap(4500),0.5)
+expect(lap(1801)<0.001,"new circle")

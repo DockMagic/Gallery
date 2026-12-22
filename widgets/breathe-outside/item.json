@@ -1,0 +1,14 @@
+{
+ "slug": "breathe-outside",
+ "name": "Breathe Outside",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 3,
+ "summary": "Check your city’s air before a run and find the cleanest two hours ahead.",
+ "style": "specimen jar on a lab shelf",
+ "animation": "Particles drift with soft Brownian motion whose density follows the reading, then settle.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:air-quality-api.open-meteo.com"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "slug": "daily-plate",
+ "name": "Daily Plate",
+ "kind": "widget",
+ "category": "News",
+ "complexity": 2,
+ "summary": "Hang a new picture on your Dock each day and explore the past week in a miniature gallery.",
+ "style": "museum gallery frame",
+ "animation": "Picture develops from blank paper and drifts in a slow pan while viewed.",
+ "permissions": [
+  "network:en.wikipedia.org",
+  "network:upload.wikimedia.org",
+  "links:commons.wikimedia.org",
+  "links:en.wikipedia.org"
+ ]
+}

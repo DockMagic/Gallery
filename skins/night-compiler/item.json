@@ -1,0 +1,11 @@
+{
+ "slug": "night-compiler",
+ "name": "Night Compiler",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 1,
+ "summary": "A soft charcoal Dock with the quiet rhythm of a code editor after dark.",
+ "style": "Soft charcoal, gutter numbers, rounded colour dashes",
+ "animation": "A caret blinks softly at the end of one line.",
+ "permissions": []
+}

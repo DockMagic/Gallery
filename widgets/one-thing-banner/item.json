@@ -1,0 +1,11 @@
+{
+ "slug": "one-thing-banner",
+ "name": "One Thing",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 1,
+ "summary": "Keep your most important task in sight on a little cardboard sign hanging from your Dock.",
+ "style": "Hand-painted protest sign",
+ "animation": "The sign swings on its string when changed and on hover.",
+ "permissions": []
+}

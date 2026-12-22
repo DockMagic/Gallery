@@ -1,0 +1,11 @@
+{
+ "slug": "focus-dice-picker",
+ "name": "Task Dice",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 3,
+ "summary": "Roll an ivory die to pick your next task and give it 15 minutes of focus.",
+ "style": "Green felt table with ivory dice",
+ "animation": "A 3D die tumbles, bounces and lands on the chosen task.",
+ "permissions": []
+}

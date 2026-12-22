@@ -1,0 +1,11 @@
+{
+ "slug": "basalt-columns",
+ "name": "Basalt Columns",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 3,
+ "summary": "A charcoal and slate shoreline gives each Dock tile its own cluster of hexagonal stepping stones.",
+ "style": "isometric stone segments",
+ "animation": "Columns lift on hover and a surf line washes past periodically.",
+ "permissions": []
+}

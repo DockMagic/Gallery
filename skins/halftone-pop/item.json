@@ -1,0 +1,11 @@
+{
+ "slug": "halftone-pop",
+ "name": "Halftone Pop",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 2,
+ "summary": "Sunny yellow, cyan and magenta dots turn your Dock into a comic strip.",
+ "style": "Bright yellow, cyan dots, black outlines, speech-burst hover",
+ "animation": "Halftone dots breathe slowly; hover pops a spiky burst behind the tile.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "station-pass",
+ "name": "Station Tracker",
+ "kind": "widget",
+ "category": "Sky",
+ "complexity": 4,
+ "summary": "Follow the International Space Station on a glowing green globe and celebrate when it passes near home.",
+ "style": "green vector monitor",
+ "animation": "Globe rotates with momentum on drag and the station leaves a decaying phosphor trail.",
+ "permissions": [
+  "network:api.wheretheiss.at"
+ ]
+}

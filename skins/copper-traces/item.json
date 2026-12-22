@@ -1,0 +1,11 @@
+{
+ "slug": "copper-traces",
+ "name": "Copper Traces",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 4,
+ "summary": "A creamy circuit board turns each Dock tile into a chip with gold pins and a warm pulse of light.",
+ "style": "Cream solder mask, copper paths, gold pads, 45-degree routing",
+ "animation": "Small pulses travel traces; hovering sends a burst from the edge connector to that tile.",
+ "permissions": []
+}

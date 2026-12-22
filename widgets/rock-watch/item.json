@@ -1,0 +1,13 @@
+{
+ "slug": "rock-watch",
+ "name": "Rock Watch",
+ "kind": "widget",
+ "category": "Sky",
+ "complexity": 3,
+ "summary": "Count down to the next asteroid flyby in a black-and-white star atlas.",
+ "style": "engraved star atlas",
+ "animation": "Irregular rocks tumble at different rates and glide to their distance positions.",
+ "permissions": [
+  "network:ssd-api.jpl.nasa.gov"
+ ]
+}

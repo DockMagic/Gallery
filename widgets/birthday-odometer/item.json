@@ -1,0 +1,11 @@
+{
+ "slug": "birthday-odometer",
+ "name": "Life Odometer",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 1,
+ "summary": "Watch the days since your birthday add up on a chrome-trimmed dashboard counter.",
+ "style": "Vintage car odometer",
+ "animation": "Odometer wheels roll continuously on the last digit.",
+ "permissions": []
+}

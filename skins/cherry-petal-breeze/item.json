@@ -1,0 +1,11 @@
+{
+ "slug": "cherry-petal-breeze",
+ "name": "Petal Breeze",
+ "kind": "skin",
+ "category": "Seasons",
+ "complexity": 5,
+ "summary": "A few pink petals drift across a cream and blush Dock beneath flowering cherry branches.",
+ "style": "airy spring, ends framed by branches",
+ "animation": "Petals drift in front; hover creates a swirl and branch bounce.",
+ "permissions": []
+}

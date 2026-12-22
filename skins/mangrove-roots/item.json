@@ -1,0 +1,11 @@
+{
+ "slug": "mangrove-roots",
+ "name": "Mangrove Shallows",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 3,
+ "summary": "A leafy mangrove shore brings warm jade water, golden sand and tiny coral crabs to your Dock.",
+ "style": "tropical estuary illustration",
+ "animation": "Ripples appear occasionally; a crab scuttles on hover.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "break-bingo-walk",
+ "name": "Stretch Trail",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 2,
+ "summary": "Turn each work interval into a mountain hike with a stretch waiting at camp.",
+ "style": "Flat vintage hiking poster",
+ "animation": "A tiny hiker climbs as you work and camps at break time.",
+ "permissions": [
+  "notifications"
+ ]
+}

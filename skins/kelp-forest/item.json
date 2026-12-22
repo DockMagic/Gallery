@@ -1,0 +1,11 @@
+{
+ "slug": "kelp-forest",
+ "name": "Kelp Forest",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 4,
+ "summary": "Golden-olive kelp sways in deep green-blue water as tiny silver fish slip between the fronds.",
+ "style": "layered underwater parallax",
+ "animation": "Layered kelp sways, fish pass occasionally, hover parts fronds and releases bubbles.",
+ "permissions": []
+}

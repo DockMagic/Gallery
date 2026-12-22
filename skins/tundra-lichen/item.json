@@ -1,0 +1,11 @@
+{
+ "slug": "tundra-lichen",
+ "name": "Tundra Lichen",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 1,
+ "summary": "Round patches of sage green, pale yellow and rust orange settle on cool grey granite.",
+ "style": "matte field-study texture",
+ "animation": "Still, except lichen halos easing out on hover.",
+ "permissions": []
+}

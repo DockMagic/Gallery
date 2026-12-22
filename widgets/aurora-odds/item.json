@@ -1,0 +1,14 @@
+{
+ "slug": "aurora-odds",
+ "name": "Aurora Odds",
+ "kind": "widget",
+ "category": "Sky",
+ "complexity": 3,
+ "summary": "A tiny night sky shows when the northern lights might be worth a trip outside.",
+ "style": "glassy aurora gradients",
+ "animation": "Layered translucent curtains undulate slowly, their height and hue driven by the Kp value.",
+ "permissions": [
+  "network:services.swpc.noaa.gov",
+  "notifications"
+ ]
+}

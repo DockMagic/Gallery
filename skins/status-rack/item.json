@@ -1,0 +1,11 @@
+{
+ "slug": "status-rack",
+ "name": "Server Rack",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 3,
+ "summary": "Turn your Dock into a miniature server rack with graphite panels and softly flickering green and blue lights.",
+ "style": "Graphite blades, perforated vents, ear screws, green and blue LEDs",
+ "animation": "LEDs flicker gently at random and the hovered unit's LED bar fills.",
+ "permissions": []
+}

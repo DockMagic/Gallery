@@ -1,0 +1,11 @@
+{
+ "slug": "flight-deck",
+ "name": "Flight Deck",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 5,
+ "summary": "Turn your Dock into the brushed charcoal instrument panel of an imaginary aircraft on a night flight.",
+ "style": "Charcoal riveted panel, amber and green lamps, recessed instrument bays",
+ "animation": "Status lamps change in slow sequences and the hovered bay lights with an amber flood.",
+ "permissions": []
+}

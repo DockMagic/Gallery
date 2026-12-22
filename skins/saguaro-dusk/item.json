@@ -1,0 +1,11 @@
+{
+ "slug": "saguaro-dusk",
+ "name": "Saguaro Dusk",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 2,
+ "summary": "A quiet desert sunset settles over your Dock, with one twinkling star and a campfire glow that follows your pointer.",
+ "style": "flat layered poster sunset",
+ "animation": "A single star twinkles and the hover glow rises gently then settles.",
+ "permissions": []
+}

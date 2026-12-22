@@ -1,0 +1,15 @@
+{
+ "slug": "on-this-date",
+ "name": "On This Date",
+ "kind": "widget",
+ "category": "News",
+ "complexity": 2,
+ "summary": "Tear through history one page at a time with a warm, letterpress-style calendar for your Dock.",
+ "style": "letterpress tear-off calendar",
+ "animation": "The page rips along a jagged edge and tumbles off with gravity.",
+ "permissions": [
+  "network:en.wikipedia.org",
+  "network:upload.wikimedia.org",
+  "links:en.wikipedia.org"
+ ]
+}

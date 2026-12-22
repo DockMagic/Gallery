@@ -1,0 +1,11 @@
+{
+ "slug": "alpine-meadow",
+ "name": "Alpine Meadow",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 3,
+ "summary": "A sunny strip of wildflowers brings a light mountain breeze to your Dock.",
+ "style": "bright storybook naturalism",
+ "animation": "Grass sways; hover bends flowers and releases one butterfly.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "sand-hourglass",
+ "name": "Real Hourglass",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 4,
+ "summary": "Set a timer for 1 to 60 minutes and watch coloured sand collect in a glass hourglass against soft stone.",
+ "style": "Blown glass and golden sand, studio light",
+ "animation": "Grains fall and pile up, and the glass rotates when flipped.",
+ "permissions": [
+  "notifications"
+ ]
+}

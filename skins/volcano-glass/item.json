@@ -1,0 +1,11 @@
+{
+ "slug": "volcano-glass",
+ "name": "Obsidian Flow",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 2,
+ "summary": "Thin silver edges and faint olive glints trace shell-shaped fractures in glossy black volcanic glass.",
+ "style": "polished black mineral",
+ "animation": "A slow sheen passes rarely; fractures flash on hover.",
+ "permissions": []
+}

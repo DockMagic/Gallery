@@ -1,0 +1,11 @@
+{
+ "slug": "data-rain",
+ "name": "Signal Drizzle",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 3,
+ "summary": "Fine streams of teal dots and tiny dashes fall into violet across a deep indigo Dock.",
+ "style": "Indigo black, vertical dot streams in teal and violet, no letters",
+ "animation": "Short streams fall slowly, pooling into a ripple under the hovered tile.",
+ "permissions": []
+}

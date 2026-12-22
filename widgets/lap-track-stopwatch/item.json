@@ -1,0 +1,11 @@
+{
+ "slug": "lap-track-stopwatch",
+ "name": "Lap Track",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 3,
+ "summary": "Time your laps on a red clay track where every split leaves a white chalk mark.",
+ "style": "Athletics track, chalk lines on red clay",
+ "animation": "A runner dot circles the track once per minute and leaves lap marks.",
+ "permissions": []
+}

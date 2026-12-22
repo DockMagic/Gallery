@@ -1,0 +1,11 @@
+{
+ "slug": "salt-flat-mirror",
+ "name": "Salt Mirror",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 3,
+ "summary": "A rain-washed salt flat reflects a pink and powder-blue sky across your Dock.",
+ "style": "surreal pastel mirror landscape",
+ "animation": "Clouds and reflections drift; hover shivers the water briefly.",
+ "permissions": []
+}

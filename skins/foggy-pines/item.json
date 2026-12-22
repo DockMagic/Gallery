@@ -1,0 +1,11 @@
+{
+ "slug": "foggy-pines",
+ "name": "Foggy Pines",
+ "kind": "skin",
+ "category": "Seasons",
+ "complexity": 2,
+ "summary": "Four rows of pines fade into a white-grey morning sky as wisps of fog slip between them.",
+ "style": "muted atmospheric depth, light",
+ "animation": "Fog bands drift and clear around the pointer.",
+ "permissions": []
+}

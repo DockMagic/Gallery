@@ -1,0 +1,13 @@
+{
+ "slug": "time-block-ruler",
+ "name": "Block Ruler",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 5,
+ "summary": "Sketch your day in quarter-hour blocks on a vellum ruler with pencil lines and colored hatching.",
+ "style": "Draftsman's vellum and engineering pencil",
+ "animation": "Blocks snap into place and a cursor line slides along the ruler.",
+ "permissions": [
+  "notifications"
+ ]
+}

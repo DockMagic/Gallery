@@ -1,0 +1,14 @@
+{
+ "slug": "sun-shield",
+ "name": "Sun Shield",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 2,
+ "summary": "A vintage beach-poster sun shows the UV index in your city and helps you keep track of sunscreen.",
+ "style": "1950s seaside poster",
+ "animation": "Sun rays rotate slowly and lengthen with UV; the curve draws itself when the popup opens.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:api.open-meteo.com"
+ ]
+}

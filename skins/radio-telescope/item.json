@@ -1,0 +1,11 @@
+{
+ "slug": "radio-telescope",
+ "name": "Star Chart Array",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 4,
+ "summary": "Turn your Dock into a midnight-blue sky chart where tiny radio dishes listen beneath the stars.",
+ "style": "Midnight blue chart, curved declination lines, dish silhouettes, waveform",
+ "animation": "A signal trace scrolls along the edge and stars near the hovered tile get connected.",
+ "permissions": []
+}

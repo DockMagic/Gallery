@@ -1,0 +1,13 @@
+{
+ "slug": "multi-timer-rack",
+ "name": "Timer Rack",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 3,
+ "summary": "Run up to six named countdowns on an olive metal panel with needle gauges and snap switches.",
+ "style": "Industrial control panel with toggle switches",
+ "animation": "Needles sweep on each channel and finished ones blink a lamp.",
+ "permissions": [
+  "notifications"
+ ]
+}

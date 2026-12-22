@@ -1,0 +1,15 @@
+{
+ "slug": "city-postcards",
+ "name": "City Postcards",
+ "kind": "widget",
+ "category": "Places",
+ "complexity": 4,
+ "summary": "Keep an illustrated weather postcard for each city where your friends live.",
+ "style": "vintage travel postcards",
+ "animation": "Cards deal, tilt and flip in 3D while rain or snow particles fall across the skyline.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:api.open-meteo.com",
+  "links:open-meteo.com"
+ ]
+}

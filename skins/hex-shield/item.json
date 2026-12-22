@@ -1,0 +1,11 @@
+{
+ "slug": "hex-shield",
+ "name": "Hex Shield",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 4,
+ "summary": "A thin ice-blue glow traces a midnight-blue Dock that ripples wherever your pointer lands.",
+ "style": "Black-blue field, translucent hex lattice, edge glow",
+ "animation": "A slow shimmer crosses the lattice; hovering radiates a hex-by-hex wave.",
+ "permissions": []
+}

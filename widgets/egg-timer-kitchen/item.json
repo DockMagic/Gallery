@@ -1,0 +1,13 @@
+{
+ "slug": "egg-timer-kitchen",
+ "name": "Egg Timer",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 2,
+ "summary": "Wind a mint enamel egg for a kitchen countdown with a chrome dial, chunky numbers and a little bell.",
+ "style": "Cheerful retro kitchen enamel",
+ "animation": "The egg-shaped dial twists back as time runs, then wobbles.",
+ "permissions": [
+  "notifications"
+ ]
+}

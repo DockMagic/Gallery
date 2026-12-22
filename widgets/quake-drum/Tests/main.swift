@@ -1,0 +1,56 @@
+import Foundation
+let now = 1797955620.0
+func event(_ id:String,_ age:Double,_ m:Double) -> Quake {
+    Quake(id:id,place:"Erciş, Turkey",mag:m,depth:8.3,time:now-age)
+}
+let events = [event("a",0,5),event("b",86400,-0.1),event("c",86400.1,7),event("d",-1,4)]
+expectEqual(Filters().apply(events,now:now).map(\.id),["a","b"])
+let filters = Filters(minimum:5,query:"  ERCIS ")
+expectEqual(filters.apply(events,now:now).map(\.id),["a"])
+expect(Filters(query:"Japan").apply(events,now:now).isEmpty,"unmatched")
+expectEqual(events[0].clock.count,5)
+expectEqual(events[0].label,"M5.0")
+var record = Record()
+expect(record.replace(events,now:now) == nil,"first load")
+expect(record.replace([event("a",1,8)],now:now) == nil,"revision")
+expectEqual(record.replace(events+[event("e",77,6)],now:now),6)
+expect(record.replace(events,now:now) == nil,"no duplicates")
+expect(swing(0,6)>swing(0,2),"larger jump")
+expect(abs(swing(1.8,8))<0.01,"damped")
+expectEqual(swing(0,9),1)
+do {
+    let decoder = JSONDecoder(), encoder = JSONEncoder()
+    let restored = try decoder.decode(Filters.self,from:encoder.encode(filters))
+    expectEqual(restored.query,filters.query)
+    expectEqual(restored.minimum,5)
+    record.latest = events.first
+    let copy = try decoder.decode(Record.self,from:encoder.encode(record))
+    expectEqual(copy.latest,record.latest)
+    expectEqual(copy.day,events)
+    expectEqual(copy.dayStamp,now)
+    let data = Data(#"{"features":[{"properties":{"type":"earthquake","mag":null}},{"id":"bad","properties":{"mag":3,"type":"explosion","time":222},"geometry":{"coordinates":[0,1,10]}},{"id":"a","properties":{"type":"earthquake","mag":4,"time":1000},"geometry":{"coordinates":[0,1,5]}},{"id":"b","properties":{"type":"earthquake","mag":5,"time":2000},"geometry":{"coordinates":[0,1,7]}},{"id":"b","properties":{"type":"earthquake","mag":5,"time":2000},"geometry":{"coordinates":[0,1,7]}}]}"#.utf8)
+    let items = try Quake.parse(data)
+    expectEqual(items.map(\.id),["b","a"])
+    expectEqual(items.first?.time,2)
+    expectEqual(items.first?.depth,7)
+    expectEqual(items.first?.place,"Unknown location")
+    expect((try? Quake.parse(Data())) == nil,"invalid feed")
+} catch { expect(false,"Unexpected error \(error)") }
+
+var roll = DrumRoll()
+expectEqual(roll.advance(1),0)
+let original = roll.height(-0.32)
+roll.begin(6)
+expectEqual(roll.height(-0.32),original)
+let travel = DrumRoll.travel
+expectEqual(roll.advance(-1),0)
+expectEqual(roll.advance(DrumRoll.duration),travel)
+expectEqual(roll.advance(10),travel)
+expectEqual(roll.height(travel),0)
+expect(roll.advance(0.6) > roll.advance(0.3),"paper advances")
+expect(roll.advance(0.6)-roll.advance(0.3) < roll.advance(0.3),"slows down")
+let mark = roll.height(roll.advance(0.2))
+expect(abs(mark - swing(0.2,6)*0.4)<1e-10,"ink follows nib")
+roll.begin(3)
+expect(abs(roll.height(roll.advance(0.2)-travel)-mark)<1e-10,"retains previous stroke")
+expectEqual(roll.origin,travel.truncatingRemainder(dividingBy:DrumRoll.pitch))

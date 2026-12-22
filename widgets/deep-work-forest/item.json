@@ -1,0 +1,13 @@
+{
+ "slug": "deep-work-forest",
+ "name": "Focus Terrarium",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 4,
+ "summary": "Grow a watercolor plant in a glass jar with each 25- or 50-minute focus session.",
+ "style": "Glass terrarium, soft botanical watercolor",
+ "animation": "A plant unfurls leaf by leaf and fireflies drift in breaks.",
+ "permissions": [
+  "notifications"
+ ]
+}

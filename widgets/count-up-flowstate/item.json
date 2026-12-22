@@ -1,0 +1,11 @@
+{
+ "slug": "count-up-flowstate",
+ "name": "Flow Counter",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 2,
+ "summary": "Focus for as long as you like, then take a break worth one fifth of the time you spent.",
+ "style": "Minimal Japanese sumi ink circle",
+ "animation": "An ink brush circle is painted slowly as you work.",
+ "permissions": []
+}

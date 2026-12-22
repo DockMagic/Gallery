@@ -1,0 +1,11 @@
+{
+ "slug": "orbit-world-clock",
+ "name": "Orbit Cities",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 4,
+ "summary": "Compare local times and plan a meeting on a brass 24-hour dial around a polar globe.",
+ "style": "Celestial astrolabe in brass and navy",
+ "animation": "City markers orbit a globe and a day-night shadow sweeps across.",
+ "permissions": []
+}

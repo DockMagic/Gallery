@@ -1,0 +1,14 @@
+{
+ "slug": "liftoff-board",
+ "name": "Liftoff Board",
+ "kind": "widget",
+ "category": "Sky",
+ "complexity": 4,
+ "summary": "Follow the next rocket launch on a miniature 1960s mission control console.",
+ "style": "1960s mission control console",
+ "animation": "Split-flap countdown digits flip and exhaust particles lift the rocket at T-zero.",
+ "permissions": [
+  "network:ll.thespacedevs.com",
+  "notifications"
+ ]
+}

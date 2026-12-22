@@ -1,0 +1,11 @@
+{
+ "slug": "glass-hologram",
+ "name": "Projector Deck",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 4,
+ "summary": "A slim cyan slit projects a cone of light behind each tile on a floating bar of smoked glass.",
+ "style": "Black glass, emitter slit, translucent cones, floating floor grid",
+ "animation": "Cones shimmer softly and the hovered tile's projection brightens and rotates a ring.",
+ "permissions": []
+}

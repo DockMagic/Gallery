@@ -1,0 +1,14 @@
+{
+ "slug": "layer-coach",
+ "name": "Layer Coach",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 2,
+ "summary": "A little paper figure shows you what to wear for the weather in your city.",
+ "style": "cut-paper collage",
+ "animation": "Clothing pieces drop and flap onto the figure like glued paper, with soft offset shadows.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:api.open-meteo.com"
+ ]
+}

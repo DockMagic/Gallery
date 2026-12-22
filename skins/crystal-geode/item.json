@@ -1,0 +1,11 @@
+{
+ "slug": "crystal-geode",
+ "name": "Crystal Geode",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 4,
+ "summary": "A cracked grey-brown stone opens around your Dock to reveal rows of violet and lilac crystals.",
+ "style": "jewel-cave mineral, irregular silhouette",
+ "animation": "Crystals glint in sequence and flare with sparkles on hover.",
+ "permissions": []
+}

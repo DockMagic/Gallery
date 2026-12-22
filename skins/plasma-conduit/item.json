@@ -1,0 +1,11 @@
+{
+ "slug": "plasma-conduit",
+ "name": "Plasma Conduit",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 3,
+ "summary": "A glass tube of blue and magenta plasma wraps dark gunmetal panels in the soft light of a sci-fi engine room.",
+ "style": "Gunmetal hull, glass tube with magenta-blue plasma, couplings",
+ "animation": "Plasma flows slowly inside the tube and branches up to the hovered tile.",
+ "permissions": []
+}

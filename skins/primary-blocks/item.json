@@ -1,0 +1,11 @@
+{
+ "slug": "primary-blocks",
+ "name": "Primary Blocks",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 2,
+ "summary": "A De Stijl-inspired Dock frames each Widget in white and tucks bright primary colours into the gaps.",
+ "style": "Off-white rectangles, thick black rules, flat primaries",
+ "animation": "Colour blocks in the gaps swap places rarely; hover slides a primary bar in.",
+ "permissions": []
+}

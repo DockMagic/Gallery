@@ -1,0 +1,11 @@
+{
+ "slug": "dot-orchard",
+ "name": "Dot Meadow",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 4,
+ "summary": "Thousands of tiny dots paint a sunny field and sky on cream canvas, changing colour with your local clock.",
+ "style": "Cream canvas, dabs of peach, lilac, sage, sky; broken colour",
+ "animation": "Dabs shimmer and the light shifts from dawn to dusk with the clock.",
+ "permissions": []
+}

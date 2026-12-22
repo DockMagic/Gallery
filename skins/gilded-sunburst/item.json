@@ -1,0 +1,11 @@
+{
+ "slug": "gilded-sunburst",
+ "name": "Gilded Sunburst",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 3,
+ "summary": "Fine champagne-gold lines and folding sunbursts give your Dock the look of a 1920s Art Deco theatre.",
+ "style": "Black, champagne gold linework, sunburst fans, ziggurat corners",
+ "animation": "A slow glint travels the gold lines and hovering opens a fan behind the tile.",
+ "permissions": []
+}

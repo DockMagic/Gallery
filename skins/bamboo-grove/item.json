@@ -1,0 +1,11 @@
+{
+ "slug": "bamboo-grove",
+ "name": "Bamboo Grove",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 4,
+ "summary": "Pale mist settles between rows of green bamboo as a single leaf spins down through the grove.",
+ "style": "misty layered green",
+ "animation": "Mist drifts, stalks lean, single leaves fall occasionally.",
+ "permissions": []
+}

@@ -1,0 +1,15 @@
+{
+ "slug": "this-day-weather",
+ "name": "Then and Now",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 4,
+ "summary": "See how today’s forecast high in your city compares with the same date over the past 40 years.",
+ "style": "gallery climate-stripes data art",
+ "animation": "Year stripes cascade in with a staggered wipe and the chosen year lifts forward.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:archive-api.open-meteo.com",
+  "network:api.open-meteo.com"
+ ]
+}

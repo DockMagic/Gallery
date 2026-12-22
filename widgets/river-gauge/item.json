@@ -1,0 +1,14 @@
+{
+ "slug": "river-gauge",
+ "name": "River Gauge",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 3,
+ "summary": "Watch daily river flow near a town with a painted survey post and a four-week flow chart.",
+ "style": "hydrographic survey drawing",
+ "animation": "Water surface laps with a slow sine wave and rises to the new level with inertia.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:flood-api.open-meteo.com"
+ ]
+}

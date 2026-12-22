@@ -1,0 +1,14 @@
+{
+ "slug": "quake-drum",
+ "name": "Quake Drum",
+ "kind": "widget",
+ "category": "Sky",
+ "complexity": 3,
+ "summary": "A pocket seismograph draws the last day of earthquakes in black ink on cream paper.",
+ "style": "brass seismograph and chart paper",
+ "animation": "Needle jitters with damped oscillation sized to magnitude while the paper scrolls, then rests.",
+ "permissions": [
+  "network:earthquake.usgs.gov",
+  "links:earthquake.usgs.gov"
+ ]
+}
