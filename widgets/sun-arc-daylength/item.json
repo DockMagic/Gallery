@@ -1,0 +1,11 @@
+{
+ "slug": "sun-arc-daylength",
+ "name": "Waking Sun",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 3,
+ "summary": "Watch the sun cross your own waking day and see how much time you have left.",
+ "style": "Gradient sky with thin ink horizon",
+ "animation": "The sun glides along its arc while the sky colour shifts.",
+ "permissions": []
+}

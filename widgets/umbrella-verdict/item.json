@@ -1,0 +1,14 @@
+{
+ "slug": "umbrella-verdict",
+ "name": "Umbrella Verdict",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 1,
+ "summary": "One glance tells you whether to pack an umbrella for the next twelve hours.",
+ "style": "risograph two-colour print",
+ "animation": "Umbrella pops open with a springy overshoot and a few raindrops bounce off the canopy, then settles.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:api.open-meteo.com"
+ ]
+}

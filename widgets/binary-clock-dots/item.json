@@ -1,0 +1,11 @@
+{
+ "slug": "binary-clock-dots",
+ "name": "Binary Dots",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 1,
+ "summary": "Read local time in deep blue and amber glass marbles set into a warm wooden board.",
+ "style": "Wooden board with glass marbles",
+ "animation": "Marbles roll into and out of their holes when digits change.",
+ "permissions": []
+}

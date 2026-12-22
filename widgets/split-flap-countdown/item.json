@@ -1,0 +1,11 @@
+{
+ "slug": "split-flap-countdown",
+ "name": "Flap Countdown",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 4,
+ "summary": "Count down to holidays, launches and other big days on a split-flap departures board.",
+ "style": "Airport split-flap board, charcoal and cream",
+ "animation": "Flaps flip through characters before settling on the new value.",
+ "permissions": []
+}

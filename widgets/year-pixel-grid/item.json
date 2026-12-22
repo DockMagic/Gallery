@@ -1,0 +1,11 @@
+{
+ "slug": "year-pixel-grid",
+ "name": "Year Pixels",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 2,
+ "summary": "Watch your year fill up one square at a time in offset red and blue ink on warm paper.",
+ "style": "Risograph print, two inks",
+ "animation": "Today's square pulses and new squares stamp in at midnight.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "glacier-crevasse",
+ "name": "Glacier Crevasse",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 3,
+ "summary": "A slice of glacier ice puts each Widget on a frosted blue slab with a crack that lights up under your pointer.",
+ "style": "faceted translucent ice",
+ "animation": "Occasional glints travel the edges and cracks light under the pointer.",
+ "permissions": []
+}

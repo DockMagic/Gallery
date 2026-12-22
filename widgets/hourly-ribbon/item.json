@@ -1,0 +1,14 @@
+{
+ "slug": "hourly-ribbon",
+ "name": "Hourly Ribbon",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 3,
+ "summary": "Follow the temperature through the next 24 hours on a soft silk ribbon that shifts from cool blue to warm coral.",
+ "style": "pastel silk on cream paper",
+ "animation": "Ribbon unrolls from left to right on open and ripples like fabric while being scrubbed.",
+ "permissions": [
+  "network:api.open-meteo.com",
+  "network:geocoding-api.open-meteo.com"
+ ]
+}

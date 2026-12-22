@@ -1,0 +1,11 @@
+{
+ "slug": "white-dune-ripples",
+ "name": "White Dune Ripples",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 2,
+ "summary": "Fine wind ripples and pale blue shadows bring the feel of white sand at midday to your Dock.",
+ "style": "high-key mineral minimal landscape",
+ "animation": "A thin sand veil crosses every few seconds; hover draws fading rings.",
+ "permissions": []
+}

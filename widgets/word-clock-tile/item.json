@@ -1,0 +1,11 @@
+{
+ "slug": "word-clock-tile",
+ "name": "Word Clock",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 1,
+ "summary": "Word Clock spells out local time in black ink on a square of warm white paper.",
+ "style": "Swiss letterpress grid on warm white",
+ "animation": "Words fade between states, letter by letter, as the minutes change.",
+ "permissions": []
+}

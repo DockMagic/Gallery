@@ -1,0 +1,11 @@
+{
+ "slug": "redwood-trunk",
+ "name": "Redwood Trunk",
+ "kind": "skin",
+ "category": "Nature",
+ "complexity": 3,
+ "summary": "Turn your Dock into a stretch of old redwood bark with sunlight filtering through the canopy.",
+ "style": "tactile forest realism, rust browns and moss",
+ "animation": "Light shafts slide slowly and motes drift inside the hover sunlight.",
+ "permissions": []
+}

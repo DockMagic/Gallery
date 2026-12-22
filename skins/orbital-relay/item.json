@@ -1,0 +1,11 @@
+{
+ "slug": "orbital-relay",
+ "name": "Orbital Relay",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 5,
+ "summary": "Watch two tiny satellites drift above a blue planet from the quiet of low orbit.",
+ "style": "Deep space, thin planet limb, three parallax star layers, hairline orbits",
+ "animation": "Satellites cross slowly and a downlink beam drops onto the hovered tile.",
+ "permissions": []
+}

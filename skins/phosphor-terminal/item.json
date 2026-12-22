@@ -1,0 +1,11 @@
+{
+ "slug": "phosphor-terminal",
+ "name": "Phosphor Terminal",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 2,
+ "summary": "Turn your Dock into a green-screen terminal with a soft central glow, fine scanlines and a blinking mint cursor.",
+ "style": "Near-black green CRT, fine scanlines, ASCII corner brackets",
+ "animation": "A block cursor blinks and a faint refresh band rolls down every few seconds.",
+ "permissions": []
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "wind-sock",
+ "name": "Wind Sock",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 2,
+ "summary": "Check the wind before a ride or flight with a striped windsock and a twelve-hour outlook.",
+ "style": "airfield manual illustration",
+ "animation": "Windsock segments wave with amplitude tied to gust speed and droop when calm.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:api.open-meteo.com"
+ ]
+}
