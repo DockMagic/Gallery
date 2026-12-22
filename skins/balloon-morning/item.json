@@ -1,0 +1,11 @@
+{
+ "slug": "balloon-morning",
+ "name": "Balloon Morning",
+ "kind": "skin",
+ "category": "Sky",
+ "complexity": 5,
+ "summary": "Striped hot air balloons drift above misty hills in a sunrise sky that turns rosy in the evening.",
+ "style": "layered parallax dawn sky, light",
+ "animation": "Balloons bob in depth layers; hover fires a burner and lifts one.",
+ "permissions": []
+}

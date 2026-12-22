@@ -1,0 +1,11 @@
+{
+ "slug": "hairline",
+ "name": "Hairline",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 1,
+ "summary": "A hair-thin white outline frames the Dock while your wallpaper shows through.",
+ "style": "See-through, one-point outline, no material",
+ "animation": "An underline grows from the centre of the hovered tile; a glint circles rarely.",
+ "permissions": []
+}

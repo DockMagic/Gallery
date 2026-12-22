@@ -1,0 +1,11 @@
+{
+ "slug": "glow-pegs",
+ "name": "Glow Pegs",
+ "kind": "skin",
+ "category": "Play",
+ "complexity": 2,
+ "summary": "A matte black pegboard lights up with pink hearts, gold stars and teal arrows.",
+ "style": "Matte black hole grid, translucent coloured pegs",
+ "animation": "Pegs light up one at a time into tiny shapes, hover rings the tile.",
+ "permissions": []
+}

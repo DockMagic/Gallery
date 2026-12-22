@@ -1,0 +1,11 @@
+{
+ "slug": "gallery-shelf",
+ "name": "Gallery Shelf",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 2,
+ "summary": "A thin white ledge and a soft spotlight turn your Dock into a miniature museum display.",
+ "style": "Transparent bar, single ledge, spotlights",
+ "animation": "A soft spotlight fades in above the hovered tile.",
+ "permissions": []
+}

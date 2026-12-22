@@ -1,0 +1,11 @@
+{
+ "slug": "season-wheel",
+ "name": "Season Wheel",
+ "kind": "widget",
+ "category": "Sky",
+ "complexity": 2,
+ "summary": "A painted wooden wheel follows the seasons and shows how much daylight the coming week will bring.",
+ "style": "folk-art painted wheel",
+ "animation": "Wheel eases to today's position and the tree drops or sprouts leaves.",
+ "permissions": []
+}

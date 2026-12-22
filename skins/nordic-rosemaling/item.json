@@ -1,0 +1,11 @@
+{
+ "slug": "nordic-rosemaling",
+ "name": "Rosemaling Chest",
+ "kind": "skin",
+ "category": "Crafts",
+ "complexity": 2,
+ "summary": "Give your Dock a rounded teal chest lid with folk flowers, riveted black iron straps and glimpses of bare wood.",
+ "style": "folk painted wood with iron corners",
+ "animation": "Brush curl paints on hover; slight varnish sheen.",
+ "permissions": []
+}

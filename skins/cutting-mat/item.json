@@ -1,0 +1,11 @@
+{
+ "slug": "cutting-mat",
+ "name": "Cutting Mat",
+ "kind": "skin",
+ "category": "Studio",
+ "complexity": 2,
+ "summary": "Turn your Dock into a deep teal craft mat with a fine white grid and a brushed steel ruler.",
+ "style": "Deep teal mat, white grid, angle lines, ruler edge",
+ "animation": "Hover lights the grid rows and columns crossing the tile.",
+ "permissions": []
+}

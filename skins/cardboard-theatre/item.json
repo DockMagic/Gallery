@@ -1,0 +1,11 @@
+{
+ "slug": "cardboard-theatre",
+ "name": "Paper Theatre",
+ "kind": "skin",
+ "category": "Play",
+ "complexity": 5,
+ "summary": "Red curtains frame a little paper castle, rolling hills and a sky that follows your local clock.",
+ "style": "Red curtains, painted flats in layers, footlights",
+ "animation": "Scenery layers slide gently, a spotlight follows hover, sky changes with time.",
+ "permissions": []
+}

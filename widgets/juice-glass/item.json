@@ -1,0 +1,14 @@
+{
+ "slug": "juice-glass",
+ "name": "Juice Glass",
+ "kind": "widget",
+ "category": "Glance",
+ "complexity": 1,
+ "summary": "Watch your battery rise and fall in a chilled glass of your favourite juice.",
+ "style": "glossy summer drink ad",
+ "animation": "Liquid sloshes on hover, pours while charging and condensation beads trickle.",
+ "permissions": [
+  "system.metrics",
+  "notifications"
+ ]
+}

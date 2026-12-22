@@ -1,0 +1,11 @@
+{
+ "slug": "sumi-ink",
+ "name": "Ink Wash",
+ "kind": "skin",
+ "category": "Crafts",
+ "complexity": 4,
+ "summary": "Soft grey mountains rise through mist on a strip of warm rice paper.",
+ "style": "brush and wash, light",
+ "animation": "Mist drifts; ink blooms and fades on hover.",
+ "permissions": []
+}

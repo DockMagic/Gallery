@@ -1,0 +1,11 @@
+{
+ "slug": "two-tone",
+ "name": "Split Tone",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 1,
+ "summary": "Warm bone white meets soft clay pink in a rounded Dock inspired by ceramic studio posters.",
+ "style": "Bone and soft clay halves divided by a crisp line",
+ "animation": "Hover shifts the dividing line subtly toward the tile.",
+ "permissions": []
+}

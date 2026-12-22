@@ -1,0 +1,11 @@
+{
+ "slug": "ukulele-strings",
+ "name": "Taut Strings",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 3,
+ "summary": "A pale spruce instrument face for your Dock, with four strings that quiver as your pointer passes.",
+ "style": "Light spruce wood, soundhole rosette, frets, six strings",
+ "animation": "Hovering plucks the strings so they vibrate and damp out.",
+ "permissions": []
+}

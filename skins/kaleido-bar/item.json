@@ -1,0 +1,11 @@
+{
+ "slug": "kaleido-bar",
+ "name": "Kaleidoscope",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 4,
+ "summary": "Little wheels of jewel-coloured glass turn between your Dock tiles and slowly come to rest.",
+ "style": "Dark tube, symmetric glass shards, saturated translucent colour",
+ "animation": "Kaleidoscope discs rotate and reshuffle; hovering blooms one behind the tile.",
+ "permissions": []
+}

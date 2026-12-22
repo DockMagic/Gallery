@@ -1,0 +1,11 @@
+{
+ "slug": "ferro-fluid",
+ "name": "Ferrofluid",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 5,
+ "summary": "Glossy black liquid creeps along a white tray and rises into a crown of spikes under your pointer.",
+ "style": "White lab tray, glossy black fluid, spikes, droplets",
+ "animation": "Fluid wobbles, droplets merge, and hovering pulls up a crown of spikes.",
+ "permissions": []
+}

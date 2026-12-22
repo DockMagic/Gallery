@@ -1,0 +1,11 @@
+{
+ "slug": "paint-palette",
+ "name": "Studio Palette",
+ "kind": "skin",
+ "category": "Studio",
+ "complexity": 3,
+ "summary": "Turn your Dock into a whitewashed painter’s table with glossy pools of colour and a pair of paintbrushes.",
+ "style": "Whitewashed wood, glossy paint dabs, brush handles",
+ "animation": "Paint dabs glisten; hover smears a stroke of colour under the tile.",
+ "permissions": []
+}

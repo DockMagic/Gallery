@@ -1,0 +1,13 @@
+{
+ "slug": "harmonograph",
+ "name": "Harmonograph",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 3,
+ "summary": "Two swinging pendulums guide a brass pen across textured cotton paper to draw looping ink patterns.",
+ "style": "fountain pen on cotton paper",
+ "animation": "Pen arm traces the decaying curve in real time, ink pooling where it slows.",
+ "permissions": [
+  "files.save"
+ ]
+}

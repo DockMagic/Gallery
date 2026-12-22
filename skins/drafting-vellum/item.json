@@ -1,0 +1,11 @@
+{
+ "slug": "drafting-vellum",
+ "name": "Drafting Vellum",
+ "kind": "skin",
+ "category": "Studio",
+ "complexity": 4,
+ "summary": "Your Dock becomes a sheet of milky tracing paper with fine graphite sketches and amber drafting tools in the margins.",
+ "style": "Translucent vellum, graphite lines, dimension marks, pale blue grid",
+ "animation": "Construction lines draw in; hovering dimensions the tile with real point values.",
+ "permissions": []
+}

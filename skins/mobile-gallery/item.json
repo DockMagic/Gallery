@@ -1,0 +1,11 @@
+{
+ "slug": "mobile-gallery",
+ "name": "Kinetic Mobile",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 5,
+ "summary": "Red, yellow, blue, and black discs and fins sway on thin black wires against a white gallery wall.",
+ "style": "White wall, black wires, primary discs and fins, soft shadows",
+ "animation": "Arms rotate and cast shadows that follow the time; hover sends a swing through.",
+ "permissions": []
+}

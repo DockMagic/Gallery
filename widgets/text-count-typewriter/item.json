@@ -1,0 +1,11 @@
+{
+ "slug": "text-count-typewriter",
+ "name": "Word Meter",
+ "kind": "widget",
+ "category": "Creator",
+ "complexity": 2,
+ "summary": "Write to a character limit with a little red typewriter that counts as you go.",
+ "style": "Red typewriter with paper",
+ "animation": "Keys strike and the carriage bell dings at your target.",
+ "permissions": []
+}
