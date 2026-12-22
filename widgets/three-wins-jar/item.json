@@ -1,0 +1,11 @@
+{
+ "slug": "three-wins-jar",
+ "name": "Win Jar",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 2,
+ "summary": "Turn each small win into a folded paper star and shake the jar to revisit a good moment.",
+ "style": "Mason jar with folded paper stars",
+ "animation": "Paper stars tumble into the jar and pile up with physics.",
+ "permissions": []
+}

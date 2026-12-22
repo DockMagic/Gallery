@@ -1,0 +1,11 @@
+{
+ "slug": "mountain-village-snow",
+ "name": "Chalet Snow",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 3,
+ "summary": "A tiny mountain village lights up along your Dock as soft snow falls at blue hour.",
+ "style": "blue-hour alpine village",
+ "animation": "Snow falls, smoke drifts, hover slides snow off a roof.",
+ "permissions": []
+}

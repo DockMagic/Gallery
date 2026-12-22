@@ -1,0 +1,11 @@
+{
+ "slug": "conveyor-chef",
+ "name": "Conveyor Chef",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 4,
+ "summary": "Run a tiny sushi counter and fill as many orders as you can in 90 seconds.",
+ "style": "glossy toy plastic",
+ "animation": "Belt items roll with squash-and-stretch and served plates hop off with sparkles.",
+ "permissions": []
+}

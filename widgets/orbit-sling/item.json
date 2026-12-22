@@ -1,0 +1,11 @@
+{
+ "slug": "orbit-sling",
+ "name": "Orbit Sling",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 5,
+ "summary": "Slingshot a tiny probe around striped planets, collect stardust, and thread the glowing gate in 15 hand-designed gravity puzzles.",
+ "style": "mid-century retro-futurism",
+ "animation": "Physics trajectories with fading trails, planet pulses and a warp flash at the gate.",
+ "permissions": []
+}

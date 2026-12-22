@@ -1,0 +1,11 @@
+{
+ "slug": "exam-study-planner",
+ "name": "Exam Countdown",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 4,
+ "summary": "Turn your exam dates and topic list into a daily study plan that adjusts when you miss a day.",
+ "style": "University notebook with highlighters",
+ "animation": "Highlighter sweeps across topics as they are finished.",
+ "permissions": []
+}

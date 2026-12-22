@@ -1,0 +1,14 @@
+{
+ "slug": "answer-queue",
+ "name": "Answer Queue",
+ "kind": "widget",
+ "category": "Dev Data",
+ "complexity": 2,
+ "summary": "Pick a few programming tags and pull a numbered ticket when you have a minute to help.",
+ "style": "deli counter ticket dispenser",
+ "animation": "Tickets feed out of the dispenser and tear off with a perforated snap.",
+ "permissions": [
+  "network:api.stackexchange.com",
+  "links:stackoverflow.com"
+ ]
+}

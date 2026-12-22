@@ -1,0 +1,11 @@
+{
+ "slug": "meteor-umbrella",
+ "name": "Canopy Catch",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 2,
+ "summary": "Slide an upside-down umbrella under a shower of stars and beat your best count in 60 seconds.",
+ "style": "mid-century poster shapes",
+ "animation": "Stars pile into the umbrella with little bounces and the canopy dips under weight.",
+ "permissions": []
+}

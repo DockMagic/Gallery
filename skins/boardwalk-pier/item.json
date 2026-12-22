@@ -1,0 +1,11 @@
+{
+ "slug": "boardwalk-pier",
+ "name": "Seaside Pier",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 2,
+ "summary": "Sun-faded boards, rope-wrapped posts and a little gull bring a quiet stretch of coast to your Dock.",
+ "style": "sun-bleached coastal wood shelf",
+ "animation": "Surf breathes in and out; hover dips plank and splashes.",
+ "permissions": []
+}

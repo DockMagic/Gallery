@@ -1,0 +1,11 @@
+{
+ "slug": "facet-gem",
+ "name": "Facet Field",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 2,
+ "summary": "Emerald, sapphire and deep teal triangles turn your Dock into the surface of a cut gemstone.",
+ "style": "Emerald to sapphire triangles, sharp highlights",
+ "animation": "A light source circles slowly and facets brighten in turn.",
+ "permissions": []
+}

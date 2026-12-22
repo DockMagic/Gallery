@@ -1,0 +1,11 @@
+{
+ "slug": "habit-chain-beads",
+ "name": "Habit Beads",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 3,
+ "summary": "Thread a glazed ceramic bead onto a linen cord each day you practice a habit.",
+ "style": "Handmade ceramic beads on linen cord",
+ "animation": "Beads slide down the string and click against each other.",
+ "permissions": []
+}

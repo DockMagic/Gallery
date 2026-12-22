@@ -1,0 +1,11 @@
+{
+ "slug": "flow-currents",
+ "name": "Flow Currents",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 5,
+ "summary": "Hundreds of fine cyan, coral and gold trails weave across ink navy and curl into a whirlpool around the tile under your pointer.",
+ "style": "Ink navy, hair-thin trails in cyan, coral, gold",
+ "animation": "Trails follow a flow field and swirl into a vortex around the hovered tile.",
+ "permissions": []
+}

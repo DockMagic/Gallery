@@ -1,0 +1,11 @@
+{
+ "slug": "stone-bridge",
+ "name": "Arched Bridge",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 2,
+ "summary": "A weathered limestone bridge carries your widgets over a quiet green stream in soft overcast light.",
+ "style": "segmented arches, light masonry",
+ "animation": "Stream flows gently; hover warms keystone and ripples.",
+ "permissions": []
+}

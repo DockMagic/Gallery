@@ -1,0 +1,11 @@
+{
+ "slug": "y2k-bubble",
+ "name": "Chrome Bubble",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 4,
+ "summary": "A liquid-silver Dock with ice-blue and pink reflections, glossy white jelly pills and a little turn-of-the-millennium sparkle.",
+ "style": "Silver chrome, ice blue, pink iridescence, four-point stars",
+ "animation": "Chrome highlights slide, sparkles twinkle and hover inflates a jelly pill.",
+ "permissions": []
+}

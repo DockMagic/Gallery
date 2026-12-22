@@ -1,0 +1,11 @@
+{
+ "slug": "concrete-brutal",
+ "name": "Board Concrete",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 1,
+ "summary": "A square-edged slab of cool grey concrete carries the faint grain of the boards it was cast against.",
+ "style": "austere architectural material",
+ "animation": "Slow daylight gradient; hover recesses a square.",
+ "permissions": []
+}

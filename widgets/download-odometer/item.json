@@ -1,0 +1,14 @@
+{
+ "slug": "download-odometer",
+ "name": "Download Odometer",
+ "kind": "widget",
+ "category": "Dev Data",
+ "complexity": 2,
+ "summary": "Watch your packages’ weekly downloads roll by on a classic dashboard.",
+ "style": "classic car chrome odometer",
+ "animation": "Digit drums roll with easing and carry over like a mechanical counter.",
+ "permissions": [
+  "network:api.npmjs.org",
+  "network:pypistats.org"
+ ]
+}

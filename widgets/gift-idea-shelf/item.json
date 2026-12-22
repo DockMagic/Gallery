@@ -1,0 +1,13 @@
+{
+ "slug": "gift-idea-shelf",
+ "name": "Gift Shelf",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 2,
+ "summary": "Keep birthdays, gift ideas and rough prices together in a little candy-striped shop window.",
+ "style": "Toy shop window shelves",
+ "animation": "Wrapped boxes hop when a birthday gets close and bows untie.",
+ "permissions": [
+  "notifications"
+ ]
+}

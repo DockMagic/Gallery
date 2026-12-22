@@ -1,0 +1,11 @@
+{
+ "slug": "firefly-herd",
+ "name": "Firefly Herd",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 4,
+ "summary": "Guide a flock of blinking fireflies into a glass jar in a painted meadow at dusk.",
+ "style": "children's picture book",
+ "animation": "Boid flocking with soft blinking glows; the jar swells with light on completion.",
+ "permissions": []
+}

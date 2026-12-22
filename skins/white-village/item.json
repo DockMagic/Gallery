@@ -1,0 +1,11 @@
+{
+ "slug": "white-village",
+ "name": "Whitewash Steps",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 1,
+ "summary": "A sunny village of rounded white walls, cobalt doors and pink flowers stretches along your Dock.",
+ "style": "sunlit plaster, light",
+ "animation": "Flowers stir slightly; hovered tile lifts with blue shadow.",
+ "permissions": []
+}

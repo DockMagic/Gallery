@@ -1,0 +1,11 @@
+{
+ "slug": "paper-screen-room",
+ "name": "Shoji Evening",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 3,
+ "summary": "Warm paper screens catch drifting leaf shadows and slide open for a glimpse of the garden.",
+ "style": "segmented cells, warm minimal interior",
+ "animation": "Leaf shadows sway; hovered panel slides to reveal garden.",
+ "permissions": []
+}

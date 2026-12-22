@@ -1,0 +1,11 @@
+{
+ "slug": "contour-map",
+ "name": "Contour Lines",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 2,
+ "summary": "Glowing terracotta contours trace imaginary hills across a deep brown Dock.",
+ "style": "Espresso dark, terracotta isolines, brighter index lines",
+ "animation": "Contours morph gradually and hover draws rings around the tile.",
+ "permissions": []
+}

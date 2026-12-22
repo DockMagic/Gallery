@@ -1,0 +1,11 @@
+{
+ "slug": "voronoi-cells",
+ "name": "Voronoi Cells",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 4,
+ "summary": "A rounded slate Dock with slowly shifting polygons that fill with warm apricot under your pointer.",
+ "style": "Slate cells, thin pale borders, sparse jewel fills",
+ "animation": "Cell seeds drift and the cells around the hovered tile fill with colour.",
+ "permissions": []
+}

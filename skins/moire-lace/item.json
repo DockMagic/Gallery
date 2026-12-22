@@ -1,0 +1,11 @@
+{
+ "slug": "moire-lace",
+ "name": "Moire Lace",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 3,
+ "summary": "Fine silver lines overlap on dark slate, sending soft waves of light along your Dock.",
+ "style": "Dark slate, silver hairlines, concentric interference",
+ "animation": "One line layer rotates a fraction of a degree, breeding slow moiré waves.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "meeting-notes-index",
+ "name": "Index Cards",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 3,
+ "summary": "Keep meeting notes and checklists together on two sides of a ruled cream card in a teal tin.",
+ "style": "Ruled index cards in a recipe box",
+ "animation": "Cards flip over and riffle when you search.",
+ "permissions": [
+  "files.save"
+ ]
+}

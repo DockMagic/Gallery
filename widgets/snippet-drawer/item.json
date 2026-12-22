@@ -1,0 +1,11 @@
+{
+ "slug": "snippet-drawer",
+ "name": "Snippet Drawers",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 4,
+ "summary": "Keep reusable text in a walnut apothecary cabinet with brass pulls and handwritten tags.",
+ "style": "Wooden apothecary cabinet",
+ "animation": "The chosen drawer slides open and a paper label pops up.",
+ "permissions": []
+}

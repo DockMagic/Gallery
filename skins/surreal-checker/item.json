@@ -1,0 +1,11 @@
+{
+ "slug": "surreal-checker",
+ "name": "Dream Perspective",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 4,
+ "summary": "Stone arches and floating spheres cast long shadows across a plum and mauve checkerboard under a violet sky.",
+ "style": "Twilight violet, plum checker floor in perspective, arches, spheres",
+ "animation": "Spheres float and shadows stretch according to the time of day.",
+ "permissions": []
+}

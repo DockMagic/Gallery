@@ -1,0 +1,13 @@
+{
+ "slug": "time-capsule-bottle",
+ "name": "Time Capsule",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 1,
+ "summary": "Seal a letter to your future self and watch its bottle drift back to shore on the day you choose.",
+ "style": "Message in a bottle, coastal engraving",
+ "animation": "Bottles bob on waves and wash ashore when due.",
+ "permissions": [
+  "notifications"
+ ]
+}

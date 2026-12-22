@@ -1,0 +1,11 @@
+{
+ "slug": "night-market",
+ "name": "Night Market",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 4,
+ "summary": "Each Widget becomes a little street stall under striped cloth and swaying strings of warm bulbs.",
+ "style": "stall-per-tile festive street",
+ "animation": "Bulbs sway, steam rises, hovered awning flaps.",
+ "permissions": []
+}

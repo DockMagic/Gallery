@@ -1,0 +1,11 @@
+{
+ "slug": "river-pebble-slate",
+ "name": "Slate Cleft",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 1,
+ "summary": "A quiet slab of matte blue-grey stone frames each Widget in hand-drawn chalk.",
+ "style": "matte stone and chalk",
+ "animation": "Chalk outline draws on hover; otherwise still.",
+ "permissions": []
+}

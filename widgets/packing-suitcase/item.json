@@ -1,0 +1,13 @@
+{
+ "slug": "packing-suitcase",
+ "name": "Pack List",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 3,
+ "summary": "Pack for a trip with a checklist that fills a vintage suitcase as you go.",
+ "style": "Vintage suitcase with travel stickers",
+ "animation": "Items fold and drop into the case, and the lid snaps shut.",
+ "permissions": [
+  "notifications"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "status-beacons",
+ "name": "Status Beacons",
+ "kind": "widget",
+ "category": "Dev Data",
+ "complexity": 3,
+ "summary": "A little lighthouse watches your public status pages and sweeps red when a service reports trouble.",
+ "style": "nautical chart at night",
+ "animation": "Lighthouse beam sweeps and buoys bob, turning red and rocking harder during incidents.",
+ "permissions": [
+  "notifications"
+ ]
+}

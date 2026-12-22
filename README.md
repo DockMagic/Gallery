@@ -1,6 +1,6 @@
 # DockMagic Gallery
 
-60 Widgets and 56 Dock skins for [DockMagic](https://dockmagic.app), the customizable widget Dock for macOS. Every one was built by an AI coding agent through DockMagic's MCP server, from a plain description, then checked on a real DockMagic Dock: built fresh, run live, measured for CPU, restarted, and reviewed at every Dock size and edge.
+92 Widgets and 89 Dock skins for [DockMagic](https://dockmagic.app), the customizable widget Dock for macOS. Every one was built by an AI coding agent through DockMagic's MCP server, from a plain description, then checked on a real DockMagic Dock: built fresh, run live, measured for CPU, restarted, and reviewed at every Dock size and edge.
 
 - **Widgets** sit on the Dock as a tile and open a popup when you click them.
 - **Skins** restyle the Dock itself: its background, frame, hover and colours. Your Widgets stay on top.
@@ -21,6 +21,17 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 ## Widgets
 
+### Dev Data
+
+| | Name | What it is |
+|---|---|---|
+| <img src="widgets/answer-queue/images/tile.webp" alt="" height="40"> | [Answer Queue](widgets/answer-queue) | Pick a few programming tags and pull a numbered ticket when you have a minute to help. |
+| <img src="widgets/download-odometer/images/tile.webp" alt="" height="40"> | [Download Odometer](widgets/download-odometer) | Watch your packages’ weekly downloads roll by on a classic dashboard. |
+| <img src="widgets/release-bell/images/tile.webp" alt="" height="40"> | [Release Bell](widgets/release-bell) | A gold counter bell lets you know when a public project ships a new version. |
+| <img src="widgets/repo-garden/images/tile.webp" alt="" height="40"> | [Repo Garden](widgets/repo-garden) | Grow a painted windowsill of terracotta plants that reflect the activity of your open-source projects. |
+| <img src="widgets/status-beacons/images/tile.webp" alt="" height="40"> | [Status Beacons](widgets/status-beacons) | A little lighthouse watches your public status pages and sweeps red when a service reports trouble. |
+| <img src="widgets/brew-taproom/images/tile.webp" alt="" height="40"> | [Taproom Charts](widgets/brew-taproom) | Browse the most installed command-line tools and apps on a chalkboard menu. |
+
 ### Focus
 
 | | Name | What it is |
@@ -38,10 +49,31 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/focus-dice-picker/images/tile.webp" alt="" height="40"> | [Task Dice](widgets/focus-dice-picker) | Roll an ivory die to pick your next task and give it 15 minutes of focus. |
 | <img src="widgets/distraction-tally/images/tile.webp" alt="" height="40"> | [Urge Counter](widgets/distraction-tally) | Tap a steel clicker whenever your attention drifts and see what pulls you away most often. |
 
+### Games
+
+| | Name | What it is |
+|---|---|---|
+| <img src="widgets/stacking-stones/images/tile.webp" alt="" height="40"> | [Cairn Builder](widgets/stacking-stones) | Balance speckled pebbles in a quiet sand garden and see how tall your cairn can grow. |
+| <img src="widgets/meteor-umbrella/images/tile.webp" alt="" height="40"> | [Canopy Catch](widgets/meteor-umbrella) | Slide an upside-down umbrella under a shower of stars and beat your best count in 60 seconds. |
+| <img src="widgets/conveyor-chef/images/tile.webp" alt="" height="40"> | [Conveyor Chef](widgets/conveyor-chef) | Run a tiny sushi counter and fill as many orders as you can in 90 seconds. |
+| <img src="widgets/firefly-herd/images/tile.webp" alt="" height="40"> | [Firefly Herd](widgets/firefly-herd) | Guide a flock of blinking fireflies into a glass jar in a painted meadow at dusk. |
+| <img src="widgets/lantern-lift/images/tile.webp" alt="" height="40"> | [Lantern Lift](widgets/lantern-lift) | Guide a glowing paper lantern through an ink-wash night and see how high you can climb in two minutes. |
+| <img src="widgets/orbit-sling/images/tile.webp" alt="" height="40"> | [Orbit Sling](widgets/orbit-sling) | Slingshot a tiny probe around striped planets, collect stardust, and thread the glowing gate in 15 hand-designed gravity puzzles. |
+| <img src="widgets/paper-regatta/images/tile.webp" alt="" height="40"> | [Paper Regatta](widgets/paper-regatta) | Race two folded paper boats down three winding watercolour streams, one puff of wind at a time. |
+
+### Learning
+
+| | Name | What it is |
+|---|---|---|
+| <img src="widgets/word-a-day-press/images/tile.webp" alt="" height="40"> | [My Word Press](widgets/word-a-day-press) | Learn one word a day with a little letterpress in your Dock. |
+
 ### Markets
 
 | | Name | What it is |
 |---|---|---|
+| <img src="widgets/block-conveyor/images/tile.webp" alt="" height="40"> | [Block Conveyor](widgets/block-conveyor) | Watch Bitcoin transactions move from the waiting queue to freshly mined blocks on a miniature factory belt. |
+| <img src="widgets/coin-aquarium/images/tile.webp" alt="" height="40"> | [Coin Aquarium](widgets/coin-aquarium) | Turn your favorite crypto prices into a sunny little reef where each coin is a fish. |
+| <img src="widgets/mood-barometer/images/tile.webp" alt="" height="40"> | [Mood Barometer](widgets/mood-barometer) | Read the crypto market’s daily mood on a brass ship’s barometer, from stormy fear to fair greed. |
 | <img src="widgets/rate-scales/images/tile.webp" alt="" height="40"> | [Rate Scales](widgets/rate-scales) | Watch your travel money change hands on a little brass balance set against dark walnut. |
 
 ### News
@@ -68,15 +100,35 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/holiday-hop/images/tile.webp" alt="" height="40"> | [Holiday Hop](widgets/holiday-hop) | Count down to your next public holiday and spot chances to turn one day of leave into four days off. |
 | <img src="widgets/sky-traffic/images/tile.webp" alt="" height="40"> | [Sky Traffic](widgets/sky-traffic) | Watch nearby aircraft cross an amber radar scope and collect the countries you spot. |
 
+### Planning
+
+| | Name | What it is |
+|---|---|---|
+| <img src="widgets/chore-rota-magnets/images/tile.webp" alt="" height="40"> | [Chore Rota](widgets/chore-rota-magnets) | Share household chores with a kitchen chalkboard that shows whose turn it is today. |
+| <img src="widgets/exam-study-planner/images/tile.webp" alt="" height="40"> | [Exam Countdown](widgets/exam-study-planner) | Turn your exam dates and topic list into a daily study plan that adjusts when you miss a day. |
+| <img src="widgets/gift-idea-shelf/images/tile.webp" alt="" height="40"> | [Gift Shelf](widgets/gift-idea-shelf) | Keep birthdays, gift ideas and rough prices together in a little candy-striped shop window. |
+| <img src="widgets/habit-chain-beads/images/tile.webp" alt="" height="40"> | [Habit Beads](widgets/habit-chain-beads) | Thread a glazed ceramic bead onto a linen cord each day you practice a habit. |
+| <img src="widgets/packing-suitcase/images/tile.webp" alt="" height="40"> | [Pack List](widgets/packing-suitcase) | Pack for a trip with a checklist that fills a vintage suitcase as you go. |
+| <img src="widgets/plant-care-sill/images/tile.webp" alt="" height="40"> | [Plant Sill](widgets/plant-care-sill) | Keep track of thirsty plants on a sunlit, gouache-painted windowsill. |
+| <img src="widgets/goal-mountain-steps/images/tile.webp" alt="" height="40"> | [Summit Plan](widgets/goal-mountain-steps) | Turn a big goal into a climb up a paper mountain, one small step at a time. |
+| <img src="widgets/time-capsule-bottle/images/tile.webp" alt="" height="40"> | [Time Capsule](widgets/time-capsule-bottle) | Seal a letter to your future self and watch its bottle drift back to shore on the day you choose. |
+| <img src="widgets/weekly-review-ritual/images/tile.webp" alt="" height="40"> | [Week Review](widgets/weekly-review-ritual) | Turn five short questions into a weekly magazine with your wins on the cover. |
+| <img src="widgets/three-wins-jar/images/tile.webp" alt="" height="40"> | [Win Jar](widgets/three-wins-jar) | Turn each small win into a folded paper star and shake the jar to revisit a good moment. |
+
 ### Productivity
 
 | | Name | What it is |
 |---|---|---|
 | <img src="widgets/inbox-zero-brain/images/tile.webp" alt="" height="40"> | [Brain Dump](widgets/inbox-zero-brain) | Catch a thought in a floating bubble and decide what to do with it later. |
 | <img src="widgets/kanban-conveyor/images/tile.webp" alt="" height="40"> | [Conveyor Tasks](widgets/kanban-conveyor) | Turn each task into a cardboard parcel and guide it along a little factory conveyor. |
+| <img src="widgets/meeting-notes-index/images/tile.webp" alt="" height="40"> | [Index Cards](widgets/meeting-notes-index) | Keep meeting notes and checklists together on two sides of a ruled cream card in a teal tin. |
+| <img src="widgets/seven-day-meal/images/tile.webp" alt="" height="40"> | [Meal Magnets](widgets/seven-day-meal) | Make a magnet for each favorite dish, plan seven days of lunches and dinners, and take one shopping list to the store. |
 | <img src="widgets/matrix-priority-bins/images/tile.webp" alt="" height="40"> | [Priority Bins](widgets/matrix-priority-bins) | Sort tasks by urgency and importance on a mid-century desk with four metal paper trays. |
 | <img src="widgets/checklist-receipt/images/tile.webp" alt="" height="40"> | [Receipt List](widgets/checklist-receipt) | Print tasks on a little thermal receipt, stamp them done, and tear away the finished lines. |
+| <img src="widgets/snippet-drawer/images/tile.webp" alt="" height="40"> | [Snippet Drawers](widgets/snippet-drawer) | Keep reusable text in a walnut apothecary cabinet with brass pulls and handwritten tags. |
+| <img src="widgets/name-wheel-picker/images/tile.webp" alt="" height="40"> | [Spin Wheel](widgets/name-wheel-picker) | Pick the next presenter or settle lunch with a spin of a painted fairground wheel. |
 | <img src="widgets/sticky-wall-notes/images/tile.webp" alt="" height="40"> | [Sticky Wall](widgets/sticky-wall-notes) | Keep ideas on named corkboards, pin the ones that matter and connect related notes with red string. |
+| <img src="widgets/decision-scale/images/tile.webp" alt="" height="40"> | [Weigh It](widgets/decision-scale) | Put your reasons on a brass balance and see which side carries more weight. |
 
 ### Sky
 
@@ -123,16 +175,35 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 ## Skins
 
+### Abstract
+
+| | Name | What it is |
+|---|---|---|
+| <img src="skins/orbit-rings/images/dock.webp" alt="" height="40"> | [Concentric Orbits](skins/orbit-rings) | Tiny dots trace fine lavender orbits around each tile on a deep plum Dock. |
+| <img src="skins/contour-map/images/dock.webp" alt="" height="40"> | [Contour Lines](skins/contour-map) | Glowing terracotta contours trace imaginary hills across a deep brown Dock. |
+| <img src="skins/facet-gem/images/dock.webp" alt="" height="40"> | [Facet Field](skins/facet-gem) | Emerald, sapphire and deep teal triangles turn your Dock into the surface of a cut gemstone. |
+| <img src="skins/flow-currents/images/dock.webp" alt="" height="40"> | [Flow Currents](skins/flow-currents) | Hundreds of fine cyan, coral and gold trails weave across ink navy and curl into a whirlpool around the tile under your pointer. |
+| <img src="skins/wire-terrain/images/dock.webp" alt="" height="40"> | [Horizon Fold](skins/wire-terrain) | Fine lines fold over one another like silk, shifting from magenta to amber across a black Dock. |
+| <img src="skins/iso-blocks/images/dock.webp" alt="" height="40"> | [Iso Blocks](skins/iso-blocks) | A slow ripple runs through a puzzle of plum, indigo and slate cubes beneath your Widgets. |
+| <img src="skins/mesh-drift/images/dock.webp" alt="" height="40"> | [Mesh Drift](skins/mesh-drift) | Deep violet, teal and ember orange melt together beneath fine film grain and a thin, glass-bright rim. |
+| <img src="skins/moire-lace/images/dock.webp" alt="" height="40"> | [Moire Lace](skins/moire-lace) | Fine silver lines overlap on dark slate, sending soft waves of light along your Dock. |
+| <img src="skins/op-ripple/images/dock.webp" alt="" height="40"> | [Op Ripple](skins/op-ripple) | Fine black stripes and warped checkerboards give the Dock a sense of depth while each Widget rests on a solid white capsule. |
+| <img src="skins/pastel-aura/images/dock.webp" alt="" height="40"> | [Pastel Aura](skins/pastel-aura) | Soft pools of peach, mint and lavender breathe behind milky frosted glass. |
+| <img src="skins/truchet-weave/images/dock.webp" alt="" height="40"> | [Truchet Maze](skins/truchet-weave) | Electric cobalt curves wind across a deep navy Dock, changing course one square at a time. |
+| <img src="skins/voronoi-cells/images/dock.webp" alt="" height="40"> | [Voronoi Cells](skins/voronoi-cells) | A rounded slate Dock with slowly shifting polygons that fill with warm apricot under your pointer. |
+
 ### Art
 
 | | Name | What it is |
 |---|---|---|
 | <img src="skins/dot-orchard/images/dock.webp" alt="" height="40"> | [Dot Meadow](skins/dot-orchard) | Thousands of tiny dots paint a sunny field and sky on cream canvas, changing colour with your local clock. |
+| <img src="skins/surreal-checker/images/dock.webp" alt="" height="40"> | [Dream Perspective](skins/surreal-checker) | Stone arches and floating spheres cast long shadows across a plum and mauve checkerboard under a violet sky. |
 | <img src="skins/gilded-sunburst/images/dock.webp" alt="" height="40"> | [Gilded Sunburst](skins/gilded-sunburst) | Fine champagne-gold lines and folding sunbursts give your Dock the look of a 1920s Art Deco theatre. |
 | <img src="skins/halftone-pop/images/dock.webp" alt="" height="40"> | [Halftone Pop](skins/halftone-pop) | Sunny yellow, cyan and magenta dots turn your Dock into a comic strip. |
 | <img src="skins/indigo-woodcut/images/dock.webp" alt="" height="40"> | [Indigo Woodcut](skins/indigo-woodcut) | Layered indigo mountains rise through drifting mist on a strip of warm, fibrous washi paper. |
 | <img src="skins/ink-circle/images/dock.webp" alt="" height="40"> | [Ink Circle](skins/ink-circle) | A dry brush stroke and a single vermilion dot bring a quiet touch of ink to ivory rice paper. |
 | <img src="skins/linocut-night/images/dock.webp" alt="" height="40"> | [Lino Night](skins/linocut-night) | A cream crescent and rolling gouge marks turn your Dock into a two-colour linocut print. |
+| <img src="skins/cutout-collage/images/dock.webp" alt="" height="40"> | [Paper Cutouts](skins/cutout-collage) | Cobalt, tangerine and leaf-green paper bring a handmade collage to a midnight-blue Dock. |
 | <img src="skins/pixel-dusk/images/dock.webp" alt="" height="40"> | [Pixel Dusk](skins/pixel-dusk) | A tiny pixel city follows your local clock from blue-grey daylight through a plum and orange sunset into deep navy night. |
 | <img src="skins/primary-blocks/images/dock.webp" alt="" height="40"> | [Primary Blocks](skins/primary-blocks) | A De Stijl-inspired Dock frames each Widget in white and tucks bright primary colours into the gaps. |
 | <img src="skins/red-wedge/images/dock.webp" alt="" height="40"> | [Red Wedge](skins/red-wedge) | A wordless constructivist poster brings vermilion ink and sharp black diagonals to your Dock. |
@@ -141,6 +212,14 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/mosaic-tesserae/images/dock.webp" alt="" height="40"> | [Tesserae](skins/mosaic-tesserae) | Tiny pieces of lapis blue and gold turn your Dock into a gently shimmering mosaic. |
 | <img src="skins/wash-bleed/images/dock.webp" alt="" height="40"> | [Wet Wash](skins/wash-bleed) | Cerulean, rose and yellow ochre bleed together on textured white paper with a torn edge. |
 | <img src="skins/whiplash-vine/images/dock.webp" alt="" height="40"> | [Whiplash Curves](skins/whiplash-vine) | Turn your Dock into an Art Nouveau poster with curling vines and tiny mosaic medallions on warm parchment. |
+
+### Materials
+
+| | Name | What it is |
+|---|---|---|
+| <img src="skins/concrete-brutal/images/dock.webp" alt="" height="40"> | [Board Concrete](skins/concrete-brutal) | A square-edged slab of cool grey concrete carries the faint grain of the boards it was cast against. |
+| <img src="skins/walnut-inlay/images/dock.webp" alt="" height="40"> | [Marquetry Walnut](skins/walnut-inlay) | Turn your Dock into a polished walnut jewellery box lid with maple and rosewood inlay. |
+| <img src="skins/river-pebble-slate/images/dock.webp" alt="" height="40"> | [Slate Cleft](skins/river-pebble-slate) | A quiet slab of matte blue-grey stone frames each Widget in hand-drawn chalk. |
 
 ### Nature
 
@@ -164,12 +243,38 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/tundra-lichen/images/dock.webp" alt="" height="40"> | [Tundra Lichen](skins/tundra-lichen) | Round patches of sage green, pale yellow and rust orange settle on cool grey granite. |
 | <img src="skins/white-dune-ripples/images/dock.webp" alt="" height="40"> | [White Dune Ripples](skins/white-dune-ripples) | Fine wind ripples and pale blue shadows bring the feel of white sand at midday to your Dock. |
 
+### Places
+
+| | Name | What it is |
+|---|---|---|
+| <img src="skins/neighborhood-night/images/dock.webp" alt="" height="40"> | [Apartment Windows](skins/neighborhood-night) | A blue-grey apartment block brings warm windows and a curious cat to your Dock. |
+| <img src="skins/stone-bridge/images/dock.webp" alt="" height="40"> | [Arched Bridge](skins/stone-bridge) | A weathered limestone bridge carries your widgets over a quiet green stream in soft overcast light. |
+| <img src="skins/canal-houses/images/dock.webp" alt="" height="40"> | [Canal Reflections](skins/canal-houses) | Tall, colorful houses line a quiet canal where a little boat slips past the reflections. |
+| <img src="skins/mountain-village-snow/images/dock.webp" alt="" height="40"> | [Chalet Snow](skins/mountain-village-snow) | A tiny mountain village lights up along your Dock as soft snow falls at blue hour. |
+| <img src="skins/train-window/images/dock.webp" alt="" height="40"> | [Countryside Train](skins/train-window) | Take a window seat on a train that follows your local clock from dawn to dusk. |
+| <img src="skins/greenhouse-arch/images/dock.webp" alt="" height="40"> | [Glasshouse](skins/greenhouse-arch) | A little Victorian greenhouse wraps your Dock in white iron arches, misty glass, and hanging ferns. |
+| <img src="skins/night-market/images/dock.webp" alt="" height="40"> | [Night Market](skins/night-market) | Each Widget becomes a little street stall under striped cloth and swaying strings of warm bulbs. |
+| <img src="skins/library-stacks/images/dock.webp" alt="" height="40"> | [Reading Room](skins/library-stacks) | A warm pool of lamplight falls across rows of old books on dark walnut shelves. |
+| <img src="skins/desert-riad/images/dock.webp" alt="" height="40"> | [Riad Courtyard](skins/desert-riad) | Turn your Dock into a Moroccan courtyard with sand and rose plaster, patterned blue tile and a little fountain. |
+| <img src="skins/boardwalk-pier/images/dock.webp" alt="" height="40"> | [Seaside Pier](skins/boardwalk-pier) | Sun-faded boards, rope-wrapped posts and a little gull bring a quiet stretch of coast to your Dock. |
+| <img src="skins/paper-screen-room/images/dock.webp" alt="" height="40"> | [Shoji Evening](skins/paper-screen-room) | Warm paper screens catch drifting leaf shadows and slide open for a glimpse of the garden. |
+| <img src="skins/terracotta-rooftops/images/dock.webp" alt="" height="40"> | [Terracotta Roofs](skins/terracotta-rooftops) | A hillside town stretches across your Dock beneath a peach sky. |
+| <img src="skins/white-village/images/dock.webp" alt="" height="40"> | [Whitewash Steps](skins/white-village) | A sunny village of rounded white walls, cobalt doors and pink flowers stretches along your Dock. |
+
+### Retro
+
+| | Name | What it is |
+|---|---|---|
+| <img src="skins/y2k-bubble/images/dock.webp" alt="" height="40"> | [Chrome Bubble](skins/y2k-bubble) | A liquid-silver Dock with ice-blue and pink reflections, glossy white jelly pills and a little turn-of-the-millennium sparkle. |
+| <img src="skins/seventies-swoop/images/dock.webp" alt="" height="40"> | [Rainbow Swoop](skins/seventies-swoop) | A dark chocolate Dock with sweeping seventies stripes and the soft grain of an old print. |
+
 ### Seasons
 
 | | Name | What it is |
 |---|---|---|
 | <img src="skins/first-snow-window/images/dock.webp" alt="" height="40"> | [First Snow Sill](skins/first-snow-window) | Soft flakes settle on a white painted wooden sill beside one red mitten. |
 | <img src="skins/foggy-pines/images/dock.webp" alt="" height="40"> | [Foggy Pines](skins/foggy-pines) | Four rows of pines fade into a white-grey morning sky as wisps of fog slip between them. |
+| <img src="skins/frost-fern/images/dock.webp" alt="" height="40"> | [Frost Fern](skins/frost-fern) | Fine white ice ferns curl across deep blue glass, melting into a soft, warm oval wherever you hover. |
 | <img src="skins/golden-hour-field/images/dock.webp" alt="" height="40"> | [Golden Hour](skins/golden-hour-field) | A wheat field sways in the last light of the day, with soft circles of sunlight drifting through amber haze. |
 | <img src="skins/midsummer-heat/images/dock.webp" alt="" height="40"> | [Heat Haze](skins/midsummer-heat) | A pale sun hangs over a strip of dry grass, with a patch of cool blue shade wherever your pointer lands. |
 | <img src="skins/maple-fall/images/dock.webp" alt="" height="40"> | [Maple Drift](skins/maple-fall) | A soft golden glow falls across dark brown wood tones and a drift of autumn maple leaves. |

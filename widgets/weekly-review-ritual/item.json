@@ -1,0 +1,13 @@
+{
+ "slug": "weekly-review-ritual",
+ "name": "Week Review",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 4,
+ "summary": "Turn five short questions into a weekly magazine with your wins on the cover.",
+ "style": "Editorial magazine layout",
+ "animation": "Pages turn and pull quotes slide in between steps.",
+ "permissions": [
+  "notifications"
+ ]
+}

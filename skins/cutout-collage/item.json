@@ -1,0 +1,11 @@
+{
+ "slug": "cutout-collage",
+ "name": "Paper Cutouts",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 2,
+ "summary": "Cobalt, tangerine and leaf-green paper bring a handmade collage to a midnight-blue Dock.",
+ "style": "Midnight blue, cobalt, tangerine, leaf green organic shapes",
+ "animation": "Shapes sway a degree or two; hover lifts a cutout with a shadow.",
+ "permissions": []
+}

@@ -1,0 +1,15 @@
+{
+ "slug": "release-bell",
+ "name": "Release Bell",
+ "kind": "widget",
+ "category": "Dev Data",
+ "complexity": 2,
+ "summary": "A gold counter bell lets you know when a public project ships a new version.",
+ "style": "art deco hotel desk",
+ "animation": "Bell rocks side to side with expanding arc lines on each new release.",
+ "permissions": [
+  "network:api.github.com",
+  "links:github.com",
+  "notifications"
+ ]
+}

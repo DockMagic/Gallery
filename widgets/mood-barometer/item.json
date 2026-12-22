@@ -1,0 +1,13 @@
+{
+ "slug": "mood-barometer",
+ "name": "Mood Barometer",
+ "kind": "widget",
+ "category": "Markets",
+ "complexity": 1,
+ "summary": "Read the crypto market’s daily mood on a brass ship’s barometer, from stormy fear to fair greed.",
+ "style": "ship's brass barometer",
+ "animation": "Needle swings with overshoot and a glass glint follows the pointer.",
+ "permissions": [
+  "network:api.alternative.me"
+ ]
+}

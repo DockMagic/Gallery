@@ -1,0 +1,11 @@
+{
+ "slug": "seventies-swoop",
+ "name": "Rainbow Swoop",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 2,
+ "summary": "A dark chocolate Dock with sweeping seventies stripes and the soft grain of an old print.",
+ "style": "Chocolate, rust, orange, mustard, cream parallel bands",
+ "animation": "Stripes ease along their curve; hover bends a stripe up around the tile.",
+ "permissions": []
+}

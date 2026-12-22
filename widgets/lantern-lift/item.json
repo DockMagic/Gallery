@@ -1,0 +1,11 @@
+{
+ "slug": "lantern-lift",
+ "name": "Lantern Lift",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 3,
+ "summary": "Guide a glowing paper lantern through an ink-wash night and see how high you can climb in two minutes.",
+ "style": "ink-wash night festival",
+ "animation": "Pendulum-swaying lantern over three parallax layers with drifting fireflies.",
+ "permissions": []
+}

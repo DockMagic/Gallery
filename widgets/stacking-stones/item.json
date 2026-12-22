@@ -1,0 +1,11 @@
+{
+ "slug": "stacking-stones",
+ "name": "Cairn Builder",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 4,
+ "summary": "Balance speckled pebbles in a quiet sand garden and see how tall your cairn can grow.",
+ "style": "zen river pebbles",
+ "animation": "Rigid-body style wobble and tumble with dust puffs, settling to stillness.",
+ "permissions": []
+}

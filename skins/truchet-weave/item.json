@@ -1,0 +1,11 @@
+{
+ "slug": "truchet-weave",
+ "name": "Truchet Maze",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 2,
+ "summary": "Electric cobalt curves wind across a deep navy Dock, changing course one square at a time.",
+ "style": "Deep navy, cobalt curves on square grid",
+ "animation": "One cell rotates a quarter turn every second or two, changing the paths.",
+ "permissions": []
+}

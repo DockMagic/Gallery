@@ -1,0 +1,13 @@
+{
+ "slug": "block-conveyor",
+ "name": "Block Conveyor",
+ "kind": "widget",
+ "category": "Markets",
+ "complexity": 4,
+ "summary": "Watch Bitcoin transactions move from the waiting queue to freshly mined blocks on a miniature factory belt.",
+ "style": "isometric toy factory",
+ "animation": "New block crate is stamped with a thump and the belt advances every crate one slot.",
+ "permissions": [
+  "network:mempool.space"
+ ]
+}

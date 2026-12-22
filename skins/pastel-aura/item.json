@@ -1,0 +1,11 @@
+{
+ "slug": "pastel-aura",
+ "name": "Pastel Aura",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 1,
+ "summary": "Soft pools of peach, mint and lavender breathe behind milky frosted glass.",
+ "style": "Frosted white veil over pale blurred orbs",
+ "animation": "Orbs breathe gently; hover warms the area behind the tile.",
+ "permissions": []
+}

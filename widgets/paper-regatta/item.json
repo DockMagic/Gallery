@@ -1,0 +1,11 @@
+{
+ "slug": "paper-regatta",
+ "name": "Paper Regatta",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 3,
+ "summary": "Race two folded paper boats down three winding watercolour streams, one puff of wind at a time.",
+ "style": "origami on watercolour",
+ "animation": "Boats heel and bob while wake ripples expand and fade behind them.",
+ "permissions": []
+}

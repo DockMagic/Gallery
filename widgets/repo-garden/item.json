@@ -1,0 +1,13 @@
+{
+ "slug": "repo-garden",
+ "name": "Repo Garden",
+ "kind": "widget",
+ "category": "Dev Data",
+ "complexity": 4,
+ "summary": "Grow a painted windowsill of terracotta plants that reflect the activity of your open-source projects.",
+ "style": "gouache windowsill garden",
+ "animation": "Stems grow to new heights, petals unfurl on new stars and leaves sway.",
+ "permissions": [
+  "network:api.github.com"
+ ]
+}

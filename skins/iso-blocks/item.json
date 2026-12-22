@@ -1,0 +1,11 @@
+{
+ "slug": "iso-blocks",
+ "name": "Iso Blocks",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 3,
+ "summary": "A slow ripple runs through a puzzle of plum, indigo and slate cubes beneath your Widgets.",
+ "style": "Three-tone cubes in plum, indigo and slate",
+ "animation": "Cubes rise and settle in a slow wave; hovering raises a stack under the tile.",
+ "permissions": []
+}

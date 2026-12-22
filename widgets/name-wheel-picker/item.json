@@ -1,0 +1,11 @@
+{
+ "slug": "name-wheel-picker",
+ "name": "Spin Wheel",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 3,
+ "summary": "Pick the next presenter or settle lunch with a spin of a painted fairground wheel.",
+ "style": "Fairground prize wheel",
+ "animation": "The wheel spins with a ticking pointer and slows to a stop.",
+ "permissions": []
+}

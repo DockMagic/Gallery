@@ -1,0 +1,11 @@
+{
+ "slug": "seven-day-meal",
+ "name": "Meal Magnets",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 4,
+ "summary": "Make a magnet for each favorite dish, plan seven days of lunches and dinners, and take one shopping list to the store.",
+ "style": "Enamel fridge door with magnets",
+ "animation": "Magnets snap to slots with a tiny bounce.",
+ "permissions": []
+}

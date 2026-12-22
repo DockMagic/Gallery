@@ -1,0 +1,13 @@
+{
+ "slug": "plant-care-sill",
+ "name": "Plant Sill",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 3,
+ "summary": "Keep track of thirsty plants on a sunlit, gouache-painted windowsill.",
+ "style": "Sunny windowsill gouache painting",
+ "animation": "Leaves droop when thirsty and perk up when watered.",
+ "permissions": [
+  "notifications"
+ ]
+}

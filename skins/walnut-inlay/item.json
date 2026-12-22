@@ -1,0 +1,11 @@
+{
+ "slug": "walnut-inlay",
+ "name": "Marquetry Walnut",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 2,
+ "summary": "Turn your Dock into a polished walnut jewellery box lid with maple and rosewood inlay.",
+ "style": "luxury cabinetry, inlaid frame",
+ "animation": "Rare lacquer reflection; inlays gleam on hover.",
+ "permissions": []
+}

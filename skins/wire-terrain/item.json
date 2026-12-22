@@ -1,0 +1,11 @@
+{
+ "slug": "wire-terrain",
+ "name": "Horizon Fold",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 3,
+ "summary": "Fine lines fold over one another like silk, shifting from magenta to amber across a black Dock.",
+ "style": "Black, gradient line ribbons in magenta to amber",
+ "animation": "Ribbons undulate slowly and tighten toward the hovered tile.",
+ "permissions": []
+}

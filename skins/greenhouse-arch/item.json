@@ -1,0 +1,11 @@
+{
+ "slug": "greenhouse-arch",
+ "name": "Glasshouse",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 4,
+ "summary": "A little Victorian greenhouse wraps your Dock in white iron arches, misty glass, and hanging ferns.",
+ "style": "ornamental frame, light botanical architecture",
+ "animation": "Sun sweeps panes, ferns sway, hover vents a pane.",
+ "permissions": []
+}

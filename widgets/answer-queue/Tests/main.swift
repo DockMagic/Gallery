@@ -1,0 +1,31 @@
+import Foundation
+let tags = tagsFor("Swift, C++;c# swift  .net")
+expectEqual(tags,["swift","c++","c#",".net"])
+expect(valid(tags),"special tags")
+expect(!valid([]) && !valid(["a&b"]) && !valid(tagsFor("a b c d e f")),"invalid input")
+expect(query(tags,100000).contains("fromdate=13600&tagged=swift%3Bc%2B%2B%3Bc%23%3B%2Enet"),"query")
+expectEqual([ -1,59,60,3599,3600,86400,172800 ].map { age(Double($0)) },["just now","just now","1 min ago","59 min ago","1 hr ago","1 day ago","2 days ago"])
+let json = #"{"items":[{"question_id":123,"answer_count":0,"tags":["swift"],"title":"A &amp; B &#39;x&#x27; &lt;T&gt;","creation_date":20000,"score":-2},{"question_id":124,"answer_count":1,"tags":["swift"],"title":"Answered","creation_date":20000,"score":0}]}"#
+let page = try! JSONDecoder().decode(ResponsePage.self,from:Data(json.utf8))
+let q = page.items[0]
+expectEqual(unescape(q.title),"A & B 'x' <T>")
+expectEqual(q.score,-2)
+var state = QueueData()
+expect(!state.reserve(100000),"no tags")
+state.select(tags)
+state.items = page.items
+expectEqual(state.fresh(106399).map(\.id),[123])
+expectEqual(state.fresh(106400).count,0)
+expect(state.reserve(100000),"first request")
+state.take(q,keep:true)
+state.draft = "draft"
+let bytes = try! JSONEncoder().encode(state)
+var restored = try! JSONDecoder().decode(QueueData.self,from:bytes)
+expectEqual(restored.draft,"draft")
+expectEqual(restored.kept.map(\.id),[123])
+expectEqual(restored.fresh(100010).count,0)
+restored.take(q,keep:false)
+expect(restored.kept.isEmpty && restored.fresh(100020).isEmpty,"skip")
+restored.select(["css"])
+expect(restored.items.isEmpty,"clear old results")
+expect(!restored.reserve(101199) && restored.reserve(101200),"cooldown persists")

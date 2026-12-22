@@ -1,0 +1,11 @@
+{
+ "slug": "frost-fern",
+ "name": "Frost Fern",
+ "kind": "skin",
+ "category": "Seasons",
+ "complexity": 4,
+ "summary": "Fine white ice ferns curl across deep blue glass, melting into a soft, warm oval wherever you hover.",
+ "style": "fine-line procedural ice",
+ "animation": "Frost grows slowly; hover melts and it refreezes.",
+ "permissions": []
+}

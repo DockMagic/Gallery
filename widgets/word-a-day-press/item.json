@@ -1,0 +1,11 @@
+{
+ "slug": "word-a-day-press",
+ "name": "My Word Press",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 2,
+ "summary": "Learn one word a day with a little letterpress in your Dock.",
+ "style": "Letterpress type and printing press",
+ "animation": "Metal letters slide into place to set each new word.",
+ "permissions": []
+}

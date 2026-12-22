@@ -1,0 +1,11 @@
+{
+ "slug": "goal-mountain-steps",
+ "name": "Summit Plan",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 5,
+ "summary": "Turn a big goal into a climb up a paper mountain, one small step at a time.",
+ "style": "Layered paper-cut mountain",
+ "animation": "A flag moves up the trail and clouds part at each milestone.",
+ "permissions": []
+}

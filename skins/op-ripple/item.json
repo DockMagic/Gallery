@@ -1,0 +1,11 @@
+{
+ "slug": "op-ripple",
+ "name": "Op Ripple",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 4,
+ "summary": "Fine black stripes and warped checkerboards give the Dock a sense of depth while each Widget rests on a solid white capsule.",
+ "style": "Stark stripes and checks, spherical warp illusion",
+ "animation": "Stripes creep sideways; hover warps them into a bulge.",
+ "permissions": []
+}

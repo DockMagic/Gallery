@@ -1,0 +1,11 @@
+{
+ "slug": "train-window",
+ "name": "Countryside Train",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 5,
+ "summary": "Take a window seat on a train that follows your local clock from dawn to dusk.",
+ "style": "parallax through window frames",
+ "animation": "Three-layer parallax scenery, clock-based sky, curtain sway on hover.",
+ "permissions": []
+}

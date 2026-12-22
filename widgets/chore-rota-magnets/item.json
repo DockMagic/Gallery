@@ -1,0 +1,11 @@
+{
+ "slug": "chore-rota-magnets",
+ "name": "Chore Rota",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 4,
+ "summary": "Share household chores with a kitchen chalkboard that shows whose turn it is today.",
+ "style": "Chalkboard with chalk doodles",
+ "animation": "Chalk names are rubbed out and redrawn when the rota turns.",
+ "permissions": []
+}

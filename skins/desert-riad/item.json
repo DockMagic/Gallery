@@ -1,0 +1,11 @@
+{
+ "slug": "desert-riad",
+ "name": "Riad Courtyard",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 3,
+ "summary": "Turn your Dock into a Moroccan courtyard with sand and rose plaster, patterned blue tile and a little fountain.",
+ "style": "architectural arched niches",
+ "animation": "Palm shadows move, water ripples, niche lamp eases on.",
+ "permissions": []
+}

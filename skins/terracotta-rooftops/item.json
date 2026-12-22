@@ -1,0 +1,11 @@
+{
+ "slug": "terracotta-rooftops",
+ "name": "Terracotta Roofs",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 3,
+ "summary": "A hillside town stretches across your Dock beneath a peach sky.",
+ "style": "warm townscape illustration",
+ "animation": "Windows light in turn, smoke curls, hover opens shutters.",
+ "permissions": []
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "coin-aquarium",
+ "name": "Coin Aquarium",
+ "kind": "widget",
+ "category": "Markets",
+ "complexity": 5,
+ "summary": "Turn your favorite crypto prices into a sunny little reef where each coin is a fish.",
+ "style": "sunny cartoon aquarium",
+ "animation": "Fish swim on smooth paths, rise or sink with price change, and release bubbles.",
+ "permissions": [
+  "network:api.coingecko.com",
+  "notifications"
+ ]
+}

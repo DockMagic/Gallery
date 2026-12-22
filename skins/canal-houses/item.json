@@ -1,0 +1,11 @@
+{
+ "slug": "canal-houses",
+ "name": "Canal Reflections",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 5,
+ "summary": "Tall, colorful houses line a quiet canal where a little boat slips past the reflections.",
+ "style": "urban row with mirrored water",
+ "animation": "Reflections ripple, a boat passes rarely, hover lights windows.",
+ "permissions": []
+}

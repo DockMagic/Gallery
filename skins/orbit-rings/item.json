@@ -1,0 +1,11 @@
+{
+ "slug": "orbit-rings",
+ "name": "Concentric Orbits",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 1,
+ "summary": "Tiny dots trace fine lavender orbits around each tile on a deep plum Dock.",
+ "style": "Flat deep plum, fine lavender circles",
+ "animation": "One dot orbits each ring at its own slow pace.",
+ "permissions": []
+}

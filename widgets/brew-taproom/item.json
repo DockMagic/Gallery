@@ -1,0 +1,13 @@
+{
+ "slug": "brew-taproom",
+ "name": "Taproom Charts",
+ "kind": "widget",
+ "category": "Dev Data",
+ "complexity": 3,
+ "summary": "Browse the most installed command-line tools and apps on a chalkboard menu.",
+ "style": "chalkboard taproom menu",
+ "animation": "Glasses fill with rising bubbles and chalk lines sketch themselves in.",
+ "permissions": [
+  "network:formulae.brew.sh"
+ ]
+}

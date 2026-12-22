@@ -1,0 +1,11 @@
+{
+ "slug": "decision-scale",
+ "name": "Weigh It",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 3,
+ "summary": "Put your reasons on a brass balance and see which side carries more weight.",
+ "style": "Antique brass balance scale",
+ "animation": "The beam tips with physical damping as weights are added.",
+ "permissions": []
+}

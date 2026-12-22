@@ -1,0 +1,11 @@
+{
+ "slug": "library-stacks",
+ "name": "Reading Room",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 2,
+ "summary": "A warm pool of lamplight falls across rows of old books on dark walnut shelves.",
+ "style": "dim scholarly interior",
+ "animation": "Dust floats; a book slides out on hover.",
+ "permissions": []
+}

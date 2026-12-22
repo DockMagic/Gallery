@@ -1,0 +1,11 @@
+{
+ "slug": "neighborhood-night",
+ "name": "Apartment Windows",
+ "kind": "skin",
+ "category": "Places",
+ "complexity": 3,
+ "summary": "A blue-grey apartment block brings warm windows and a curious cat to your Dock.",
+ "style": "cozy facade grid",
+ "animation": "Windows toggle slowly; hover lights the surrounding cluster.",
+ "permissions": []
+}

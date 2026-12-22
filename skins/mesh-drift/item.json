@@ -1,0 +1,11 @@
+{
+ "slug": "mesh-drift",
+ "name": "Mesh Drift",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 2,
+ "summary": "Deep violet, teal and ember orange melt together beneath fine film grain and a thin, glass-bright rim.",
+ "style": "Soft blurred colour pools, subtle grain, glassy edge",
+ "animation": "Colour pools wander over a minute; hover pulls a brighter pool to the tile.",
+ "permissions": []
+}
