@@ -1,0 +1,11 @@
+{
+ "slug": "capitals-globe-quiz",
+ "name": "Capital Quiz",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 3,
+ "summary": "Collect colourful passport stamps as you learn the capitals of 68 countries across six continents.",
+ "style": "Passport pages and ink stamps",
+ "animation": "A rubber stamp slams down on every correct answer.",
+ "permissions": []
+}

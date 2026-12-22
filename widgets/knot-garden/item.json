@@ -1,0 +1,11 @@
+{
+ "slug": "knot-garden",
+ "name": "Untangle Harbor",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 3,
+ "summary": "Drag striped boats across teal water until every rope lies clear.",
+ "style": "top-down painted harbour",
+ "animation": "Ropes swing and settle after drags and the harbour ripples when fully clear.",
+ "permissions": []
+}

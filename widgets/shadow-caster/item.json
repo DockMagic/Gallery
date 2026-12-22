@@ -1,0 +1,11 @@
+{
+ "slug": "shadow-caster",
+ "name": "Shadow Match",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 5,
+ "summary": "Arrange painted wooden blocks in a miniature theatre until their shadows fill the outline on the plaster wall.",
+ "style": "theatre stage with plaster wall",
+ "animation": "Live shadows follow dragged blocks and a warm lamp bloom celebrates a match.",
+ "permissions": []
+}

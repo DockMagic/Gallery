@@ -1,0 +1,11 @@
+{
+ "slug": "knot-tying-steps",
+ "name": "Knot Bench",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 3,
+ "summary": "Practice five useful knots with animated rope diagrams on khaki paper.",
+ "style": "Scout field manual illustration",
+ "animation": "The rope draws itself through each step of the knot.",
+ "permissions": []
+}

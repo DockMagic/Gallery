@@ -1,0 +1,11 @@
+{
+ "slug": "frosted-ribbed-glass",
+ "name": "Fluted Glass",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 3,
+ "summary": "Peach, mint and lilac drift behind bright vertical ribs of glass.",
+ "style": "reeded glass with colour orbs, light",
+ "animation": "Orbs drift and refract through ribs; hover clears the glass.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "music-note-reader",
+ "name": "Note Reader",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 4,
+ "summary": "Learn to read treble and bass clefs by naming notes, hearing them, and revisiting the ones that take you longest.",
+ "style": "Engraved sheet music on ivory",
+ "animation": "Notes slide along the staff and ripple with sound when correct.",
+ "permissions": []
+}

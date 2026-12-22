@@ -1,0 +1,11 @@
+{
+ "slug": "chunky-knit",
+ "name": "Cable Knit",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 4,
+ "summary": "Thick cream wool wraps the Dock in braided cables, with a loose red thread that sways along the top.",
+ "style": "soft knitted relief, light",
+ "animation": "Yarn strand sways; hovered stitches puff and settle.",
+ "permissions": []
+}

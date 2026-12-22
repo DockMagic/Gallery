@@ -1,0 +1,11 @@
+{
+ "slug": "flip-board",
+ "name": "Departure Flaps",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 4,
+ "summary": "A mostly still split-flap departure board brings a little mechanical motion to your Dock.",
+ "style": "Matte black flaps, centre split line, steel frame",
+ "animation": "Random blank flaps roll occasionally; hover flips the plates behind a tile.",
+ "permissions": []
+}

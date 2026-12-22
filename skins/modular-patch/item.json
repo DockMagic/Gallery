@@ -1,0 +1,11 @@
+{
+ "slug": "modular-patch",
+ "name": "Patch Bay",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 5,
+ "summary": "Patch Bay turns your Dock into a dark aluminium synth rack with a module for every Widget.",
+ "style": "Dark aluminium panels, coloured cables, knobs, scope window",
+ "animation": "Cables sway, knob marks creep, and hovering plugs a lit cable into the tile.",
+ "permissions": []
+}

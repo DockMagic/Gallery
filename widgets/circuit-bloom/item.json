@@ -1,0 +1,11 @@
+{
+ "slug": "circuit-bloom",
+ "name": "Circuit Bloom",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 3,
+ "summary": "Turn stained-glass vines to carry water from a little pot and coax a garden into bloom.",
+ "style": "art nouveau stained glass",
+ "animation": "Colour floods along connected vines and blossoms unfurl petal by petal.",
+ "permissions": []
+}

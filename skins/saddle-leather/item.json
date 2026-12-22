@@ -1,0 +1,11 @@
+{
+ "slug": "saddle-leather",
+ "name": "Saddle Leather",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 2,
+ "summary": "A warm tan leather strap wraps your Dock in cream stitching, with a brass buckle at one end and three punched holes at the other.",
+ "style": "leather strap ribbon",
+ "animation": "A slow oil sheen; hover presses a burnished dent.",
+ "permissions": []
+}

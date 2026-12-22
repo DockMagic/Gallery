@@ -1,0 +1,11 @@
+{
+ "slug": "key-row",
+ "name": "Felt and Keys",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 2,
+ "summary": "A glossy black piano finish brings a fine line of red felt and a little ivory keyboard to your Dock.",
+ "style": "Black lacquer, red felt line, thin ivory and ebony keys",
+ "animation": "Hover presses the keys under the tile in a soft chord.",
+ "permissions": []
+}

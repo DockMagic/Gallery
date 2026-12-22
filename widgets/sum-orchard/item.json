@@ -1,0 +1,11 @@
+{
+ "slug": "sum-orchard",
+ "name": "Sum Orchard",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 2,
+ "summary": "Pick numbered oranges to hit five daily targets in as few picks as possible.",
+ "style": "vintage fruit crate label",
+ "animation": "Fruit drops and bounces into the basket; overfilling tips it over.",
+ "permissions": []
+}

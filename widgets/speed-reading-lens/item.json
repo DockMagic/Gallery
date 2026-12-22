@@ -1,0 +1,11 @@
+{
+ "slug": "speed-reading-lens",
+ "name": "Read Lens",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 3,
+ "summary": "Practise speed reading one word at a time through a brass-rimmed glass lens on a walnut desk.",
+ "style": "Optical lens and typewriter focus",
+ "animation": "Words snap into the lens with a highlighted pivot letter.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "spectrum-wall",
+ "name": "Spectrum Wall",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 3,
+ "summary": "Turn your Dock into a black graphic equalizer that sways to an imaginary mellow song.",
+ "style": "Black, LED segments green to amber to red, peak dots",
+ "animation": "Imaginary levels rise and fall smoothly; hover lifts a swell under the tile.",
+ "permissions": []
+}

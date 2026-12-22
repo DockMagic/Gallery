@@ -1,0 +1,11 @@
+{
+ "slug": "lost-vowels",
+ "name": "Vowel Thief",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 2,
+ "summary": "Catch a letter-snatching raccoon by putting the missing vowels back into ten daily words and phrases.",
+ "style": "halftone comic book",
+ "animation": "Raccoon tiptoes in with letters and correct vowels zip back with comic pops.",
+ "permissions": []
+}

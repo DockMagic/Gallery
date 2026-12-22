@@ -1,0 +1,11 @@
+{
+ "slug": "word-kiln",
+ "name": "Letter Kiln",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 3,
+ "summary": "Build words from seven glowing clay tiles and earn glaze points before the tiles crack.",
+ "style": "ceramic kiln and glazes",
+ "animation": "Hot tiles glow and cool over time, then crack into shards when used up.",
+ "permissions": []
+}

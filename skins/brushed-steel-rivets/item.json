@@ -1,0 +1,11 @@
+{
+ "slug": "brushed-steel-rivets",
+ "name": "Riveted Zinc",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 1,
+ "summary": "A cool silver Dock with the frosty spangle of galvanized sheet and a worn stripe of workshop yellow.",
+ "style": "industrial sheet panels, light",
+ "animation": "Rivets turn on hover; otherwise still.",
+ "permissions": []
+}

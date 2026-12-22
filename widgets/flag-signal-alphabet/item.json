@@ -1,0 +1,11 @@
+{
+ "slug": "flag-signal-alphabet",
+ "name": "Signal Flags",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 2,
+ "summary": "Learn the maritime alphabet one bright, hand-drawn signal flag at a time.",
+ "style": "Bold geometric flags on canvas",
+ "animation": "Flags unfurl and ripple in a light breeze when hoisted.",
+ "permissions": []
+}

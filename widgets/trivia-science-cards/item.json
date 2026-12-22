@@ -1,0 +1,11 @@
+{
+ "slug": "trivia-science-cards",
+ "name": "Fact Or Myth",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 2,
+ "summary": "Guess whether a surprising headline is true or a myth, then read the story behind it.",
+ "style": "Tabloid headline collage",
+ "animation": "A giant stamp declares true or myth with torn paper.",
+ "permissions": []
+}

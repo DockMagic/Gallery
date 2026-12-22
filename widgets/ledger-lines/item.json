@@ -1,0 +1,11 @@
+{
+ "slug": "ledger-lines",
+ "name": "Fence The Flock",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 4,
+ "summary": "Stitch fences around a felt meadow so every sheep finds a pen and every number gets its flock.",
+ "style": "embroidered felt farm",
+ "animation": "Stitches sew along edges and satisfied sheep hop in place.",
+ "permissions": []
+}

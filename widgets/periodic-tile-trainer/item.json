@@ -1,0 +1,11 @@
+{
+ "slug": "periodic-tile-trainer",
+ "name": "Element Shelf",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 4,
+ "summary": "Explore all 118 elements in a velvet-lined specimen drawer and test your memory with short quizzes.",
+ "style": "Museum specimen drawer",
+ "animation": "Specimen samples shimmer and drawers slide when opened.",
+ "permissions": []
+}

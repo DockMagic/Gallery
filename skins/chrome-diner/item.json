@@ -1,0 +1,11 @@
+{
+ "slug": "chrome-diner",
+ "name": "Chrome Diner",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 3,
+ "summary": "Turn your Dock into a 1950s lunch counter with mint enamel, polished chrome and cherry-red stool cushions.",
+ "style": "Mint, cherry red, ribbed chrome, black-white checker",
+ "animation": "A gleam slides along the chrome and hover spins a stool-cap ring under tile.",
+ "permissions": []
+}

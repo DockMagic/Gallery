@@ -1,0 +1,11 @@
+{
+ "slug": "felt-patchwork",
+ "name": "Felt Applique",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 2,
+ "summary": "A little hand-sewn quilt for your Dock, with pale felt patches and buttons that twirl.",
+ "style": "hand-cut felt collage, light",
+ "animation": "Button spins and patch lifts on hover.",
+ "permissions": []
+}

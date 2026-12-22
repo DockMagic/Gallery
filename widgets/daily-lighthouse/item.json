@@ -1,0 +1,11 @@
+{
+ "slug": "daily-lighthouse",
+ "name": "Beam Keeper",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 3,
+ "summary": "Guide a lighthouse beam across a night sea to light all three boats.",
+ "style": "flat night-sea geometry",
+ "animation": "Beam traces its path segment by segment and boats brighten and rock.",
+ "permissions": []
+}

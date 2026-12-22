@@ -1,0 +1,11 @@
+{
+ "slug": "hammered-copper",
+ "name": "Hammered Copper",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 2,
+ "summary": "Turn your Dock into a hand-hammered copper tray with a rolled rim and a wash of blue-green patina.",
+ "style": "beaten metal with patina rim, light",
+ "animation": "Light angle drifts across dimples; hover rings brighten.",
+ "permissions": []
+}

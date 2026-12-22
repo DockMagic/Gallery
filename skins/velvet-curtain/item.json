@@ -1,0 +1,11 @@
+{
+ "slug": "velvet-curtain",
+ "name": "Velvet Drapes",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 3,
+ "summary": "Deep plum velvet, braided gold cord and a narrow wooden stage turn your Dock into a miniature theatre.",
+ "style": "theatrical drapery",
+ "animation": "Folds sway faintly; hover parts them to light.",
+ "permissions": []
+}

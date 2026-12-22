@@ -1,0 +1,11 @@
+{
+ "slug": "linen-sun",
+ "name": "Washed Linen",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 1,
+ "summary": "A quiet oatmeal weave catches slowly shifting window light.",
+ "style": "natural textile, frayed ends",
+ "animation": "Dappled light drifts; hover smooths the fabric.",
+ "permissions": []
+}

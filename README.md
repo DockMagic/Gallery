@@ -1,6 +1,6 @@
 # DockMagic Gallery
 
-101 Widgets and 101 Dock skins for [DockMagic](https://dockmagic.app), the customizable widget Dock for macOS. Every one was built by an AI coding agent through DockMagic's MCP server, from a plain description, then checked on a real DockMagic Dock: built fresh, run live, measured for CPU, restarted, and reviewed at every Dock size and edge.
+116 Widgets and 114 Dock skins for [DockMagic](https://dockmagic.app), the customizable widget Dock for macOS. Every one was built by an AI coding agent through DockMagic's MCP server, from a plain description, then checked on a real DockMagic Dock: built fresh, run live, measured for CPU, restarted, and reviewed at every Dock size and edge.
 
 - **Widgets** sit on the Dock as a tile and open a popup when you click them.
 - **Skins** restyle the Dock itself: its background, frame, hover and colours. Your Widgets stay on top.
@@ -69,10 +69,17 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 | | Name | What it is |
 |---|---|---|
+| <img src="widgets/capitals-globe-quiz/images/tile.webp" alt="" height="40"> | [Capital Quiz](widgets/capitals-globe-quiz) | Collect colourful passport stamps as you learn the capitals of 68 countries across six continents. |
+| <img src="widgets/periodic-tile-trainer/images/tile.webp" alt="" height="40"> | [Element Shelf](widgets/periodic-tile-trainer) | Explore all 118 elements in a velvet-lined specimen drawer and test your memory with short quizzes. |
+| <img src="widgets/trivia-science-cards/images/tile.webp" alt="" height="40"> | [Fact Or Myth](widgets/trivia-science-cards) | Guess whether a surprising headline is true or a myth, then read the story behind it. |
+| <img src="widgets/knot-tying-steps/images/tile.webp" alt="" height="40"> | [Knot Bench](widgets/knot-tying-steps) | Practice five useful knots with animated rope diagrams on khaki paper. |
 | <img src="widgets/mental-math-sprint/images/tile.webp" alt="" height="40"> | [Math Sprint](widgets/mental-math-sprint) | Give your brain a one-minute warm-up with quick arithmetic on a wooden-framed chalkboard. |
 | <img src="widgets/morse-lamp-trainer/images/tile.webp" alt="" height="40"> | [Morse Lamp](widgets/morse-lamp-trainer) | Learn to read and send Morse code with a brass signal lamp overlooking a foggy harbor. |
 | <img src="widgets/word-a-day-press/images/tile.webp" alt="" height="40"> | [My Word Press](widgets/word-a-day-press) | Learn one word a day with a little letterpress in your Dock. |
+| <img src="widgets/music-note-reader/images/tile.webp" alt="" height="40"> | [Note Reader](widgets/music-note-reader) | Learn to read treble and bass clefs by naming notes, hearing them, and revisiting the ones that take you longest. |
+| <img src="widgets/speed-reading-lens/images/tile.webp" alt="" height="40"> | [Read Lens](widgets/speed-reading-lens) | Practise speed reading one word at a time through a brass-rimmed glass lens on a walnut desk. |
 | <img src="widgets/leitner-box-cards/images/tile.webp" alt="" height="40"> | [Recall Boxes](widgets/leitner-box-cards) | Study under a green reading lamp with five oak drawers that bring tricky flashcards back sooner. |
+| <img src="widgets/flag-signal-alphabet/images/tile.webp" alt="" height="40"> | [Signal Flags](widgets/flag-signal-alphabet) | Learn the maritime alphabet one bright, hand-drawn signal flag at a time. |
 | <img src="widgets/times-table-garden/images/tile.webp" alt="" height="40"> | [Times Garden](widgets/times-table-garden) | Grow a stitched felt garden as you practise the 1 to 12 times tables. |
 | <img src="widgets/touch-type-rain/images/tile.webp" alt="" height="40"> | [Type Drops](widgets/touch-type-rain) | Practise typing in a minute of rain as words slide down a window overlooking a city at night. |
 
@@ -138,6 +145,19 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/name-wheel-picker/images/tile.webp" alt="" height="40"> | [Spin Wheel](widgets/name-wheel-picker) | Pick the next presenter or settle lunch with a spin of a painted fairground wheel. |
 | <img src="widgets/sticky-wall-notes/images/tile.webp" alt="" height="40"> | [Sticky Wall](widgets/sticky-wall-notes) | Keep ideas on named corkboards, pin the ones that matter and connect related notes with red string. |
 | <img src="widgets/decision-scale/images/tile.webp" alt="" height="40"> | [Weigh It](widgets/decision-scale) | Put your reasons on a brass balance and see which side carries more weight. |
+
+### Puzzles
+
+| | Name | What it is |
+|---|---|---|
+| <img src="widgets/daily-lighthouse/images/tile.webp" alt="" height="40"> | [Beam Keeper](widgets/daily-lighthouse) | Guide a lighthouse beam across a night sea to light all three boats. |
+| <img src="widgets/circuit-bloom/images/tile.webp" alt="" height="40"> | [Circuit Bloom](widgets/circuit-bloom) | Turn stained-glass vines to carry water from a little pot and coax a garden into bloom. |
+| <img src="widgets/ledger-lines/images/tile.webp" alt="" height="40"> | [Fence The Flock](widgets/ledger-lines) | Stitch fences around a felt meadow so every sheep finds a pen and every number gets its flock. |
+| <img src="widgets/word-kiln/images/tile.webp" alt="" height="40"> | [Letter Kiln](widgets/word-kiln) | Build words from seven glowing clay tiles and earn glaze points before the tiles crack. |
+| <img src="widgets/shadow-caster/images/tile.webp" alt="" height="40"> | [Shadow Match](widgets/shadow-caster) | Arrange painted wooden blocks in a miniature theatre until their shadows fill the outline on the plaster wall. |
+| <img src="widgets/sum-orchard/images/tile.webp" alt="" height="40"> | [Sum Orchard](widgets/sum-orchard) | Pick numbered oranges to hit five daily targets in as few picks as possible. |
+| <img src="widgets/knot-garden/images/tile.webp" alt="" height="40"> | [Untangle Harbor](widgets/knot-garden) | Drag striped boats across teal water until every rope lies clear. |
+| <img src="widgets/lost-vowels/images/tile.webp" alt="" height="40"> | [Vowel Thief](widgets/lost-vowels) | Catch a letter-snatching raccoon by putting the missing vowels back into ten daily words and phrases. |
 
 ### Sky
 
@@ -227,13 +247,29 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | | Name | What it is |
 |---|---|---|
 | <img src="skins/concrete-brutal/images/dock.webp" alt="" height="40"> | [Board Concrete](skins/concrete-brutal) | A square-edged slab of cool grey concrete carries the faint grain of the boards it was cast against. |
+| <img src="skins/chunky-knit/images/dock.webp" alt="" height="40"> | [Cable Knit](skins/chunky-knit) | Thick cream wool wraps the Dock in braided cables, with a loose red thread that sways along the top. |
 | <img src="skins/celadon-glaze/images/dock.webp" alt="" height="40"> | [Celadon Pool](skins/celadon-glaze) | A pale green ceramic Dock catches the light along its rim, with darker glaze settling into carved waves. |
 | <img src="skins/driftwood-shelf/images/dock.webp" alt="" height="40"> | [Driftwood Ledge](skins/driftwood-shelf) | A floating shelf of silver-grey driftwood gives your widgets a place to stand, with a loop of old twine wrapped around one end and two shells resting on the wood. |
+| <img src="skins/felt-patchwork/images/dock.webp" alt="" height="40"> | [Felt Applique](skins/felt-patchwork) | A little hand-sewn quilt for your Dock, with pale felt patches and buttons that twirl. |
+| <img src="skins/frosted-ribbed-glass/images/dock.webp" alt="" height="40"> | [Fluted Glass](skins/frosted-ribbed-glass) | Peach, mint and lilac drift behind bright vertical ribs of glass. |
 | <img src="skins/kintsugi-ceramic/images/dock.webp" alt="" height="40"> | [Gold Seam Pottery](skins/kintsugi-ceramic) | A creamy ceramic Dock with fine crackle and winding gold repairs that catch the light. |
+| <img src="skins/hammered-copper/images/dock.webp" alt="" height="40"> | [Hammered Copper](skins/hammered-copper) | Turn your Dock into a hand-hammered copper tray with a rolled rim and a wash of blue-green patina. |
 | <img src="skins/walnut-inlay/images/dock.webp" alt="" height="40"> | [Marquetry Walnut](skins/walnut-inlay) | Turn your Dock into a polished walnut jewellery box lid with maple and rosewood inlay. |
 | <img src="skins/raku-kiln/images/dock.webp" alt="" height="40"> | [Raku Embers](skins/raku-kiln) | A smoky black pottery Dock with shifting metallic glaze and fine cracks that glow like fresh embers. |
+| <img src="skins/brushed-steel-rivets/images/dock.webp" alt="" height="40"> | [Riveted Zinc](skins/brushed-steel-rivets) | A cool silver Dock with the frosty spangle of galvanized sheet and a worn stripe of workshop yellow. |
+| <img src="skins/saddle-leather/images/dock.webp" alt="" height="40"> | [Saddle Leather](skins/saddle-leather) | A warm tan leather strap wraps your Dock in cream stitching, with a brass buckle at one end and three punched holes at the other. |
 | <img src="skins/river-pebble-slate/images/dock.webp" alt="" height="40"> | [Slate Cleft](skins/river-pebble-slate) | A quiet slab of matte blue-grey stone frames each Widget in hand-drawn chalk. |
+| <img src="skins/velvet-curtain/images/dock.webp" alt="" height="40"> | [Velvet Drapes](skins/velvet-curtain) | Deep plum velvet, braided gold cord and a narrow wooden stage turn your Dock into a miniature theatre. |
+| <img src="skins/linen-sun/images/dock.webp" alt="" height="40"> | [Washed Linen](skins/linen-sun) | A quiet oatmeal weave catches slowly shifting window light. |
 | <img src="skins/denim-stitch/images/dock.webp" alt="" height="40"> | [Worn Denim](skins/denim-stitch) | Give your Dock the faded indigo weave and orange seams of a favourite pair of jeans. |
+
+### Music
+
+| | Name | What it is |
+|---|---|---|
+| <img src="skins/key-row/images/dock.webp" alt="" height="40"> | [Felt and Keys](skins/key-row) | A glossy black piano finish brings a fine line of red felt and a little ivory keyboard to your Dock. |
+| <img src="skins/modular-patch/images/dock.webp" alt="" height="40"> | [Patch Bay](skins/modular-patch) | Patch Bay turns your Dock into a dark aluminium synth rack with a module for every Widget. |
+| <img src="skins/spectrum-wall/images/dock.webp" alt="" height="40"> | [Spectrum Wall](skins/spectrum-wall) | Turn your Dock into a black graphic equalizer that sways to an imaginary mellow song. |
 
 ### Nature
 
@@ -282,6 +318,8 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/atomic-lounge/images/dock.webp" alt="" height="40"> | [Atomic Lounge](skins/atomic-lounge) | A deep petrol teal Dock with walnut trim and a playful touch of 1950s living room design. |
 | <img src="skins/beige-console/images/dock.webp" alt="" height="40"> | [Beige Console](skins/beige-console) | Give your Dock the warm, yellowed plastic casing of a home computer that never existed. |
 | <img src="skins/y2k-bubble/images/dock.webp" alt="" height="40"> | [Chrome Bubble](skins/y2k-bubble) | A liquid-silver Dock with ice-blue and pink reflections, glossy white jelly pills and a little turn-of-the-millennium sparkle. |
+| <img src="skins/chrome-diner/images/dock.webp" alt="" height="40"> | [Chrome Diner](skins/chrome-diner) | Turn your Dock into a 1950s lunch counter with mint enamel, polished chrome and cherry-red stool cushions. |
+| <img src="skins/flip-board/images/dock.webp" alt="" height="40"> | [Departure Flaps](skins/flip-board) | A mostly still split-flap departure board brings a little mechanical motion to your Dock. |
 | <img src="skins/nixie-glow/images/dock.webp" alt="" height="40"> | [Glow Tubes](skins/nixie-glow) | Give your Dock the cosy glow of an old electronics lab with glass tubes, brass sockets and dark walnut. |
 | <img src="skins/drive-in/images/dock.webp" alt="" height="40"> | [Marquee Lights](skins/drive-in) | Give your Dock the warm glow of an old cinema entrance with deep red velvet, scalloped gold trim and a slow chase of lights. |
 | <img src="skins/seventies-swoop/images/dock.webp" alt="" height="40"> | [Rainbow Swoop](skins/seventies-swoop) | A dark chocolate Dock with sweeping seventies stripes and the soft grain of an old print. |
