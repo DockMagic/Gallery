@@ -1,0 +1,11 @@
+{
+ "slug": "memory-lanterns",
+ "name": "Lantern Echo",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 1,
+ "summary": "Light paper lanterns in pairs and see how few tries you need to clear the night sky.",
+ "style": "festival paper lanterns",
+ "animation": "Lanterns swing on their strings and glide past each other during a breeze swap.",
+ "permissions": []
+}

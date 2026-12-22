@@ -1,0 +1,13 @@
+{
+ "slug": "posture-puppet",
+ "name": "Sit Tall",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 3,
+ "summary": "A little wooden mannequin slumps at its desk to remind you when it’s time to sit tall.",
+ "style": "Wooden artist mannequin on a desk",
+ "animation": "The mannequin slowly slouches and snaps upright when you check in.",
+ "permissions": [
+  "notifications"
+ ]
+}

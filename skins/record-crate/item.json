@@ -1,0 +1,11 @@
+{
+ "slug": "record-crate",
+ "name": "Spinning Vinyl",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 4,
+ "summary": "Turn your Dock into a warm walnut shelf of slowly spinning black records.",
+ "style": "Walnut deck, black grooves, coloured centre labels, tonearm",
+ "animation": "Records rotate slowly; hovering slides one out from behind the tile and speeds it.",
+ "permissions": []
+}

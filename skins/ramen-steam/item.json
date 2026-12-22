@@ -1,0 +1,11 @@
+{
+ "slug": "ramen-steam",
+ "name": "Broth Bowl",
+ "kind": "skin",
+ "category": "Food",
+ "complexity": 3,
+ "summary": "Turn your Dock into a bowl of golden noodle soup with a blue porcelain rim and a curl of steam.",
+ "style": "top-down food illustration with rim",
+ "animation": "Steam curls, oil circles drift, hover ripples broth.",
+ "permissions": []
+}

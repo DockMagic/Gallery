@@ -1,0 +1,11 @@
+{
+ "slug": "tabletop-quest",
+ "name": "Parchment Quest",
+ "kind": "skin",
+ "category": "Play",
+ "complexity": 4,
+ "summary": "A little red pawn follows your pointer across a parchment map of snowy peaks, pine forests and flag-topped towers.",
+ "style": "Parchment hexes, inked forests and towers, red token trail",
+ "animation": "A token walks the path to the hovered tile; a die tumbles occasionally.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "pill-blister-check",
+ "name": "Pill Strip",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 2,
+ "summary": "Pop a silver blister to keep track of your daily vitamins.",
+ "style": "Pharmacy blister pack, foil and teal",
+ "animation": "Each pill pops with a crinkle and the foil tears.",
+ "permissions": [
+  "notifications"
+ ]
+}

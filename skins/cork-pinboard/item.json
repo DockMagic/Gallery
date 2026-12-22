@@ -1,0 +1,11 @@
+{
+ "slug": "cork-pinboard",
+ "name": "Cork Pinboard",
+ "kind": "skin",
+ "category": "Studio",
+ "complexity": 3,
+ "summary": "A strip of speckled cork in an oak frame turns each Dock tile into a pinned white index card.",
+ "style": "Speckled cork, oak frame, white cards, coloured pins",
+ "animation": "Card corners flutter slightly; hover swings the card on its pin.",
+ "permissions": []
+}

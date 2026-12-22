@@ -1,0 +1,11 @@
+{
+ "slug": "cube-gardens",
+ "name": "Height Garden",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 4,
+ "summary": "Grow a skyline of boxwood hedges so every view matches the clues around your garden.",
+ "style": "isometric topiary diorama",
+ "animation": "Topiaries grow with a soft pop and sightlines sweep across on hover.",
+ "permissions": []
+}

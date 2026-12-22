@@ -1,0 +1,13 @@
+{
+ "slug": "sleep-winddown-lantern",
+ "name": "Wind Down",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 3,
+ "summary": "A glowing paper lantern counts down to bedtime while you put the day to rest.",
+ "style": "Indigo night with paper lanterns",
+ "animation": "Lanterns go out one by one as each step is done.",
+ "permissions": [
+  "notifications"
+ ]
+}

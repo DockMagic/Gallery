@@ -1,0 +1,11 @@
+{
+ "slug": "grand-staff",
+ "name": "Sheet Score",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 3,
+ "summary": "Turn your Dock into a strip of ivory manuscript paper with hand-drawn music in the margins.",
+ "style": "Ivory manuscript paper, fine staff lines, original note shapes",
+ "animation": "Notes glide slowly along the staff and hover sounds a ripple of accents.",
+ "permissions": []
+}

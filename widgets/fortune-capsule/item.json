@@ -1,0 +1,11 @@
+{
+ "slug": "fortune-capsule",
+ "name": "Capsule Oracle",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 2,
+ "summary": "Turn a candy-colored crank to find a tiny friend and a kind fortune or silly challenge.",
+ "style": "candy toy vending machine",
+ "animation": "Capsules jostle as the crank turns, one rolls out and splits open with a pop.",
+ "permissions": []
+}

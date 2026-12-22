@@ -1,0 +1,11 @@
+{
+ "slug": "bowling-lane",
+ "name": "Lane Nine",
+ "kind": "skin",
+ "category": "Play",
+ "complexity": 3,
+ "summary": "Turn your Dock into a late-night bowling lane with glossy dark boards, neon blue gutters and a quiet little strike.",
+ "style": "Polished wood boards, neon gutter lines, aim arrows",
+ "animation": "A ball rolls down the lane now and then; hover topples mini pins.",
+ "permissions": []
+}

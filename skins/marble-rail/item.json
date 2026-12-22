@@ -1,0 +1,11 @@
+{
+ "slug": "marble-rail",
+ "name": "Marble Rail",
+ "kind": "skin",
+ "category": "Play",
+ "complexity": 5,
+ "summary": "A miniature marble run winds through grooved birch rails around your Dock.",
+ "style": "Birch wood, grooved rails, swirled marbles, soft shadows",
+ "animation": "Marbles roll, drop and loop; hovering opens a gate so one circles that tile.",
+ "permissions": []
+}

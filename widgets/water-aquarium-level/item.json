@@ -1,0 +1,13 @@
+{
+ "slug": "water-aquarium-level",
+ "name": "Fish Hydration",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 3,
+ "summary": "Log a glass of water and watch a little fish swim higher as you reach your daily goal.",
+ "style": "Bright illustrated aquarium",
+ "animation": "Water sloshes and rises with each glass while fish swim.",
+ "permissions": [
+  "notifications"
+ ]
+}

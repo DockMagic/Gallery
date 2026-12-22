@@ -1,0 +1,11 @@
+{
+ "slug": "mood-weather-diary",
+ "name": "Inner Weather",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 4,
+ "summary": "Check in with yourself a few times a day and watch a month of feelings take shape in watercolor.",
+ "style": "Watercolor sky journal",
+ "animation": "Watercolor washes bloom into sun, cloud or storm.",
+ "permissions": []
+}

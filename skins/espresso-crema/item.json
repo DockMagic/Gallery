@@ -1,0 +1,11 @@
+{
+ "slug": "espresso-crema",
+ "name": "Crema Ripple",
+ "kind": "skin",
+ "category": "Food",
+ "complexity": 2,
+ "summary": "A thick white porcelain rim with a glossy highlight and soft inner shadow frames slowly turning hazelnut crema, dark tiger stripes and tiny bubbles.",
+ "style": "macro coffee with porcelain frame",
+ "animation": "Crema rotates slowly; hover stirs a local swirl.",
+ "permissions": []
+}

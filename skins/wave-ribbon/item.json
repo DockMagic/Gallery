@@ -1,0 +1,11 @@
+{
+ "slug": "wave-ribbon",
+ "name": "Waveform Ribbon",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 1,
+ "summary": "A single waveform drifts across midnight blue, fading from coral to violet.",
+ "style": "Flat midnight, single coral-to-violet waveform of rounded bars",
+ "animation": "The waveform scrolls very slowly; bars under the hovered tile rise.",
+ "permissions": []
+}

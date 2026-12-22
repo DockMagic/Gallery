@@ -1,0 +1,11 @@
+{
+ "slug": "sleep-cycle-calc",
+ "name": "Sleep Cycles",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 1,
+ "summary": "Plan when to go to bed or wake up with a little time built in to drift off.",
+ "style": "Constellation chart",
+ "animation": "Stars connect into arcs for each sleep cycle.",
+ "permissions": []
+}

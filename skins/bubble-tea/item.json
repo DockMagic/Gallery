@@ -1,0 +1,11 @@
+{
+ "slug": "bubble-tea",
+ "name": "Pearl Tea",
+ "kind": "skin",
+ "category": "Food",
+ "complexity": 3,
+ "summary": "Turn your Dock into a glossy cup of caramel milk tea with a wide straw and gently bobbing black pearls.",
+ "style": "playful liquid with physics-like pearls, light",
+ "animation": "Pearls jostle gently and bounce on hover.",
+ "permissions": []
+}

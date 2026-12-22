@@ -1,0 +1,11 @@
+{
+ "slug": "savings-jar-goals",
+ "name": "Coin Jars",
+ "kind": "widget",
+ "category": "Finance",
+ "complexity": 4,
+ "summary": "Watch copper coins pile up in a glass jar for each savings goal.",
+ "style": "Glass jars and copper coins on linen",
+ "animation": "Coins drop, bounce and stack as money is added.",
+ "permissions": []
+}

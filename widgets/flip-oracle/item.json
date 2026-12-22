@@ -1,0 +1,11 @@
+{
+ "slug": "flip-oracle",
+ "name": "Fair Toss",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 1,
+ "summary": "Settle a choice with a flip of an antique bronze coin on navy velvet.",
+ "style": "antique bronze on velvet",
+ "animation": "Coin spins in perspective with a moving glint and rattles to a stop.",
+ "permissions": []
+}

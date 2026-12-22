@@ -1,0 +1,11 @@
+{
+ "slug": "tape-spools",
+ "name": "Reel to Reel",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 3,
+ "summary": "A single Dock look brings a vintage studio tape machine to your desktop.",
+ "style": "Black panel, silver reels, tape path, cream meters",
+ "animation": "Reels turn, meter needles bob softly, hover engages the transport.",
+ "permissions": []
+}

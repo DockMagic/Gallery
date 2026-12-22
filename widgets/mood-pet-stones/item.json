@@ -1,0 +1,11 @@
+{
+ "slug": "mood-pet-stones",
+ "name": "Feeling Stones",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 2,
+ "summary": "Name a feeling, rate its strength, and place a painted pebble in a little sand garden.",
+ "style": "Zen river stones on wet sand",
+ "animation": "A chosen stone sinks into sand and leaves ripples.",
+ "permissions": []
+}

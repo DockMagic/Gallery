@@ -1,0 +1,11 @@
+{
+ "slug": "paper-cut-layers",
+ "name": "Paper Cut Valley",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 5,
+ "summary": "Six layers of cut paper turn your Dock into a valley of teal hills and fir trees under a golden sun.",
+ "style": "deep papercraft parallax, light",
+ "animation": "Layers parallax with the hovered tile; a paper bird glides by.",
+ "permissions": []
+}

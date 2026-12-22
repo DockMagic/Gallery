@@ -1,0 +1,11 @@
+{
+ "slug": "green-felt",
+ "name": "Card Table",
+ "kind": "skin",
+ "category": "Play",
+ "complexity": 2,
+ "summary": "Soft green felt, stitched leather and warm lamplight give your Dock the feel of a friendly evening game.",
+ "style": "Green felt texture, padded leather rail, poker-like chips",
+ "animation": "A lamp glow drifts and hover deals a card back under the tile.",
+ "permissions": []
+}

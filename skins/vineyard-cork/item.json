@@ -1,0 +1,11 @@
+{
+ "slug": "vineyard-cork",
+ "name": "Cork Cellar",
+ "kind": "skin",
+ "category": "Food",
+ "complexity": 1,
+ "summary": "A warm cork tray for your Dock, with a vine leaf, old wine stains and a fresh ruby ring wherever you pause.",
+ "style": "warm speckled cork",
+ "animation": "A ring stain draws and fades on hover.",
+ "permissions": []
+}

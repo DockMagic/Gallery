@@ -1,0 +1,11 @@
+{
+ "slug": "caffeine-halflife",
+ "name": "Caffeine Curve",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 3,
+ "summary": "Log coffee and tea in a kraft-paper notebook and see how much caffeine may still be around at bedtime.",
+ "style": "Coffee stains and barista notebook",
+ "animation": "The curve draws like spilled coffee and cup steam curls.",
+ "permissions": []
+}

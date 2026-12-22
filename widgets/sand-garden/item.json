@@ -1,0 +1,13 @@
+{
+ "slug": "sand-garden",
+ "name": "Sand Rake",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 4,
+ "summary": "Draw slow curves through warm sand and watch the furrows flow around river stones.",
+ "style": "tactile raked sand",
+ "animation": "Grooves form under the pointer with grain scatter; smoothing wipes like a board.",
+ "permissions": [
+  "files.save"
+ ]
+}

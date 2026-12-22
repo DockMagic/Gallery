@@ -1,0 +1,11 @@
+{
+ "slug": "bakery-crumb",
+ "name": "Morning Bakery",
+ "kind": "skin",
+ "category": "Food",
+ "complexity": 1,
+ "summary": "A flour-dusted wooden board brings the warmth of fresh bread to your Dock.",
+ "style": "soft warm bakery, light",
+ "animation": "A flour puff settles on hover.",
+ "permissions": []
+}

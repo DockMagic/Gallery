@@ -1,0 +1,11 @@
+{
+ "slug": "fader-desk",
+ "name": "Mixing Desk",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 3,
+ "summary": "Turn your Dock into a slate-grey studio console with a colour-coded fader and twin level meters for every Widget.",
+ "style": "Slate console, scribble strips, coloured fader caps, meters",
+ "animation": "Tiny meters move softly; hovering slides that channel's fader up.",
+ "permissions": []
+}

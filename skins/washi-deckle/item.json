@@ -1,0 +1,11 @@
+{
+ "slug": "washi-deckle",
+ "name": "Deckled Washi",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 1,
+ "summary": "A single sheet of warm ivory paper holds your widgets, with a soft indigo bloom wherever your pointer rests.",
+ "style": "irregular paper sheet, light",
+ "animation": "Watercolor blot blooms and fades on hover.",
+ "permissions": []
+}

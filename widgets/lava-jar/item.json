@@ -1,0 +1,11 @@
+{
+ "slug": "lava-jar",
+ "name": "Wax Lamp",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 3,
+ "summary": "A little seventies lamp brings drifting wax, brushed metal and a pool of warm light to your Dock.",
+ "style": "1970s lamp with glow spill",
+ "animation": "Metaball blobs rise, merge and split at a pace set by the heat slider.",
+ "permissions": []
+}

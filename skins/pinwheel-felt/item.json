@@ -1,0 +1,11 @@
+{
+ "slug": "pinwheel-felt",
+ "name": "Puzzle Pieces",
+ "kind": "skin",
+ "category": "Play",
+ "complexity": 2,
+ "summary": "Each Widget sits on a pastel jigsaw piece with fine paper grain, a layered cardboard edge and a soft contact shadow.",
+ "style": "Matte cardboard pieces, one per tile, gentle shadows",
+ "animation": "Hover lifts the piece; an idle piece wiggles rarely.",
+ "permissions": []
+}

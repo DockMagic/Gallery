@@ -1,0 +1,11 @@
+{
+ "slug": "spice-souk",
+ "name": "Spice Trays",
+ "kind": "skin",
+ "category": "Food",
+ "complexity": 3,
+ "summary": "Turn your Dock into a dark wooden market counter lined with brass trays of powdered spice.",
+ "style": "tray-per-tile saturated powders",
+ "animation": "Hover puffs spice dust that drifts and fades.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "gelato-stripes",
+ "name": "Gelato Scoops",
+ "kind": "skin",
+ "category": "Food",
+ "complexity": 3,
+ "summary": "Four pastel flavors melt slowly into a golden waffle cone along your Dock.",
+ "style": "pastel drips, waffle footing, light",
+ "animation": "Drips stretch slowly; hover releases sprinkles.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "matcha-latte",
+ "name": "Latte Swirl",
+ "kind": "skin",
+ "category": "Food",
+ "complexity": 2,
+ "summary": "A thick cream ceramic rim frames a pool of sage matcha with slow curls of milk and tiny foam bubbles.",
+ "style": "creamy liquid swirl, light",
+ "animation": "Milk swirls rotate slowly; hover pours latte art.",
+ "permissions": []
+}

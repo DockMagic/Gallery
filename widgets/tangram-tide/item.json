@@ -1,0 +1,11 @@
+{
+ "slug": "tangram-tide",
+ "name": "Driftwood Shapes",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 3,
+ "summary": "Fit six pieces of sun-bleached wood into a sea animal traced in warm sand.",
+ "style": "sun-bleached driftwood on sand",
+ "animation": "Lifted pieces cast deeper shadows, snap home, and a wave washes over the solve.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "pocket-pond",
+ "name": "Koi Saucer",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 4,
+ "summary": "Two koi glide through a little stone basin in the indigo, gold and vermilion of a Japanese woodblock print.",
+ "style": "top-down woodblock pond",
+ "animation": "Fish undulate along curved paths and clicks send overlapping ripple rings.",
+ "permissions": []
+}

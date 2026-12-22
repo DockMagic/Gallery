@@ -1,0 +1,11 @@
+{
+ "slug": "walnut-board",
+ "name": "Walnut Board",
+ "kind": "skin",
+ "category": "Play",
+ "complexity": 2,
+ "summary": "A quiet wooden game board for your Dock, with glossy black and ivory stones on deep walnut.",
+ "style": "Dark walnut grain, engraved grid, black and white stones",
+ "animation": "Stones settle with a small drop; hover places a stone beside the tile.",
+ "permissions": []
+}

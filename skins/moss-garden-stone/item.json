@@ -1,0 +1,11 @@
+{
+ "slug": "moss-garden-stone",
+ "name": "Velvet Moss",
+ "kind": "skin",
+ "category": "Garden",
+ "complexity": 2,
+ "summary": "A garden path of flat, speckled grey stones winds through deep green moss, dotted with tiny red mushrooms and glints of dew.",
+ "style": "lush stepping-stone cells",
+ "animation": "Dew sparkles; hovered stone sinks into fluffy moss.",
+ "permissions": []
+}

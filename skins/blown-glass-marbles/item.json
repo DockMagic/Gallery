@@ -1,0 +1,11 @@
+{
+ "slug": "blown-glass-marbles",
+ "name": "Murrine Glass",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 4,
+ "summary": "Tiny flowers and rings glow inside a glossy cobalt Dock like slices of colored glass in a paperweight.",
+ "style": "millefiori glasswork",
+ "animation": "Discs glow in waves and swirl toward the hovered tile.",
+ "permissions": []
+}

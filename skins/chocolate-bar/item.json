@@ -1,0 +1,11 @@
+{
+ "slug": "chocolate-bar",
+ "name": "Chocolate Squares",
+ "kind": "skin",
+ "category": "Food",
+ "complexity": 2,
+ "summary": "Turn your Dock into a bar of dark chocolate with glossy squares, hazelnut bumps and a folded gold wrapper.",
+ "style": "segmented cells, glossy confection",
+ "animation": "Sheen drifts; hovered square lifts and tilts.",
+ "permissions": []
+}

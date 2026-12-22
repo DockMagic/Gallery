@@ -1,0 +1,11 @@
+{
+ "slug": "box-breathing-shape",
+ "name": "Breath Shapes",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 2,
+ "summary": "Follow a soft clay face through a guided breathing session, with gentle tones if you like.",
+ "style": "Soft gradient clay blob",
+ "animation": "A blob inflates, holds as a square and deflates with the breath.",
+ "permissions": []
+}

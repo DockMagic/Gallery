@@ -1,0 +1,11 @@
+{
+ "slug": "gratitude-lanterns-sky",
+ "name": "Gratitude Sky",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 2,
+ "summary": "Write one thing you’re grateful for each evening and watch it rise into a sky of glowing paper lanterns.",
+ "style": "Festival sky lanterns, painted dusk",
+ "animation": "A lantern lifts off and drifts into the evening sky.",
+ "permissions": []
+}

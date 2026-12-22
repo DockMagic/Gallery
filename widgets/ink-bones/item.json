@@ -1,0 +1,11 @@
+{
+ "slug": "ink-bones",
+ "name": "Oracle Sticks",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 2,
+ "summary": "Hold a painted cup to draw a numbered bamboo stick and a little verse, just for fun.",
+ "style": "ink brush and red seal",
+ "animation": "Sticks rattle and rise until one tips out, then a seal stamps the reading.",
+ "permissions": []
+}

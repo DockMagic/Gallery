@@ -1,0 +1,11 @@
+{
+ "slug": "magnet-fridge",
+ "name": "Fridge Magnets",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 2,
+ "summary": "Make silly sentences or leave yourself a note on a mint-green fridge door.",
+ "style": "retro mint enamel fridge",
+ "animation": "Magnets tilt with drag velocity and snap flat, scattering on shake.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "note-strip",
+ "name": "Note Strip",
+ "kind": "skin",
+ "category": "Studio",
+ "complexity": 2,
+ "summary": "Give each Dock tile its own pastel sticky note on an off-white wall.",
+ "style": "Off-white wall, square notes, curled corners, soft shadows",
+ "animation": "Corners curl a little on hover, with occasional faint flutter.",
+ "permissions": []
+}

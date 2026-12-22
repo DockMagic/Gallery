@@ -1,0 +1,13 @@
+{
+ "slug": "eye-rest-horizon",
+ "name": "Look Away",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 2,
+ "summary": "A sleepy little eye reminds you every 20 minutes to look into the distance for 20 seconds.",
+ "style": "Layered distant landscape, misty",
+ "animation": "A cartoon eye blinks and the landscape drifts in parallax.",
+ "permissions": [
+  "notifications"
+ ]
+}

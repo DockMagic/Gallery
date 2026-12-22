@@ -1,0 +1,11 @@
+{
+ "slug": "dice-tray",
+ "name": "Felt Dice Tray",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 4,
+ "summary": "Flick swirled resin dice across a green felt tray edged in burgundy leather, then glance at the Dock for your total.",
+ "style": "leather tray with resin dice",
+ "animation": "Flicked dice tumble, collide and settle with a final face-up wobble.",
+ "permissions": []
+}

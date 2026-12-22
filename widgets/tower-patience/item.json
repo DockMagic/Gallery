@@ -1,0 +1,11 @@
+{
+ "slug": "tower-patience",
+ "name": "Moth Patience",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 4,
+ "summary": "Guide 36 illustrated moths to four lamps in a quiet game of solitaire on deep indigo.",
+ "style": "Victorian entomology plates",
+ "animation": "Cards glide and fan on drag; finished stacks release fluttering moths.",
+ "permissions": []
+}

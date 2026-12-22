@@ -1,0 +1,13 @@
+{
+ "slug": "step-away-kettle",
+ "name": "Tea Steeper",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 2,
+ "summary": "Pick a tea and watch the pot deepen in colour until it’s time to pour.",
+ "style": "Cast iron kettle and woodblock print",
+ "animation": "Leaves swirl and water darkens as the tea steeps.",
+ "permissions": [
+  "notifications"
+ ]
+}

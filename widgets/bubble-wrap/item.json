@@ -1,0 +1,11 @@
+{
+ "slug": "bubble-wrap",
+ "name": "Pop Sheet",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 1,
+ "summary": "Pop glossy bubbles on a soft blue sheet for a quiet break.",
+ "style": "glossy translucent plastic",
+ "animation": "Bubbles squash then snap into wrinkles, with rare confetti from golden ones.",
+ "permissions": []
+}

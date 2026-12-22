@@ -1,0 +1,11 @@
+{
+ "slug": "cabinet-art",
+ "name": "Cabinet Side",
+ "kind": "skin",
+ "category": "Play",
+ "complexity": 3,
+ "summary": "Turn your Dock into a black laminate arcade panel with chrome trim, candy-coloured buttons and a little ball-top joystick.",
+ "style": "Black laminate, chrome trim, neon diagonal stripes, round buttons",
+ "animation": "Marquee glow breathes; hovering presses a chunky button beside the tile.",
+ "permissions": []
+}

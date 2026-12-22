@@ -1,0 +1,11 @@
+{
+ "slug": "kinetic-pendulums",
+ "name": "Pendulum Choir",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 2,
+ "summary": "Watch polished steel pendulums slip into rippling waves and swing back into line in silence.",
+ "style": "gallery kinetic sculpture",
+ "animation": "Phase-shifted pendulums form travelling waves and realign, casting soft shadows.",
+ "permissions": []
+}

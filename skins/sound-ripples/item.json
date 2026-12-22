@@ -1,0 +1,11 @@
+{
+ "slug": "sound-ripples",
+ "name": "Resonance",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 4,
+ "summary": "Thousands of dark sand grains trace the changing patterns of a vibrating plate on your Dock.",
+ "style": "Pale metal plate, fine sand grains forming nodal figures",
+ "animation": "Grains migrate between resonance figures; hover shakes them into a new shape.",
+ "permissions": []
+}

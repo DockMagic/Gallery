@@ -1,0 +1,11 @@
+{
+ "slug": "berry-jam-jars",
+ "name": "Pantry Jars",
+ "kind": "skin",
+ "category": "Food",
+ "complexity": 3,
+ "summary": "Turn your Dock into a farmhouse shelf lined with jars of strawberry, apricot, blueberry and fig jam.",
+ "style": "jar-per-tile cottage pantry",
+ "animation": "Light glints in jars; hovered jar wobbles.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "meditation-bowl-timer",
+ "name": "Singing Bowl",
+ "kind": "widget",
+ "category": "Wellbeing",
+ "complexity": 2,
+ "summary": "Settle into a timed meditation with a resonant bronze bowl tone generated on your computer.",
+ "style": "Hammered bronze, incense smoke",
+ "animation": "Rings ripple across the bowl and incense smoke curls upward.",
+ "permissions": []
+}
