@@ -1,0 +1,11 @@
+{
+ "slug": "kanban-conveyor",
+ "name": "Conveyor Tasks",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 4,
+ "summary": "Turn each task into a cardboard parcel and guide it along a little factory conveyor.",
+ "style": "Friendly factory illustration",
+ "animation": "Belt rollers turn and parcels glide to the next station.",
+ "permissions": []
+}

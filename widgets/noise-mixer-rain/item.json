@@ -1,0 +1,11 @@
+{
+ "slug": "noise-mixer-rain",
+ "name": "Cafe Mixer",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 4,
+ "summary": "Blend five sounds generated on your Mac with a walnut hi-fi built for quiet concentration.",
+ "style": "Skeuomorphic hi-fi sliders on walnut",
+ "animation": "VU needles bounce with the mix and a scene window reacts.",
+ "permissions": []
+}

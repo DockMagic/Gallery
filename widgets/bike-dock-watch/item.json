@@ -1,0 +1,15 @@
+{
+ "slug": "bike-dock-watch",
+ "name": "Bike Dock Watch",
+ "kind": "widget",
+ "category": "Places",
+ "complexity": 4,
+ "summary": "Check for a bike before leaving home and an empty slot before riding back.",
+ "style": "transit-poster screen print",
+ "animation": "Wheel spokes spin briefly on updates and bike slots snap in and out.",
+ "permissions": [
+  "network:api.citybik.es",
+  "notifications",
+  "links:citybik.es"
+ ]
+}

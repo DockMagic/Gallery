@@ -1,0 +1,13 @@
+{
+ "slug": "focus-hours-bars",
+ "name": "Focus Skyline",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 3,
+ "summary": "Turn your focus sessions into a pixel city at dusk, with a new floor for every half hour you spend on a project.",
+ "style": "Isometric pixel city at dusk",
+ "animation": "New floors stack onto buildings and windows light up.",
+ "permissions": [
+  "files.save"
+ ]
+}

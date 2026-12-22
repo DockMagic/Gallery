@@ -1,0 +1,11 @@
+{
+ "slug": "moonlit-tide",
+ "name": "Moon Tide",
+ "kind": "skin",
+ "category": "Sky",
+ "complexity": 3,
+ "summary": "A softly cratered full moon casts a broken trail of silver across three layers of rolling waves.",
+ "style": "nocturne with layered waves",
+ "animation": "Waves roll in offset layers; the hovered crest swells.",
+ "permissions": []
+}

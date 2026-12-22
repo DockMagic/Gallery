@@ -1,0 +1,11 @@
+{
+ "slug": "thunderhead-evening",
+ "name": "Thunderhead",
+ "kind": "skin",
+ "category": "Sky",
+ "complexity": 4,
+ "summary": "A summer storm rolls across your Dock at dusk, with peach light catching the tops of violet-grey clouds.",
+ "style": "volumetric painterly clouds",
+ "animation": "Clouds billow slowly, rare soft inner glow, hover lights a cell.",
+ "permissions": []
+}

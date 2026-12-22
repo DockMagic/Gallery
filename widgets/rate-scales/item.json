@@ -1,0 +1,13 @@
+{
+ "slug": "rate-scales",
+ "name": "Rate Scales",
+ "kind": "widget",
+ "category": "Markets",
+ "complexity": 2,
+ "summary": "Watch your travel money change hands on a little brass balance set against dark walnut.",
+ "style": "antique merchant brass",
+ "animation": "Balance beam swings with damped physics while coins drop onto the pans.",
+ "permissions": [
+  "network:api.frankfurter.dev"
+ ]
+}

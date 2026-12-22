@@ -1,0 +1,11 @@
+{
+ "slug": "whiplash-vine",
+ "name": "Whiplash Curves",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 4,
+ "summary": "Turn your Dock into an Art Nouveau poster with curling vines and tiny mosaic medallions on warm parchment.",
+ "style": "Parchment, olive and ochre whiplash lines, arched tops",
+ "animation": "Curves draw themselves slowly; hovering grows a tendril around the tile.",
+ "permissions": []
+}

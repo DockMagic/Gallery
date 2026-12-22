@@ -1,0 +1,11 @@
+{
+ "slug": "sticky-wall-notes",
+ "name": "Sticky Wall",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 5,
+ "summary": "Keep ideas on named corkboards, pin the ones that matter and connect related notes with red string.",
+ "style": "Cork board with paper notes and pins",
+ "animation": "Notes lift, tilt while dragged and flutter when pinned.",
+ "permissions": []
+}

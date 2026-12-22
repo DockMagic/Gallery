@@ -1,0 +1,11 @@
+{
+ "slug": "wash-bleed",
+ "name": "Wet Wash",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 4,
+ "summary": "Cerulean, rose and yellow ochre bleed together on textured white paper with a torn edge.",
+ "style": "Textured paper, soft blooms of cerulean, rose, ochre, ragged edges",
+ "animation": "Pigment blooms expand and fade; hover drops a fresh bloom under the tile.",
+ "permissions": []
+}

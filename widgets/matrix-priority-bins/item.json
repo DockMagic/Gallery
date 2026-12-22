@@ -1,0 +1,11 @@
+{
+ "slug": "matrix-priority-bins",
+ "name": "Priority Bins",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 3,
+ "summary": "Sort tasks by urgency and importance on a mid-century desk with four metal paper trays.",
+ "style": "Office desk trays seen from above",
+ "animation": "Paper slips slide and settle into the tray you drop them in.",
+ "permissions": []
+}

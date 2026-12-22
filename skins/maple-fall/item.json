@@ -1,0 +1,11 @@
+{
+ "slug": "maple-fall",
+ "name": "Maple Drift",
+ "kind": "skin",
+ "category": "Seasons",
+ "complexity": 3,
+ "summary": "A soft golden glow falls across dark brown wood tones and a drift of autumn maple leaves.",
+ "style": "rich autumnal collage",
+ "animation": "Single leaves tumble; hover gusts the pile and it resettles.",
+ "permissions": []
+}

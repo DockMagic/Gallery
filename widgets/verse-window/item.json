@@ -1,0 +1,13 @@
+{
+ "slug": "verse-window",
+ "name": "Verse Window",
+ "kind": "widget",
+ "category": "News",
+ "complexity": 1,
+ "summary": "Open a moonlit window on a short English poem each day.",
+ "style": "evening windowsill illustration",
+ "animation": "Curtains part and poem lines rise in gently one at a time.",
+ "permissions": [
+  "network:poetrydb.org"
+ ]
+}

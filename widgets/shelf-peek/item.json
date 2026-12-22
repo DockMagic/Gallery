@@ -1,0 +1,15 @@
+{
+ "slug": "shelf-peek",
+ "name": "Shelf Peek",
+ "kind": "widget",
+ "category": "News",
+ "complexity": 2,
+ "summary": "Pull a surprise book from a tiny walnut shelf and save the ones you’d like to read.",
+ "style": "walnut bookshelf with cloth spines",
+ "animation": "A spine tilts out of the row and the cover swings open in perspective.",
+ "permissions": [
+  "network:openlibrary.org",
+  "network:covers.openlibrary.org",
+  "links:openlibrary.org"
+ ]
+}

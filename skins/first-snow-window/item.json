@@ -1,0 +1,11 @@
+{
+ "slug": "first-snow-window",
+ "name": "First Snow Sill",
+ "kind": "skin",
+ "category": "Seasons",
+ "complexity": 2,
+ "summary": "Soft flakes settle on a white painted wooden sill beside one red mitten.",
+ "style": "quiet winter pastel",
+ "animation": "Flakes fall slowly, mounds grow and reset, hover puffs snow.",
+ "permissions": []
+}

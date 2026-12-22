@@ -1,0 +1,11 @@
+{
+ "slug": "linocut-night",
+ "name": "Lino Night",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 2,
+ "summary": "A cream crescent and rolling gouge marks turn your Dock into a two-colour linocut print.",
+ "style": "Ink black, cream carved strokes, rough moon and rays",
+ "animation": "Gouge-mark rays flicker subtly and hover reveals carved strokes around tile.",
+ "permissions": []
+}

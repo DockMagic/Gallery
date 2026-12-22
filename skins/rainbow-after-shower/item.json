@@ -1,0 +1,11 @@
+{
+ "slug": "rainbow-after-shower",
+ "name": "After Shower",
+ "kind": "skin",
+ "category": "Sky",
+ "complexity": 2,
+ "summary": "A soft double rainbow stretches across a clear blue sky above a sliver of fresh green hillside.",
+ "style": "clean pastel sky",
+ "animation": "Clouds creep; rainbow intensifies locally on hover.",
+ "permissions": []
+}

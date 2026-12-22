@@ -1,0 +1,11 @@
+{
+ "slug": "memphis-party",
+ "name": "Squiggle Club",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 2,
+ "summary": "A playful ’80s Memphis Dock pairs crisp white tiles with a scattering of bright shapes on pale mint.",
+ "style": "Pale mint, coral, black squiggles, offset shadows",
+ "animation": "Shapes wobble gently; hovering bounces a coral plate under the tile.",
+ "permissions": []
+}

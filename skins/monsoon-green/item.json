@@ -1,0 +1,11 @@
+{
+ "slug": "monsoon-green",
+ "name": "Monsoon Window",
+ "kind": "skin",
+ "category": "Seasons",
+ "complexity": 4,
+ "summary": "Watch a tropical downpour from the shelter of a porch, with glossy banana leaves framing your Dock.",
+ "style": "lush saturated tropical",
+ "animation": "Rain streaks fall, tips drip, hover tips a leaf and pours.",
+ "permissions": []
+}

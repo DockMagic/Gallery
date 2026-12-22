@@ -1,0 +1,11 @@
+{
+ "slug": "golden-hour-field",
+ "name": "Golden Hour",
+ "kind": "skin",
+ "category": "Seasons",
+ "complexity": 2,
+ "summary": "A wheat field sways in the last light of the day, with soft circles of sunlight drifting through amber haze.",
+ "style": "warm backlit bokeh",
+ "animation": "Wheat sways, light orbs float, hover bows the stalks.",
+ "permissions": []
+}

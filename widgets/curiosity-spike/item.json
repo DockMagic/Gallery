@@ -1,0 +1,17 @@
+{
+ "slug": "curiosity-spike",
+ "name": "Curiosity Spike",
+ "kind": "widget",
+ "category": "News",
+ "complexity": 3,
+ "summary": "See which encyclopedia articles drew the most readers yesterday and which ones suddenly took off.",
+ "style": "neo-brutalist blocks",
+ "animation": "Rank blocks slam in one by one with hard shadows and sparklines draw left to right.",
+ "permissions": [
+  "network:wikimedia.org",
+  "links:en.wikipedia.org",
+  "links:es.wikipedia.org",
+  "links:fr.wikipedia.org",
+  "links:de.wikipedia.org"
+ ]
+}

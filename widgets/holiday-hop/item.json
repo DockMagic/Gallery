@@ -1,0 +1,13 @@
+{
+ "slug": "holiday-hop",
+ "name": "Holiday Hop",
+ "kind": "widget",
+ "category": "Places",
+ "complexity": 2,
+ "summary": "Count down to your next public holiday and spot chances to turn one day of leave into four days off.",
+ "style": "festive bunting and chunky type",
+ "animation": "Bunting sways softly and confetti bursts once on holidays.",
+ "permissions": [
+  "network:date.nager.at"
+ ]
+}

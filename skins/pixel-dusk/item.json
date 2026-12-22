@@ -1,0 +1,11 @@
+{
+ "slug": "pixel-dusk",
+ "name": "Pixel Dusk",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 3,
+ "summary": "A tiny pixel city follows your local clock from blue-grey daylight through a plum and orange sunset into deep navy night.",
+ "style": "Dithered gradient sky, pixel rooftops, tiny lit windows",
+ "animation": "Windows toggle now and then, a pixel comet passes, sky follows the clock.",
+ "permissions": []
+}

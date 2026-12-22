@@ -1,0 +1,11 @@
+{
+ "slug": "ink-circle",
+ "name": "Ink Circle",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 3,
+ "summary": "A dry brush stroke and a single vermilion dot bring a quiet touch of ink to ivory rice paper.",
+ "style": "Ivory rice paper, black brush textures, single vermilion dot",
+ "animation": "Hovering paints an ink circle around the tile stroke by stroke.",
+ "permissions": []
+}

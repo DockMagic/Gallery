@@ -1,0 +1,14 @@
+{
+ "slug": "sky-traffic",
+ "name": "Sky Traffic",
+ "kind": "widget",
+ "category": "Places",
+ "complexity": 5,
+ "summary": "Watch nearby aircraft cross an amber radar scope and collect the countries you spot.",
+ "style": "amber air-traffic radar",
+ "animation": "Sweep arm lights up blips as it passes and planes glide between updates along their heading.",
+ "permissions": [
+  "network:opensky-network.org",
+  "network:geocoding-api.open-meteo.com"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "grid-leaf",
+ "name": "Grid Leaf",
+ "kind": "widget",
+ "category": "Places",
+ "complexity": 3,
+ "summary": "Find the cleanest three hours to run your washing machine in Great Britain.",
+ "style": "botanical line art on recycled paper",
+ "animation": "Branches grow to their fuel share and leaves flutter when the data updates.",
+ "permissions": [
+  "network:api.carbonintensity.org.uk",
+  "notifications"
+ ]
+}

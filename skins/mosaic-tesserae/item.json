@@ -1,0 +1,11 @@
+{
+ "slug": "mosaic-tesserae",
+ "name": "Tesserae",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 3,
+ "summary": "Tiny pieces of lapis blue and gold turn your Dock into a gently shimmering mosaic.",
+ "style": "Deep lapis mosaic, gold border rows, irregular grout",
+ "animation": "A soft light sweeps and makes gold tesserae glint; hover lights a halo ring.",
+ "permissions": []
+}

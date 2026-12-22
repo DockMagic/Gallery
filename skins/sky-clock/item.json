@@ -1,0 +1,11 @@
+{
+ "slug": "sky-clock",
+ "name": "Sky Clock",
+ "kind": "skin",
+ "category": "Sky",
+ "complexity": 5,
+ "summary": "Watch a little sky change with your local time, from peach-pink dawn to a starry indigo night.",
+ "style": "clock-driven layered landscape",
+ "animation": "Palette and sun position update each minute; night stars twinkle slowly.",
+ "permissions": []
+}

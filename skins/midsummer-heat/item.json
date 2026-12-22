@@ -1,0 +1,11 @@
+{
+ "slug": "midsummer-heat",
+ "name": "Heat Haze",
+ "kind": "skin",
+ "category": "Seasons",
+ "complexity": 3,
+ "summary": "A pale sun hangs over a strip of dry grass, with a patch of cool blue shade wherever your pointer lands.",
+ "style": "sun-bleached graphic",
+ "animation": "Heat shimmer wavers and sun rings turn; hover brings still shade.",
+ "permissions": []
+}

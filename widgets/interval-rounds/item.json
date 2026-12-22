@@ -1,0 +1,13 @@
+{
+ "slug": "interval-rounds",
+ "name": "Round Bell",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 3,
+ "summary": "Time a workout or a work sprint with a ringside scoreboard and a bell at each change.",
+ "style": "Boxing ring scoreboard",
+ "animation": "A ring rope meter drains and round cards flip between rounds.",
+ "permissions": [
+  "notifications"
+ ]
+}

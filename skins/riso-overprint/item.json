@@ -1,0 +1,11 @@
+{
+ "slug": "riso-overprint",
+ "name": "Riso Overprint",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 3,
+ "summary": "Fluorescent pink and deep teal meet in dark purple on warm, grainy paper.",
+ "style": "Uncoated white, fluorescent pink and teal, multiply overlaps, grain",
+ "animation": "Ink layers drift a point apart and back; hover misregisters around the tile.",
+ "permissions": []
+}

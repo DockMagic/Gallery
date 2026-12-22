@@ -1,0 +1,14 @@
+{
+ "slug": "tonight-on-air",
+ "name": "Tonight On Air",
+ "kind": "widget",
+ "category": "News",
+ "complexity": 3,
+ "summary": "A little wood-panel television counts down to the next episode of any show you follow.",
+ "style": "1970s wood-panel television",
+ "animation": "Screen collapses to a line and blooms back with brief static when switching shows.",
+ "permissions": [
+  "network:api.tvmaze.com",
+  "notifications"
+ ]
+}

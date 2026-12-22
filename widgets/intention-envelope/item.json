@@ -1,0 +1,11 @@
+{
+ "slug": "intention-envelope",
+ "name": "Focus Envelope",
+ "kind": "widget",
+ "category": "Focus",
+ "complexity": 2,
+ "summary": "Write down one thing you intend to finish, seal it for a timed session, then open it and say how it went.",
+ "style": "Stationery with wax seal",
+ "animation": "The letter folds into an envelope and the wax seal stamps.",
+ "permissions": []
+}

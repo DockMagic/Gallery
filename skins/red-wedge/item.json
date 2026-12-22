@@ -1,0 +1,11 @@
+{
+ "slug": "red-wedge",
+ "name": "Red Wedge",
+ "kind": "skin",
+ "category": "Art",
+ "complexity": 3,
+ "summary": "A wordless constructivist poster brings vermilion ink and sharp black diagonals to your Dock.",
+ "style": "Aged cream, vermilion, black, hard diagonals, circles",
+ "animation": "A large wedge eases back and forth; hover drives a red arrow to the tile.",
+ "permissions": []
+}

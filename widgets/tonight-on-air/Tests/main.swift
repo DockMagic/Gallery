@@ -1,0 +1,37 @@
+import Foundation
+let shows = try JSONDecoder().decode([Match].self,from:sample("search.json"))
+expectEqual(shows.first?.show.id,139)
+let list = try JSONDecoder().decode([Episode].self,from:sample("episodes.json"))
+expectEqual(list.first?.label,"Season 1 · Episode 1")
+expectEqual(list.first?.airdate,"2012-04-15")
+expect(Guide.searchURL("A & B+").hasSuffix("A%20%26%20B%2B"),"query escapes punctuation")
+func episode(_ day:String?,_ n:Int? = 1) -> Episode { Episode(season:1,number:n,airdate:day) }
+let now = Guide.morning("2028-02-28")!
+let a = episode("2028-02-29"), b = episode("2028-03-01")
+expectEqual(b.days(now),2)
+expectEqual(a.days(now),1)
+expectEqual(episode("2027-02-29").date(),nil)
+expectEqual(episode(nil).date(),nil)
+expectEqual(episode("").date(),nil)
+let zone = TimeZone(identifier:"America/New_York")!
+expectEqual(episode("2026-03-09").days(episode("2026-03-08").date(zone)!,zone:zone),1)
+expectEqual(episode("2027-01-01").days(Guide.morning("2026-12-31")!),1)
+let upcoming = Channel.upcoming([b,episode(nil),episode("2028-02-29",4),a,episode("2028-02-27")],now)
+expectEqual(upcoming.count,2)
+expectEqual(upcoming.first?.number,1)
+var g = Guide(channels:[Channel(show:Series(id:1,name:"Unknown")),Channel(show:Series(id:2,name:"Later"),episodes:[b]),Channel(show:Series(id:3,name:"First"),episodes:upcoming)])
+expectEqual(g.lineup(now).map(\.id),[3,2,1])
+expectEqual(g.channels[2].next(Guide.morning("2028-03-01")!)?.airdate,b.airdate)
+expectEqual(g.reminders(now).count,2)
+expectEqual(g.reminders(now)["2028-03-01"]?.split(separator:"\n").count,2)
+expectEqual(g.reminders(Guide.morning("2028-02-29")!).count,1)
+expectEqual(g.reminders(Guide.morning("2027-01-01")!).count,0)
+g.pending = g.reminders(now)
+g.alerts = false
+g.query = "Moon"
+expect(g.reminders(now).isEmpty,"switch off")
+let restored = try JSONDecoder().decode(Guide.self,from:JSONEncoder().encode(g))
+expectEqual(restored.query,g.query)
+expectEqual(restored.pending,g.pending)
+expectEqual(restored.alerts,false)
+expectEqual(restored.channels[2].next(now)?.days(now),1)

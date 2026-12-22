@@ -1,0 +1,11 @@
+{
+ "slug": "inbox-zero-brain",
+ "name": "Brain Dump",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 1,
+ "summary": "Catch a thought in a floating bubble and decide what to do with it later.",
+ "style": "Bubbles floating in clear water",
+ "animation": "Each thought rises as a bubble and pops when cleared.",
+ "permissions": []
+}

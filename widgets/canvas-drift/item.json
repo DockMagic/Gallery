@@ -1,0 +1,15 @@
+{
+ "slug": "canvas-drift",
+ "name": "Canvas Drift",
+ "kind": "widget",
+ "category": "News",
+ "complexity": 3,
+ "summary": "A gilded frame brings public-domain paintings from the Art Institute of Chicago to your Dock.",
+ "style": "salon-hung gallery wall",
+ "animation": "Spotlight fades up on each new work and zoom/pan follows the pointer smoothly.",
+ "permissions": [
+  "network:upload.wikimedia.org",
+  "network:api.artic.edu",
+  "network:www.artic.edu"
+ ]
+}

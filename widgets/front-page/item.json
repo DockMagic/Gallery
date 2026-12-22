@@ -1,0 +1,14 @@
+{
+ "slug": "front-page",
+ "name": "Front Page",
+ "kind": "widget",
+ "category": "News",
+ "complexity": 3,
+ "summary": "A pocket newspaper turns a public story feed into a folded Dock tile and a two-column broadsheet.",
+ "style": "broadsheet newspaper",
+ "animation": "Pages fold over with a 3D turn between sections and the lead headline presses in like ink.",
+ "permissions": [
+  "network:hacker-news.firebaseio.com",
+  "links:news.ycombinator.com"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "checklist-receipt",
+ "name": "Receipt List",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 2,
+ "summary": "Print tasks on a little thermal receipt, stamp them done, and tear away the finished lines.",
+ "style": "Thermal printer receipt, monospace",
+ "animation": "New items print out line by line and finished paper tears off.",
+ "permissions": []
+}
