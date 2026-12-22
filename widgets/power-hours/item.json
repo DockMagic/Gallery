@@ -1,0 +1,15 @@
+{
+ "slug": "power-hours",
+ "name": "Power Hours",
+ "kind": "widget",
+ "category": "Markets",
+ "complexity": 4,
+ "summary": "Find the cheapest stretch of electricity for a dishwasher cycle, a laundry load or an overnight charge in Germany or Austria.",
+ "style": "Swiss international poster",
+ "animation": "Bars rise in a wave and the appliance block snaps to the cheapest window.",
+ "permissions": [
+  "network:api.awattar.de",
+  "network:api.awattar.at",
+  "notifications"
+ ]
+}

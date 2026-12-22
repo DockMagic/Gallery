@@ -1,0 +1,11 @@
+{
+ "slug": "reef-fish-school",
+ "name": "Coral Shoal",
+ "kind": "skin",
+ "category": "Animals",
+ "complexity": 5,
+ "summary": "One school of silver fish with yellow fins glides through bright turquoise water above a sandy reef.",
+ "style": "flocking reef showcase",
+ "animation": "A flock moves cohesively and parts around the hovered tile.",
+ "permissions": []
+}

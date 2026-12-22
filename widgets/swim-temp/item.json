@@ -1,0 +1,15 @@
+{
+ "slug": "swim-temp",
+ "name": "Sea Dip",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 1,
+ "summary": "A little swimmer shows how the sea near your favourite beach feels by your own standards.",
+ "style": "retro swim club enamel badge",
+ "animation": "Swimmer bobs on two rolling water lines, shivering slightly when it's cold.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:marine-api.open-meteo.com",
+  "network:api.open-meteo.com"
+ ]
+}

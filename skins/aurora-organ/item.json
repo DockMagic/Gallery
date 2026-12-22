@@ -1,0 +1,11 @@
+{
+ "slug": "aurora-organ",
+ "name": "Light Organ",
+ "kind": "skin",
+ "category": "Music",
+ "complexity": 4,
+ "summary": "Soft chords of colour rise through frosted glass pipes and fade into black, all in silence.",
+ "style": "Black, frosted tubes of graded heights, soft bloom",
+ "animation": "Colours rise through pipes in slow chords; hover plays a bright arpeggio.",
+ "permissions": []
+}

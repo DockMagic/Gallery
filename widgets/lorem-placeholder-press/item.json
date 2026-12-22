@@ -1,0 +1,11 @@
+{
+ "slug": "lorem-placeholder-press",
+ "name": "Filler Press",
+ "kind": "widget",
+ "category": "Creator",
+ "complexity": 1,
+ "summary": "Make and copy a batch of invented text for your next mockup.",
+ "style": "Magazine cut-and-paste",
+ "animation": "Paper strips are cut out and dropped onto the board.",
+ "permissions": []
+}

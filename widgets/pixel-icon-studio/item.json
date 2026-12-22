@@ -1,0 +1,13 @@
+{
+ "slug": "pixel-icon-studio",
+ "name": "Pixel Studio",
+ "kind": "widget",
+ "category": "Creator",
+ "complexity": 5,
+ "summary": "Draw a tiny icon on a pocket-sized workbench and watch it loop in your Dock.",
+ "style": "Handheld console workbench",
+ "animation": "Your own frames play as a loop on the tile.",
+ "permissions": [
+  "files.save"
+ ]
+}

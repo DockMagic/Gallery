@@ -1,0 +1,11 @@
+{
+ "slug": "marble-run",
+ "name": "Marble Works",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 5,
+ "summary": "Build a marble run on a blueprint, then press Go to watch it come to life in polished wood and steel.",
+ "style": "blueprint that becomes wood and steel",
+ "animation": "Real-time marble physics with spinning parts and a blueprint-to-material crossfade on go.",
+ "permissions": []
+}

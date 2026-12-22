@@ -1,0 +1,13 @@
+{
+ "slug": "gradient-mixer-lab",
+ "name": "Gradient Pour",
+ "kind": "widget",
+ "category": "Creator",
+ "complexity": 4,
+ "summary": "Drag glossy drops of colour across a canvas to make a gradient, then keep it on your Dock or take it into a project.",
+ "style": "Fluid paint pouring studio",
+ "animation": "Colors swirl like liquid before settling into the gradient.",
+ "permissions": [
+  "files.save"
+ ]
+}

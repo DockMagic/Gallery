@@ -1,0 +1,11 @@
+{
+ "slug": "coin-flip-decider",
+ "name": "Coin Flip",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 1,
+ "summary": "Let a silver coin on deep blue velvet choose between two things for you.",
+ "style": "Minted silver coin on blue velvet",
+ "animation": "The coin spins in 3D, lands and wobbles to rest.",
+ "permissions": []
+}

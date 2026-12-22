@@ -1,0 +1,11 @@
+{
+ "slug": "fox-den-night",
+ "name": "Sleeping Fox",
+ "kind": "skin",
+ "category": "Animals",
+ "complexity": 2,
+ "summary": "A red fox sleeps with its nose tucked into a cream-tipped tail on a moonlit forest floor.",
+ "style": "quiet character corner",
+ "animation": "Fox breathes; an ear and eye react to hover.",
+ "permissions": []
+}

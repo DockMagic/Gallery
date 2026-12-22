@@ -1,0 +1,11 @@
+{
+ "slug": "kente-weave",
+ "name": "Woven Strips",
+ "kind": "skin",
+ "category": "Crafts",
+ "complexity": 3,
+ "summary": "An original strip cloth brings the gold, green, red, black and blue of kente weaving to your Dock.",
+ "style": "original strip-woven geometry",
+ "animation": "Fringe sways; hover weaves threads across a block.",
+ "permissions": []
+}

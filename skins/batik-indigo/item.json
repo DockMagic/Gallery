@@ -1,0 +1,11 @@
+{
+ "slug": "batik-indigo",
+ "name": "Batik Wax",
+ "kind": "skin",
+ "category": "Crafts",
+ "complexity": 2,
+ "summary": "An Indonesian batik-inspired cloth wraps your Dock in deep indigo, warm soga brown and cream wax lines.",
+ "style": "wax-resist textile craft",
+ "animation": "A gold line traces motifs on hover; fabric sways faintly.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "unit-converter-rulers",
+ "name": "Ruler Convert",
+ "kind": "widget",
+ "category": "Creator",
+ "complexity": 3,
+ "summary": "Slide two brushed steel rulers together to see equivalent measurements under a red hairline.",
+ "style": "Precision steel slide rules",
+ "animation": "Two rulers glide in step and snap to tick marks.",
+ "permissions": []
+}

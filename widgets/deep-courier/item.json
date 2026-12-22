@@ -1,0 +1,11 @@
+{
+ "slug": "deep-courier",
+ "name": "Deep Courier",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 5,
+ "summary": "Pilot a little brass submarine through ten hand-drawn caves to bring the mail to six sea friends.",
+ "style": "storybook linocut underwater",
+ "animation": "Inertial sub movement, bubble trails, swaying kelp and a soft lamp mask in the dark.",
+ "permissions": []
+}

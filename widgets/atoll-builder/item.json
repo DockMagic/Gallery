@@ -1,0 +1,11 @@
+{
+ "slug": "atoll-builder",
+ "name": "Atoll Builder",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 5,
+ "summary": "Grow a tiny tropical island over 24 turns on a hand-painted hex map.",
+ "style": "gouache hex map",
+ "animation": "Tiles splash down, scores float up, boats sail and gulls circle completed groups.",
+ "permissions": []
+}

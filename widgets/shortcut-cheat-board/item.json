@@ -1,0 +1,11 @@
+{
+ "slug": "shortcut-cheat-board",
+ "name": "Key Cards",
+ "kind": "widget",
+ "category": "Creator",
+ "complexity": 3,
+ "summary": "Keep shortcuts grouped by app and practise recalling them from a simple action prompt.",
+ "style": "Mechanical keycaps, pastel",
+ "animation": "Keycaps press down in order to demonstrate the combo.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "desk-pinwheel",
+ "name": "Desk Pinwheel",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 1,
+ "summary": "Give a bright folded-paper pinwheel a flick and watch it coast to a stop on its wooden stick.",
+ "style": "folded origami paper",
+ "animation": "Flick momentum spins the wheel with blur, decaying to a small wobble and rest.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "rose-trellis",
+ "name": "Rose Trellis",
+ "kind": "skin",
+ "category": "Garden",
+ "complexity": 4,
+ "summary": "Climbing roses open in coral and blush as you move the pointer along your Dock.",
+ "style": "flowering frame, light",
+ "animation": "Buds bloom on hover and close again; petals fall occasionally.",
+ "permissions": []
+}

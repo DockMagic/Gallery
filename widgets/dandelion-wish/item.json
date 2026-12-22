@@ -1,0 +1,11 @@
+{
+ "slug": "dandelion-wish",
+ "name": "Dandelion Wish",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 1,
+ "summary": "Take a quiet pause to write a wish and send it drifting across a pale sky.",
+ "style": "fine-line botanical drawing",
+ "animation": "Seeds detach one by one and drift, spinning, off the edge of the window.",
+ "permissions": []
+}

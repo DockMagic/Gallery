@@ -1,0 +1,13 @@
+{
+ "slug": "ring-binder-planner",
+ "name": "Binder Planner",
+ "kind": "widget",
+ "category": "Planning",
+ "complexity": 5,
+ "summary": "Organize your days in a ring binder with a stitched leather cover, cream paper and a mountain view.",
+ "style": "Leather ring binder with tabbed pages",
+ "animation": "Pages flip over the rings and tabs tuck as you switch.",
+ "permissions": [
+  "files.save"
+ ]
+}

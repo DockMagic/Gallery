@@ -1,0 +1,11 @@
+{
+ "slug": "sashiko-stitch",
+ "name": "Sashiko Night",
+ "kind": "skin",
+ "category": "Crafts",
+ "complexity": 3,
+ "summary": "White running stitches trace waves and overlapping circles along the edges of navy cotton.",
+ "style": "Japanese visible mending, line art",
+ "animation": "Stitches progressively sew; hover runs a needle around the tile.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "zellige-mosaic",
+ "name": "Zellige Stars",
+ "kind": "skin",
+ "category": "Crafts",
+ "complexity": 4,
+ "summary": "A slow shimmer travels across a Moroccan zellige mosaic of eight-point stars.",
+ "style": "hand-cut geometric mosaic craft",
+ "animation": "Glaze shimmer sweeps; hover lights pieces outward.",
+ "permissions": []
+}

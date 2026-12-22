@@ -1,0 +1,11 @@
+{
+ "slug": "breathing-line",
+ "name": "Breathing Line",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 1,
+ "summary": "A thin line of warm light breathes along the outer edge of a charcoal Dock.",
+ "style": "Flat charcoal, single warm-white edge glow",
+ "animation": "The strip breathes very slowly; its brightest point slides to the hovered tile.",
+ "permissions": []
+}

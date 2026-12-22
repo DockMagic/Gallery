@@ -1,0 +1,11 @@
+{
+ "slug": "lilac-outline",
+ "name": "Soft Outline",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 1,
+ "summary": "A pale lilac Dock with a bold plum border and the rounded ends of a sticker.",
+ "style": "Flat lilac, plum outline, chunky radius",
+ "animation": "Hover draws a matching pill outline that eases into place.",
+ "permissions": []
+}

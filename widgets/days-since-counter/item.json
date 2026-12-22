@@ -1,0 +1,11 @@
+{
+ "slug": "days-since-counter",
+ "name": "Days Since",
+ "kind": "widget",
+ "category": "Time",
+ "complexity": 1,
+ "summary": "Keep a factory-style safety sign on your Dock for anything from your last all-nighter to the last time you watered the cactus.",
+ "style": "Factory safety sign, enamel",
+ "animation": "Number plates swing over when the count resets or rises.",
+ "permissions": []
+}

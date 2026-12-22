@@ -1,0 +1,11 @@
+{
+ "slug": "papel-picado",
+ "name": "Papel Picado",
+ "kind": "skin",
+ "category": "Crafts",
+ "complexity": 2,
+ "summary": "Colorful cut-paper flags catch the evening breeze against a warm, night-blue wall.",
+ "style": "bunting along the top edge",
+ "animation": "Flags flutter; hovered flag swings.",
+ "permissions": []
+}

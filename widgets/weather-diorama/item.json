@@ -1,0 +1,14 @@
+{
+ "slug": "weather-diorama",
+ "name": "Island Forecast",
+ "kind": "widget",
+ "category": "Weather",
+ "complexity": 5,
+ "summary": "A tiny floating island brings your town’s weather to life, from the first ripple of rain to the glow of windows at night.",
+ "style": "low-poly isometric clay diorama",
+ "animation": "Rain, snow, clouds, windmill and window lights blend as the timeline is scrubbed.",
+ "permissions": [
+  "network:api.open-meteo.com",
+  "network:geocoding-api.open-meteo.com"
+ ]
+}

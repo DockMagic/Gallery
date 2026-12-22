@@ -1,0 +1,13 @@
+{
+ "slug": "qr-postage-maker",
+ "name": "QR Stamps",
+ "kind": "widget",
+ "category": "Creator",
+ "complexity": 3,
+ "summary": "Turn a link, Wi-Fi network or contact into a scannable postage stamp on cream paper.",
+ "style": "Postage stamps and postmarks",
+ "animation": "The code assembles square by square and gets postmarked.",
+ "permissions": [
+  "files.save"
+ ]
+}

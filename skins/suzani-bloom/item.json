@@ -1,0 +1,11 @@
+{
+ "slug": "suzani-bloom",
+ "name": "Suzani Bloom",
+ "kind": "skin",
+ "category": "Crafts",
+ "complexity": 3,
+ "summary": "A long ivory wall hanging brings pomegranate red, ochre and teal blossoms to your Dock.",
+ "style": "embroidered medallion textile, light",
+ "animation": "Medallion turns and petals stitch in on hover.",
+ "permissions": []
+}

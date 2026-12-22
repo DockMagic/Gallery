@@ -1,0 +1,11 @@
+{
+ "slug": "worry-stone",
+ "name": "Worry Stone",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 1,
+ "summary": "Rub a polished stone with your pointer and watch a warm trail fade across its veins.",
+ "style": "polished mineral on linen",
+ "animation": "Warmth trails follow the pointer and fade while a specular glint shifts.",
+ "permissions": []
+}

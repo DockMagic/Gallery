@@ -1,0 +1,11 @@
+{
+ "slug": "pumpkin-patch",
+ "name": "Harvest Patch",
+ "kind": "skin",
+ "category": "Garden",
+ "complexity": 2,
+ "summary": "Turn your Dock into a pumpkin patch under a dusky plum sky.",
+ "style": "rustic harvest illustration",
+ "animation": "Vine tendrils sway; hover curls a vine and rocks a gourd.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "succulent-tray",
+ "name": "Succulent Tray",
+ "kind": "skin",
+ "category": "Garden",
+ "complexity": 1,
+ "summary": "A shallow terracotta tray brings dusty blue-green, sage and rose succulents to your Dock.",
+ "style": "top-down planter with rim, light",
+ "animation": "Rosettes unfurl and flower on hover.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "drone-tank",
+ "name": "Drone Tank",
+ "kind": "skin",
+ "category": "Tech",
+ "complexity": 5,
+ "summary": "Glowing wireframe mantas glide through a blue-black holographic tank that shifts from cyan by day to violet at night.",
+ "style": "Black-blue depth, layered grids, glowing line craft",
+ "animation": "Wireframe shapes glide at three depths and turn toward the hovered tile.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "mind-map-constellation",
+ "name": "Idea Constellation",
+ "kind": "widget",
+ "category": "Productivity",
+ "complexity": 5,
+ "summary": "Turn a thought into a map of stars joined by fine gold threads on a deep indigo sky.",
+ "style": "Glowing astronomy chart, indigo and gold",
+ "animation": "Nodes drift with soft springs and links light up.",
+ "permissions": []
+}

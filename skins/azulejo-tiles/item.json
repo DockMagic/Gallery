@@ -1,0 +1,11 @@
+{
+ "slug": "azulejo-tiles",
+ "name": "Azulejo Blue",
+ "kind": "skin",
+ "category": "Crafts",
+ "complexity": 2,
+ "summary": "Portuguese-inspired tiles bring cobalt flowers, curling leaves and a little afternoon light to your Dock.",
+ "style": "painted ceramic tile grid, light",
+ "animation": "Glaze glints; tiles flip to a variant on hover.",
+ "permissions": []
+}
