@@ -1,0 +1,11 @@
+{
+ "slug": "base-converter-abacus",
+ "name": "Bit Abacus",
+ "kind": "widget",
+ "category": "Developer",
+ "complexity": 2,
+ "summary": "Flip a bead or type a number to see its decimal, hexadecimal, octal and binary forms together.",
+ "style": "Wooden abacus with bit beads",
+ "animation": "Beads slide across rods to show each bit flipping.",
+ "permissions": []
+}

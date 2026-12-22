@@ -1,0 +1,11 @@
+{
+ "slug": "epoch-time-tape",
+ "name": "Epoch Tape",
+ "kind": "widget",
+ "category": "Developer",
+ "complexity": 2,
+ "summary": "A little glass-domed ticker prints live Unix seconds in purple ink and converts timestamps into readable dates.",
+ "style": "Stock ticker paper tape",
+ "animation": "The current timestamp ticks along a moving paper tape.",
+ "permissions": []
+}

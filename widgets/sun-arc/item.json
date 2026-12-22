@@ -1,0 +1,13 @@
+{
+ "slug": "sun-arc",
+ "name": "Daylight Arc",
+ "kind": "widget",
+ "category": "Sky",
+ "complexity": 3,
+ "summary": "Plan a photo walk around golden and blue hour with an offline sun tracker styled like a film contact sheet.",
+ "style": "film contact sheet with grain",
+ "animation": "Sky gradient and tree shadow shift continuously as the sun is dragged.",
+ "permissions": [
+  "notifications"
+ ]
+}

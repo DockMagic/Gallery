@@ -1,0 +1,11 @@
+{
+ "slug": "snail-trail",
+ "name": "Dewy Snail",
+ "kind": "skin",
+ "category": "Animals",
+ "complexity": 2,
+ "summary": "A tiny amber snail leaves a silvery trail across a fresh green leaf.",
+ "style": "single leaf ribbon, light",
+ "animation": "Snail inches along the edge; drops roll on hover.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "backyard-hens",
+ "name": "Backyard Hens",
+ "kind": "skin",
+ "category": "Animals",
+ "complexity": 3,
+ "summary": "Round little hens and a golden chick forage in warm straw beside a red wooden fence.",
+ "style": "charming flat farmyard, light",
+ "animation": "Hens peck at intervals; hover makes one hop.",
+ "permissions": []
+}

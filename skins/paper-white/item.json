@@ -1,0 +1,11 @@
+{
+ "slug": "paper-white",
+ "name": "Paper White",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 1,
+ "summary": "A warm white paper Dock with barely visible grain, rounded corners and a soft shadow.",
+ "style": "Warm white, subtle grain, layered shadow",
+ "animation": "Hover raises a white card with a gentle spring.",
+ "permissions": []
+}

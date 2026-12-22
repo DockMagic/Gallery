@@ -1,0 +1,11 @@
+{
+ "slug": "peacock-fan",
+ "name": "Peacock Fan",
+ "kind": "skin",
+ "category": "Animals",
+ "complexity": 4,
+ "summary": "Layers of teal and emerald peacock feathers shimmer along your Dock and fan open behind the tile you hover over.",
+ "style": "iridescent layered plumage",
+ "animation": "Iridescence shifts; hover fans feathers open.",
+ "permissions": []
+}

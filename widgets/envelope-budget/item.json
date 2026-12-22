@@ -1,0 +1,13 @@
+{
+ "slug": "envelope-budget",
+ "name": "Cash Envelopes",
+ "kind": "widget",
+ "category": "Finance",
+ "complexity": 5,
+ "summary": "Split your monthly income into kraft paper envelopes and see how much you can spend each day.",
+ "style": "Kraft envelopes and banknote engraving",
+ "animation": "Notes slide out of an envelope when you spend.",
+ "permissions": [
+  "files.save"
+ ]
+}

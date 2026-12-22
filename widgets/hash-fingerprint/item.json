@@ -1,0 +1,13 @@
+{
+ "slug": "hash-fingerprint",
+ "name": "Hash Prints",
+ "kind": "widget",
+ "category": "Developer",
+ "complexity": 3,
+ "summary": "Turn text or a chosen file into three ink patterns and check a checksum on a manila evidence card.",
+ "style": "Forensic lab evidence board",
+ "animation": "A scanner beam sweeps and a unique pattern forms.",
+ "permissions": [
+  "files.read"
+ ]
+}

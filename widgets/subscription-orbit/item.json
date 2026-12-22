@@ -1,0 +1,13 @@
+{
+ "slug": "subscription-orbit",
+ "name": "Sub Orbit",
+ "kind": "widget",
+ "category": "Finance",
+ "complexity": 5,
+ "summary": "See what your subscriptions cost each month and which one renews next in a little solar system around your wallet.",
+ "style": "Solar system infographic",
+ "animation": "Planets orbit at a distance matching days until renewal.",
+ "permissions": [
+  "notifications"
+ ]
+}

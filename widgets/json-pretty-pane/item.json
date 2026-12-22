@@ -1,0 +1,13 @@
+{
+ "slug": "json-pretty-pane",
+ "name": "JSON Folder",
+ "kind": "widget",
+ "category": "Developer",
+ "complexity": 5,
+ "summary": "Paste JSON into a blueprint-style editor to format it, find mistakes, and explore a searchable tree.",
+ "style": "Blueprint technical drawing",
+ "animation": "Nested branches unfold like drafting lines being drawn.",
+ "permissions": [
+  "files.save"
+ ]
+}

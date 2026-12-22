@@ -1,0 +1,11 @@
+{
+ "slug": "compound-growth-tree",
+ "name": "Compound Tree",
+ "kind": "widget",
+ "category": "Finance",
+ "complexity": 3,
+ "summary": "Watch a golden tree grow as your savings earn interest on earlier interest.",
+ "style": "Fractal tree in ink and gold leaf",
+ "animation": "Branches split and golden leaves sprout as years advance.",
+ "permissions": []
+}

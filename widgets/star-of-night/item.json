@@ -1,0 +1,11 @@
+{
+ "slug": "star-of-night",
+ "name": "Tonight's Star",
+ "kind": "widget",
+ "category": "Sky",
+ "complexity": 2,
+ "summary": "Meet one seasonal star each night and follow its light back to a moment in Earth’s history.",
+ "style": "cyanotype star chart",
+ "animation": "Lines connect star by star and the featured one scintillates softly.",
+ "permissions": []
+}

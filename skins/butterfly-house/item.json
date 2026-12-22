@@ -1,0 +1,11 @@
+{
+ "slug": "butterfly-house",
+ "name": "Butterfly House",
+ "kind": "skin",
+ "category": "Animals",
+ "complexity": 4,
+ "summary": "Lemon, sky-blue and coral butterflies rest among delicate leaves on a mint and cream Dock.",
+ "style": "airy conservatory, light",
+ "animation": "Wings open slowly; hover sends butterflies on looping flights.",
+ "permissions": []
+}

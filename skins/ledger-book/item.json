@@ -1,0 +1,11 @@
+{
+ "slug": "ledger-book",
+ "name": "Green Ledger",
+ "kind": "skin",
+ "category": "Studio",
+ "complexity": 1,
+ "summary": "A quiet account book for your Dock, with cream paper, green bands and a swipe of yellow ink.",
+ "style": "Cream-green bands, double red margin, cloth spine ends",
+ "animation": "Hover runs a soft highlighter stroke under the tile.",
+ "permissions": []
+}

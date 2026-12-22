@@ -1,0 +1,11 @@
+{
+ "slug": "string-art",
+ "name": "Thread Loom",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 3,
+ "summary": "Stretch coloured cotton between brass pins and watch straight threads form curves on a black painted board.",
+ "style": "thread on nailed wooden board",
+ "animation": "Threads lay down one after another and quiver as they pull taut.",
+ "permissions": []
+}

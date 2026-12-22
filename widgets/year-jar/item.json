@@ -1,0 +1,11 @@
+{
+ "slug": "year-jar",
+ "name": "Year Marbles",
+ "kind": "widget",
+ "category": "Glance",
+ "complexity": 2,
+ "summary": "Watch the year fill a glass jar, one colourful marble at a time.",
+ "style": "glass marbles on white shelf",
+ "animation": "Today's marble drops and bounces into the pile; shaking jostles them all.",
+ "permissions": []
+}

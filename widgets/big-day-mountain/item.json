@@ -1,0 +1,13 @@
+{
+ "slug": "big-day-mountain",
+ "name": "Summit Countdown",
+ "kind": "widget",
+ "category": "Glance",
+ "complexity": 3,
+ "summary": "Watch a tiny hiker climb toward each big day across a range of paper mountains at dawn.",
+ "style": "layered paper mountains",
+ "animation": "Parallax clouds drift, the climber hops up a step and a flag unfurls on the day.",
+ "permissions": [
+  "notifications"
+ ]
+}

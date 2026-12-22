@@ -1,0 +1,11 @@
+{
+ "slug": "night-bloom-vines",
+ "name": "Moonflower",
+ "kind": "skin",
+ "category": "Garden",
+ "complexity": 4,
+ "summary": "White moonflowers unfurl among twining vines as two pale moths circle a midnight blue-green garden.",
+ "style": "luminous nocturnal botanical",
+ "animation": "Flowers breathe open; moths circle; hover blooms and glows.",
+ "permissions": []
+}

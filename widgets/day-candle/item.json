@@ -1,0 +1,11 @@
+{
+ "slug": "day-candle",
+ "name": "Day Candle",
+ "kind": "widget",
+ "category": "Glance",
+ "complexity": 2,
+ "summary": "A warm candle burns down from wake time to bedtime so you can see how much of your day is left.",
+ "style": "old master still life",
+ "animation": "Flame flickers with warm light falloff and wax drips run down now and then.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "snow-globe",
+ "name": "Snow Globe",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 1,
+ "summary": "Shake a little winter scene on your Dock and watch the snow drift back down.",
+ "style": "glass globe on turned wood",
+ "animation": "Flakes swirl with shake momentum and settle at varied speeds.",
+ "permissions": []
+}

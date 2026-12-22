@@ -1,0 +1,11 @@
+{
+ "slug": "brushed-alloy",
+ "name": "Brushed Alloy",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 2,
+ "summary": "Give your Dock the look of a single piece of brushed aluminium with a bright, precision-cut edge.",
+ "style": "Light brushed aluminium, chamfered edge, milled recesses",
+ "animation": "A soft reflection travels the grain and hover lights an engraved ring.",
+ "permissions": []
+}

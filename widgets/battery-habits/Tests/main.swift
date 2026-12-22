@@ -1,0 +1,100 @@
+import Foundation
+
+let base = 1_770_000_000
+func r(_ minute: Int, _ level: Int = 100, _ plug: Bool = true, gap: Bool = false) -> Reading {
+    Reading(t: base + minute * 60, level: level, plug: plug, gap: gap)
+}
+expect(Reading.parse(nil, true, at: base) == nil, "missing level")
+expect(Reading.parse(75, nil, at: base) == nil, "unknown source")
+expect(Reading.parse(.nan, false, at: base) == nil, "nan")
+expect(Reading.parse(.infinity, true, at: base) == nil, "infinity")
+expect(Reading.parse(-1, false, at: base) == nil, "negative level")
+expect(Reading.parse(101, true, at: base) == nil, "over 100")
+expectEqual(Reading.parse(65.9, false, at: base), r(0,66,false))
+expectEqual(Reading.parse(0, false, at: base), r(0,0,false))
+expectEqual(Reading.parse(100, true, at: base), r(0))
+
+let charging = [r(0, 48), r(2, 50), r(4, 52), r(6, 54)]
+let using = [r(0, 80, false), r(2,79,false), r(4,78,false), r(6,77,false)]
+expectEqual(Diary.estimate(charging), 46)
+expectEqual(Diary.estimate(using), 154)
+expect(Diary.estimate([]) == nil, "empty")
+expect(Diary.estimate([r(0)]) == nil, "first")
+expect(Diary.estimate(Array(charging.prefix(3))) == nil, "too soon")
+expect(Diary.estimate(charging + [r(8,54,false)]) == nil, "unplug")
+expect(Diary.estimate(charging + [r(12,60)]) == nil, "long gap")
+expect(Diary.estimate(charging + [r(8,56,gap:true)]) == nil, "dock hidden")
+expect(Diary.estimate([r(0,80),r(2,80),r(4,80),r(6,80)]) == nil, "steady")
+expect(Diary.estimate(using.map { r(($0.t-base)/60, $0.level) }) == nil, "falling while connected")
+expect(Diary.estimate([r(0,94),r(2,96),r(4,98),r(6)]) == nil, "full")
+expect(Diary.estimate([r(0,6,false),r(2,4,false),r(4,2,false),r(6,0,false)]) == nil, "empty battery")
+let recent = stride(from: 0, through: 30, by: 2).map { r($0,60+$0) }
+expectEqual(Diary.estimate([r(-2, 10)] + recent), 10)
+expectEqual(Diary.duration(60),"1h")
+expectEqual(Diary.duration(150),"2h 30m")
+expectEqual(Diary.duration(4),"4m")
+
+let full = stride(from: 0, through: 120, by: 2).map { r($0) }
+expectEqual(Diary.fullSeconds(full),7200)
+expect(Page(points: full, now: full.last!.date, state: .ready).reminder != nil, "two hours")
+expect(Page(points: Array(full.dropLast()), now: full.last!.date, state: .ready).reminder == nil, "under threshold")
+expectEqual(Diary.fullSeconds(full + [r(122,99)]),0)
+expectEqual(Diary.fullSeconds(full + [r(122,100,false)]),0)
+expectEqual(Diary.fullSeconds(full + [r(127)]),0)
+expectEqual(Diary.fullSeconds(full + [r(122,gap:true)]),0)
+expectEqual(Diary.sessions(full).first?.duration,7200)
+let sessions = Diary.sessions([r(0),r(2),r(4,95,false),r(6),r(12),r(14,gap:true),r(16)])
+expectEqual(sessions.count,4)
+expectEqual(sessions.map(\.duration),[120,0,0,120])
+expect(Diary.sessions(using).isEmpty, "no plug")
+
+var ny = Calendar(identifier: .gregorian)
+ny.timeZone = TimeZone(identifier:"America/New_York")!
+func weekAt(_ year: Int, _ month: Int, _ day: Int) -> [DateInterval] {
+    Diary.week(ny.date(from: DateComponents(year:year,month:month,day:day,hour:12))!,calendar:ny)
+}
+expectEqual(weekAt(2026,3,8).last?.duration,23*3600)
+expectEqual(weekAt(2026,11,1).last?.duration,25*3600)
+expectEqual(ny.component(.day, from: weekAt(2024,3,1)[5].start),29)
+let week = weekAt(2026,1,1)
+expectEqual(week.count,7)
+expectEqual(ny.component(.year, from: week[0].start),2025)
+let midnight = Int(week[6].start.timeIntervalSince1970)
+let a = Reading(t: midnight-60,level:50,plug:true)
+let b = Reading(t: midnight+60,level:52,plug:true)
+let days = Diary.days([a,b],week:week)
+expectEqual(Diary.sessions(days[5]).first?.duration,60)
+expectEqual(Diary.sessions(days[6]).first?.duration,60)
+expectEqual(Stamp.time(days[5].last!,in:week[5]),"24:00")
+expectEqual(Diary.days([a,Reading(t:midnight+600,level:55,plug:true)],week:week)[5].count,1)
+expectEqual(Diary.days([a,Reading(t:midnight,level:55,plug:true)],week:week)[6].count,1)
+
+var saved = [Reading]()
+Diary.record(r(-10081),in:&saved)
+Diary.record(r(0),in:&saved)
+Diary.record(r(1),in:&saved)
+expectEqual(saved,[r(0)])
+Diary.record(r(1,100,false),in:&saved)
+expectEqual(saved.count,2)
+Diary.record(r(1,90,false),in:&saved)
+expectEqual(saved.last?.level,90)
+let data = try Diary.encode([r(-10100),r(0),r(0),r(1,101),r(2,gap:true),r(1),r(30)])
+let valid = try Diary.decode(data,now:base+600)
+expectEqual(valid,[r(0),r(2,gap:true)])
+let absent = try Diary.decode(nil,now:base)
+expect(absent.isEmpty,"first install")
+do {
+    _ = try Diary.decode("broken",now:base)
+    expect(false,"corrupt data should throw")
+} catch { expect(true,"corrupt diary retained") }
+let dense = (0..<8000).map { Reading(t: base+$0*60,level:100,plug:false,gap:false) }
+let string = try Diary.encode(dense)
+print("Maximum save size",string.utf8.count)
+expect(string.utf8.count < 512000,"fits storage")
+let restored = try Diary.decode(string, now:dense.last!.t)
+expectEqual(restored.count,dense.count)
+expect(restored == dense,"lossless save")
+expectEqual(Trace.fraction(0),1)
+expectEqual(Trace.fraction(1.1),0)
+expect(abs(Trace.fraction(1.48)-0.5)<0.001,"partial pen motion")
+expectEqual(Trace.fraction(2),1)

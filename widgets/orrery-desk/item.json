@@ -1,0 +1,11 @@
+{
+ "slug": "orrery-desk",
+ "name": "Brass Orrery",
+ "kind": "widget",
+ "category": "Sky",
+ "complexity": 5,
+ "summary": "Turn a brass crank to explore the solar system on a dark walnut and enamel dial.",
+ "style": "clockmaker's brass orrery",
+ "animation": "Cranking drives meshed gears while planets sweep their orbits with inertia.",
+ "permissions": []
+}

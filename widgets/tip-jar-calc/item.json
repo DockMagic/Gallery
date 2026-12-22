@@ -1,0 +1,11 @@
+{
+ "slug": "tip-jar-calc",
+ "name": "Tip Dial",
+ "kind": "widget",
+ "category": "Finance",
+ "complexity": 1,
+ "summary": "Turn a cream rotary phone dial to calculate a tip and split the bill.",
+ "style": "Rotary telephone dial",
+ "animation": "The dial spins back with a spring after you set it.",
+ "permissions": []
+}

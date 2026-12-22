@@ -1,0 +1,11 @@
+{
+ "slug": "contrast-checker-specs",
+ "name": "Contrast Specs",
+ "kind": "widget",
+ "category": "Creator",
+ "complexity": 2,
+ "summary": "Check how easily your text stands out against a background with a pocket-sized eye chart.",
+ "style": "Optician's eye test chart",
+ "animation": "Lenses swing over the sample and the grade card flips.",
+ "permissions": []
+}

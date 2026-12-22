@@ -1,0 +1,11 @@
+{
+ "slug": "herbarium-page",
+ "name": "Pressed Herbarium",
+ "kind": "skin",
+ "category": "Garden",
+ "complexity": 1,
+ "summary": "A quiet field journal for your Dock, with pressed violets and faded green leaves taped to aged cream paper.",
+ "style": "scientific scrapbook, light",
+ "animation": "Still; tape corners ease in on hover.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "hourly-wage-meter",
+ "name": "Earnings Ticker",
+ "kind": "widget",
+ "category": "Finance",
+ "complexity": 1,
+ "summary": "Watch your scheduled pay add up in a prospector’s pan and see what a purchase costs in working time.",
+ "style": "Gold rush ledger and nuggets",
+ "animation": "Gold nuggets drop into a pan and the figure rolls up.",
+ "permissions": []
+}

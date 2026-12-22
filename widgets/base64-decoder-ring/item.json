@@ -1,0 +1,11 @@
+{
+ "slug": "base64-decoder-ring",
+ "name": "Cipher Ring",
+ "kind": "widget",
+ "category": "Developer",
+ "complexity": 1,
+ "summary": "Convert text between plain UTF-8 and Base64, URL encoding, HTML entities or hex with a turn of a brass wheel.",
+ "style": "Rotating brass cipher wheel",
+ "animation": "Rings rotate and characters scramble into the result.",
+ "permissions": []
+}

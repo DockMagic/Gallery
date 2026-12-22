@@ -1,0 +1,11 @@
+{
+ "slug": "chalk-lecture",
+ "name": "Chalk Lecture",
+ "kind": "skin",
+ "category": "Studio",
+ "complexity": 3,
+ "summary": "A deep green school chalkboard brings a little after-class quiet to your Dock.",
+ "style": "Deep green slate, chalk dust, wooden ledge, doodles",
+ "animation": "Doodles draw stroke by stroke, then smudge away; hover circles the tile.",
+ "permissions": []
+}

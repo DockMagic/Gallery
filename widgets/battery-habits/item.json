@@ -1,0 +1,13 @@
+{
+ "slug": "battery-habits",
+ "name": "Charge Diary",
+ "kind": "widget",
+ "category": "Glance",
+ "complexity": 4,
+ "summary": "Follow your battery through the week on graph paper, with a pencil trace and a bright highlight wherever you plugged in.",
+ "style": "engineer's graph paper",
+ "animation": "Pen plotter arm extends the trace and highlighter sweeps over charging spans.",
+ "permissions": [
+  "system.metrics"
+ ]
+}

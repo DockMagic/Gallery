@@ -1,0 +1,11 @@
+{
+ "slug": "clockwork-skyline",
+ "name": "Clockwork Skyline",
+ "kind": "skin",
+ "category": "Abstract",
+ "complexity": 5,
+ "summary": "A blue and plum city follows your local clock, and little windows glow as your pointer passes overhead.",
+ "style": "Flat-shape parallax towers, sun and moon arcs, drifting haze",
+ "animation": "Three parallax layers drift, sun and moon track the clock, hover lights a tower.",
+ "permissions": []
+}

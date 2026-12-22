@@ -1,0 +1,11 @@
+{
+ "slug": "since-tree",
+ "name": "Ring Counter",
+ "kind": "widget",
+ "category": "Glance",
+ "complexity": 2,
+ "summary": "Watch a wooden stump grow a ring for every full month since a day you want to remember.",
+ "style": "carved wood cross-section",
+ "animation": "Rings expand from the heart outward with a slight organic wobble.",
+ "permissions": []
+}

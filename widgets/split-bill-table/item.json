@@ -1,0 +1,11 @@
+{
+ "slug": "split-bill-table",
+ "name": "Bill Splitter",
+ "kind": "widget",
+ "category": "Finance",
+ "complexity": 4,
+ "summary": "Set a place for each friend, share dishes around the table, and see exactly what everyone owes.",
+ "style": "Diner tablecloth seen from above",
+ "animation": "Plates slide to each person and the totals count up.",
+ "permissions": []
+}

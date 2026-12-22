@@ -1,0 +1,11 @@
+{
+ "slug": "claw-capsules",
+ "name": "Capsule Machine",
+ "kind": "skin",
+ "category": "Play",
+ "complexity": 4,
+ "summary": "A glossy coral and white toy dispenser turns a hover into a little gold star.",
+ "style": "White machine shell, translucent capsules, crank dial",
+ "animation": "Capsules settle and jiggle; hovering turns the crank and drops one.",
+ "permissions": []
+}

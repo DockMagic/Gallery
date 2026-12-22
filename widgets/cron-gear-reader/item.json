@@ -1,0 +1,11 @@
+{
+ "slug": "cron-gear-reader",
+ "name": "Cron Gears",
+ "kind": "widget",
+ "category": "Developer",
+ "complexity": 4,
+ "summary": "Turn five copper gears or type a cron expression to see what it means and when it will run.",
+ "style": "Steampunk gear train",
+ "animation": "Gears mesh and turn to show the next run times.",
+ "permissions": []
+}

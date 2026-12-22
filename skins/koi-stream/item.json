@@ -1,0 +1,11 @@
+{
+ "slug": "koi-stream",
+ "name": "Koi Stream",
+ "kind": "skin",
+ "category": "Animals",
+ "complexity": 5,
+ "summary": "Watch orange, white and black koi glide beneath your widgets in a shallow, sunlit pond.",
+ "style": "interactive top-down pond, light",
+ "animation": "Fish swim with tail motion and gather around the hovered tile.",
+ "permissions": []
+}

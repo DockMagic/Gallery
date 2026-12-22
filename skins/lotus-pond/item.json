@@ -1,0 +1,11 @@
+{
+ "slug": "lotus-pond",
+ "name": "Lotus Pond",
+ "kind": "skin",
+ "category": "Garden",
+ "complexity": 4,
+ "summary": "A quiet jade pond with a lily pad for every tile, pink lotus buds in the gaps, and the occasional dragonfly.",
+ "style": "pad-per-tile water garden",
+ "animation": "Pads bob, ripples propagate to neighbors, a dragonfly visits.",
+ "permissions": []
+}

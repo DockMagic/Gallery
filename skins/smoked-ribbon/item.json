@@ -1,0 +1,11 @@
+{
+ "slug": "smoked-ribbon",
+ "name": "Smoke Ribbon",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 2,
+ "summary": "A slim ribbon of smoked glass floats over your desktop with pointed ends and a gliding silver highlight.",
+ "style": "Dark translucent ribbon, pointed ends, gradient edge",
+ "animation": "A single soft light slides along the edge every few seconds.",
+ "permissions": []
+}

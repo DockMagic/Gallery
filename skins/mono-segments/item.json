@@ -1,0 +1,11 @@
+{
+ "slug": "mono-segments",
+ "name": "Mono Segments",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 1,
+ "summary": "Separate charcoal capsules give each Widget its own space, with your wallpaper visible in the gaps.",
+ "style": "Floating segmented capsules, one grey, no bar",
+ "animation": "Hovered capsule gets a lighter tone and lifts a point.",
+ "permissions": []
+}

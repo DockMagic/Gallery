@@ -1,0 +1,11 @@
+{
+ "slug": "honeybee-meadow",
+ "name": "Bee Trails",
+ "kind": "skin",
+ "category": "Animals",
+ "complexity": 3,
+ "summary": "A pair of little honeybees wanders through a sunny clover field, joined by a third on longer Docks.",
+ "style": "cheerful light illustration",
+ "animation": "Bees loop with dotted trails and visit the hovered tile.",
+ "permissions": []
+}

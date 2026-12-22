@@ -1,0 +1,11 @@
+{
+ "slug": "spend-log-piggy",
+ "name": "Daily Spend",
+ "kind": "widget",
+ "category": "Finance",
+ "complexity": 2,
+ "summary": "Set a daily allowance and see how much you can still spend with a glossy pink pig on your Dock.",
+ "style": "Ceramic piggy, pop pastel",
+ "animation": "The piggy gets plumper or slimmer and coins jingle.",
+ "permissions": []
+}

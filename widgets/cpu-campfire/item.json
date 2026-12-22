@@ -1,0 +1,13 @@
+{
+ "slug": "cpu-campfire",
+ "name": "Ember Load",
+ "kind": "widget",
+ "category": "Glance",
+ "complexity": 2,
+ "summary": "A tiny pixel campfire shows how hard your computer is working.",
+ "style": "8-bit pixel campfire",
+ "animation": "Pixel flames scale with load, sparks rise and a marshmallow browns.",
+ "permissions": [
+  "system.metrics"
+ ]
+}

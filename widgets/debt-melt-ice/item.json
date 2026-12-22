@@ -1,0 +1,11 @@
+{
+ "slug": "debt-melt-ice",
+ "name": "Debt Melter",
+ "kind": "widget",
+ "category": "Finance",
+ "complexity": 3,
+ "summary": "Watch a block of ice melt for each debt as you pay down your balances.",
+ "style": "Icy blue with melting blocks",
+ "animation": "Ice blocks shrink and drip into a puddle with each payment.",
+ "permissions": []
+}

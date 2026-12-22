@@ -1,0 +1,11 @@
+{
+ "slug": "age-odometer",
+ "name": "Life In Numbers",
+ "kind": "widget",
+ "category": "Glance",
+ "complexity": 1,
+ "summary": "Turn your birth date and time into a live airport-style board of days, heartbeats and journeys around the sun.",
+ "style": "airport split-flap board",
+ "animation": "Changed characters flip through intermediate letters before landing.",
+ "permissions": []
+}

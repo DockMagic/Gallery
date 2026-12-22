@@ -1,0 +1,11 @@
+{
+ "slug": "light-table",
+ "name": "Light Table",
+ "kind": "skin",
+ "category": "Studio",
+ "complexity": 2,
+ "summary": "Turn your Dock into an animator’s light table with glowing white acrylic, a slim metal frame and taped colour slides.",
+ "style": "Glowing white acrylic, film slides, registration crosses",
+ "animation": "Backlight warms slowly; hover brightens a pool under the tile.",
+ "permissions": []
+}

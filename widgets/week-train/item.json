@@ -1,0 +1,11 @@
+{
+ "slug": "week-train",
+ "name": "Week Express",
+ "kind": "widget",
+ "category": "Glance",
+ "complexity": 1,
+ "summary": "Ride a painted wooden train from Monday station to the seaside as your workweek unfolds.",
+ "style": "wooden toy railway",
+ "animation": "Wheels turn and steam puffs rise while the train eases to its current spot.",
+ "permissions": []
+}

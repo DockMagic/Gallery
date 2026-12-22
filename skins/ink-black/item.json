@@ -1,0 +1,11 @@
+{
+ "slug": "ink-black",
+ "name": "Ink Black",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 1,
+ "summary": "A single vermilion dot follows your pointer across a matte black Dock.",
+ "style": "Matte black, square corners, single red accent",
+ "animation": "A red dot glides to sit under the hovered tile.",
+ "permissions": []
+}

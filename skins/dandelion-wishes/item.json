@@ -1,0 +1,11 @@
+{
+ "slug": "dandelion-wishes",
+ "name": "Dandelion Wishes",
+ "kind": "skin",
+ "category": "Garden",
+ "complexity": 4,
+ "summary": "White dandelion clocks scatter their seeds across a dusty blue meadow under a crescent moon.",
+ "style": "delicate fine-line botanical",
+ "animation": "Seeds drift; hover scatters a dandelion that regrows.",
+ "permissions": []
+}

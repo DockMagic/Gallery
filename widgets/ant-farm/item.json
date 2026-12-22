@@ -1,0 +1,11 @@
+{
+ "slug": "ant-farm",
+ "name": "Ant Gallery",
+ "kind": "widget",
+ "category": "Toys",
+ "complexity": 5,
+ "summary": "Watch a tiny colony dig its way through a wood-framed slice of soil, even while you’re away.",
+ "style": "vintage science kit",
+ "animation": "Ants path along tunnels carrying grains while new chambers are carved over time.",
+ "permissions": []
+}

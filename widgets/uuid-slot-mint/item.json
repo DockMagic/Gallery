@@ -1,0 +1,11 @@
+{
+ "slug": "uuid-slot-mint",
+ "name": "ID Mint",
+ "kind": "widget",
+ "category": "Developer",
+ "complexity": 1,
+ "summary": "Stamp a fresh UUID straight to your clipboard or make a batch of random test strings.",
+ "style": "Coin mint with stamped metal",
+ "animation": "The press stamps a coin and the new ID rolls out.",
+ "permissions": []
+}

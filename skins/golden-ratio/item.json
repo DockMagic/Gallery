@@ -1,0 +1,11 @@
+{
+ "slug": "golden-ratio",
+ "name": "Fine Measure",
+ "kind": "skin",
+ "category": "Minimal",
+ "complexity": 2,
+ "summary": "Fine champagne lines and a golden spiral bring a touch of drafting precision to a deep navy Dock.",
+ "style": "Navy, thin champagne geometry, small serif-like ticks",
+ "animation": "Arcs draw very slowly; hover traces a spiral corner on the tile.",
+ "permissions": []
+}

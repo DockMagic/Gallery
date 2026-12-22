@@ -1,0 +1,11 @@
+{
+ "slug": "regex-microscope",
+ "name": "Regex Lens",
+ "kind": "widget",
+ "category": "Developer",
+ "complexity": 4,
+ "summary": "Test regular expressions as you type and inspect each capture on its own coloured microscope slide.",
+ "style": "Biology microscope slides",
+ "animation": "Matches glow and groups slide into labelled slides.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "manila-files",
+ "name": "Manila Files",
+ "kind": "skin",
+ "category": "Studio",
+ "complexity": 1,
+ "summary": "Turn your Dock into a warm wooden drawer with a tabbed manila folder for every Widget.",
+ "style": "Manila cardstock, staggered tabs, paper edges",
+ "animation": "Hover raises that folder's tab a few points.",
+ "permissions": []
+}

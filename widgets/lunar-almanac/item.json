@@ -1,0 +1,13 @@
+{
+ "slug": "lunar-almanac",
+ "name": "Lunar Almanac",
+ "kind": "widget",
+ "category": "Sky",
+ "complexity": 3,
+ "summary": "Count down to the next full moon and browse a month of moon phases in brown ink on aged paper.",
+ "style": "woodcut farmer's almanac",
+ "animation": "Month pages curl over and the terminator sweeps across the selected moon.",
+ "permissions": [
+  "notifications"
+ ]
+}

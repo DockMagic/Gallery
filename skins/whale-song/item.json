@@ -1,0 +1,11 @@
+{
+ "slug": "whale-song",
+ "name": "Gentle Whale",
+ "kind": "skin",
+ "category": "Animals",
+ "complexity": 5,
+ "summary": "A gentle whale glides behind your widgets through deep blue water, with a few tiny fish following in its wake.",
+ "style": "vast scale, slow silhouette",
+ "animation": "Whale crosses over a couple of minutes; hover sends sound rings.",
+ "permissions": []
+}
