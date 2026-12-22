@@ -1,0 +1,11 @@
+{
+ "slug": "vapor-plaza",
+ "name": "Vapor Plaza",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 3,
+ "summary": "A dreamy midnight plaza brings marble arches, lilac checks and drifting lilac clouds to your Dock.",
+ "style": "Night-purple sky, pale columns, lilac checker, arches",
+ "animation": "Clouds slide, the checker floor glides and hover raises a pedestal.",
+ "permissions": []
+}

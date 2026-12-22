@@ -1,0 +1,11 @@
+{
+ "slug": "celadon-glaze",
+ "name": "Celadon Pool",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 1,
+ "summary": "A pale green ceramic Dock catches the light along its rim, with darker glaze settling into carved waves.",
+ "style": "glazed ceramic, light",
+ "animation": "Highlight breathes; glaze deepens on hover.",
+ "permissions": []
+}

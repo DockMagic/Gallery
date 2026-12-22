@@ -1,0 +1,11 @@
+{
+ "slug": "glyph-duel",
+ "name": "Sigil Duel",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 4,
+ "summary": "Outguess a clockwork rival in a two-minute card battle illustrated in gold ink.",
+ "style": "gilded linocut cards",
+ "animation": "Cards lift, flip in 3D and collide with a spark burst before the marker slides.",
+ "permissions": []
+}

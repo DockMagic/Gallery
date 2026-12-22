@@ -4,7 +4,6 @@ A liquid-silver Dock with ice-blue and pink reflections, glossy white jelly pill
 
 ![Chrome Bubble on a bottom Dock](images/dock.webp)
 ![On a left and a right Dock](images/sides.webp)
-![Running on a real DockMagic Dock](images/live.webp)
 
 ## What it does
 

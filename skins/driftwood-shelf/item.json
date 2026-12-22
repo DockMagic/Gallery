@@ -1,0 +1,11 @@
+{
+ "slug": "driftwood-shelf",
+ "name": "Driftwood Ledge",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 1,
+ "summary": "A floating shelf of silver-grey driftwood gives your widgets a place to stand, with a loop of old twine wrapped around one end and two shells resting on the wood.",
+ "style": "floating shelf, see-through above",
+ "animation": "Nearly still; hover lifts with an eased shadow.",
+ "permissions": []
+}

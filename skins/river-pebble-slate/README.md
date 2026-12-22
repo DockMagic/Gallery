@@ -4,7 +4,6 @@ A quiet slab of matte blue-grey stone frames each Widget in hand-drawn chalk.
 
 ![Slate Cleft on a bottom Dock](images/dock.webp)
 ![On a left and a right Dock](images/sides.webp)
-![Running on a real DockMagic Dock](images/live.webp)
 
 ## What it does
 

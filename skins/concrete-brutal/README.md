@@ -4,7 +4,6 @@ A square-edged slab of cool grey concrete carries the faint grain of the boards 
 
 ![Board Concrete on a bottom Dock](images/dock.webp)
 ![On a left and a right Dock](images/sides.webp)
-![Running on a real DockMagic Dock](images/live.webp)
 
 ## What it does
 

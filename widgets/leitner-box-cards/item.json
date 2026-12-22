@@ -1,0 +1,13 @@
+{
+ "slug": "leitner-box-cards",
+ "name": "Recall Boxes",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 5,
+ "summary": "Study under a green reading lamp with five oak drawers that bring tricky flashcards back sooner.",
+ "style": "Library card catalogue, green lamp",
+ "animation": "Cards flip in 3D and fly to the next box when you know them.",
+ "permissions": [
+  "files.save"
+ ]
+}

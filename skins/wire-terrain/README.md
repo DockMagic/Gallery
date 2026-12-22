@@ -4,7 +4,6 @@ Fine lines fold over one another like silk, shifting from magenta to amber acros
 
 ![Horizon Fold on a bottom Dock](images/dock.webp)
 ![On a left and a right Dock](images/sides.webp)
-![Running on a real DockMagic Dock](images/live.webp)
 
 ## What it does
 

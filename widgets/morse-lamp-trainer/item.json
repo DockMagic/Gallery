@@ -1,0 +1,11 @@
+{
+ "slug": "morse-lamp-trainer",
+ "name": "Morse Lamp",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 3,
+ "summary": "Learn to read and send Morse code with a brass signal lamp overlooking a foggy harbor.",
+ "style": "Naval signal lamp, brass and fog",
+ "animation": "The lamp shutter flashes and a tape prints dots and dashes.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "tide-pool-tap",
+ "name": "Tide Pool Tap",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 1,
+ "summary": "Catch as many clay crabs as you can in a 30-second tide pool break.",
+ "style": "claymation beach",
+ "animation": "Crabs pop and wiggle, and a foamy wave wipes across between turns.",
+ "permissions": []
+}

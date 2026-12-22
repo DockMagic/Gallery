@@ -1,0 +1,11 @@
+{
+ "slug": "raku-kiln",
+ "name": "Raku Embers",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 3,
+ "summary": "A smoky black pottery Dock with shifting metallic glaze and fine cracks that glow like fresh embers.",
+ "style": "iridescent dark ceramic",
+ "animation": "Metallic hues shift; hovered crackles glow then cool.",
+ "permissions": []
+}

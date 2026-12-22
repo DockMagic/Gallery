@@ -1,0 +1,11 @@
+{
+ "slug": "kintsugi-ceramic",
+ "name": "Gold Seam Pottery",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 4,
+ "summary": "A creamy ceramic Dock with fine crackle and winding gold repairs that catch the light.",
+ "style": "kintsugi, organic cell borders",
+ "animation": "A glint travels seams; hover brightens the surrounding gold.",
+ "permissions": []
+}

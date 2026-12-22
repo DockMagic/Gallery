@@ -4,7 +4,6 @@ A dark chocolate Dock with sweeping seventies stripes and the soft grain of an o
 
 ![Rainbow Swoop on a bottom Dock](images/dock.webp)
 ![On a left and a right Dock](images/sides.webp)
-![Running on a real DockMagic Dock](images/live.webp)
 
 ## What it does
 

@@ -1,0 +1,11 @@
+{
+ "slug": "drive-in",
+ "name": "Marquee Lights",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 2,
+ "summary": "Give your Dock the warm glow of an old cinema entrance with deep red velvet, scalloped gold trim and a slow chase of lights.",
+ "style": "Deep red panel, cream bulbs, scalloped frame",
+ "animation": "Bulbs chase slowly around the border; hover lights the bulbs around one tile.",
+ "permissions": []
+}

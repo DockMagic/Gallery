@@ -4,7 +4,6 @@ A sunny village of rounded white walls, cobalt doors and pink flowers stretches 
 
 ![Whitewash Steps on a bottom Dock](images/dock.webp)
 ![On a left and a right Dock](images/sides.webp)
-![Running on a real DockMagic Dock](images/live.webp)
 
 ## What it does
 

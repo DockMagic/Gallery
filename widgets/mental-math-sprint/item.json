@@ -1,0 +1,11 @@
+{
+ "slug": "mental-math-sprint",
+ "name": "Math Sprint",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 2,
+ "summary": "Give your brain a one-minute warm-up with quick arithmetic on a wooden-framed chalkboard.",
+ "style": "School chalk on slate with gold stars",
+ "animation": "Answers get a chalk tick and a gold star flies to the tally.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "times-table-garden",
+ "name": "Times Garden",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 3,
+ "summary": "Grow a stitched felt garden as you practise the 1 to 12 times tables.",
+ "style": "Children's felt craft",
+ "animation": "Felt flowers bloom petal by petal as facts are mastered.",
+ "permissions": []
+}

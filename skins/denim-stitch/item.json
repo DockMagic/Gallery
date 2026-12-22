@@ -1,0 +1,11 @@
+{
+ "slug": "denim-stitch",
+ "name": "Worn Denim",
+ "kind": "skin",
+ "category": "Materials",
+ "complexity": 3,
+ "summary": "Give your Dock the faded indigo weave and orange seams of a favourite pair of jeans.",
+ "style": "textile with stitched framing",
+ "animation": "Stitch line runs around the hovered pocket.",
+ "permissions": []
+}

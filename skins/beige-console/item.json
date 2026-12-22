@@ -1,0 +1,11 @@
+{
+ "slug": "beige-console",
+ "name": "Beige Console",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 3,
+ "summary": "Give your Dock the warm, yellowed plastic casing of a home computer that never existed.",
+ "style": "Beige plastic, brown vents, colour stripe badge, key wells",
+ "animation": "A power lamp glows and hover presses the tile's key cap down.",
+ "permissions": []
+}

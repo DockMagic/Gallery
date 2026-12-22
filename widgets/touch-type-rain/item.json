@@ -1,0 +1,11 @@
+{
+ "slug": "touch-type-rain",
+ "name": "Type Drops",
+ "kind": "widget",
+ "category": "Learning",
+ "complexity": 4,
+ "summary": "Practise typing in a minute of rain as words slide down a window overlooking a city at night.",
+ "style": "Night window with raindrops",
+ "animation": "Words fall as drops and splash into ripples when typed.",
+ "permissions": []
+}

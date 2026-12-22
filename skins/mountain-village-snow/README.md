@@ -4,7 +4,6 @@ A tiny mountain village lights up along your Dock as soft snow falls at blue hou
 
 ![Chalet Snow on a bottom Dock](images/dock.webp)
 ![On a left and a right Dock](images/sides.webp)
-![Running on a real DockMagic Dock](images/live.webp)
 
 ## What it does
 

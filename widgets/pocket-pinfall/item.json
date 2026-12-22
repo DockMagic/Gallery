@@ -1,0 +1,11 @@
+{
+ "slug": "pocket-pinfall",
+ "name": "Pocket Pegfall",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 3,
+ "summary": "Steer ten marbles through a painted fairground board and chase today’s best score.",
+ "style": "fairground painted wood",
+ "animation": "Marbles bounce through pegs with windmills spinning and chase lights on big scores.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "reflex-switchboard",
+ "name": "Switchboard Rush",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 3,
+ "summary": "Run a 1920s telephone exchange and see how many callers you can connect before all three fuses blow.",
+ "style": "1920s Bakelite switchboard",
+ "animation": "Cords follow a sagging curve with swing while lamps glow and fade like filaments.",
+ "permissions": []
+}

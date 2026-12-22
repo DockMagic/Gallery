@@ -1,0 +1,11 @@
+{
+ "slug": "atomic-lounge",
+ "name": "Atomic Lounge",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 3,
+ "summary": "A deep petrol teal Dock with walnut trim and a playful touch of 1950s living room design.",
+ "style": "Petrol teal, mustard, coral, walnut rail, atomic starbursts",
+ "animation": "Starbursts rotate slowly and hover spins a little atom orbit.",
+ "permissions": []
+}

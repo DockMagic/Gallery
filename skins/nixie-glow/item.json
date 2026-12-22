@@ -1,0 +1,11 @@
+{
+ "slug": "nixie-glow",
+ "name": "Glow Tubes",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 4,
+ "summary": "Give your Dock the cosy glow of an old electronics lab with glass tubes, brass sockets and dark walnut.",
+ "style": "Walnut, brass sockets, amber filaments, glass highlights",
+ "animation": "Filaments flicker faintly and hover warms the tube behind the tile.",
+ "permissions": []
+}

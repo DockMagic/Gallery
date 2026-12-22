@@ -4,7 +4,6 @@ Turn your Dock into a polished walnut jewellery box lid with maple and rosewood 
 
 ![Marquetry Walnut on a bottom Dock](images/dock.webp)
 ![On a left and a right Dock](images/sides.webp)
-![Running on a real DockMagic Dock](images/live.webp)
 
 ## What it does
 

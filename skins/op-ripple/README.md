@@ -4,7 +4,6 @@ Fine black stripes and warped checkerboards give the Dock a sense of depth while
 
 ![Op Ripple on a bottom Dock](images/dock.webp)
 ![On a left and a right Dock](images/sides.webp)
-![Running on a real DockMagic Dock](images/live.webp)
 
 ## What it does
 

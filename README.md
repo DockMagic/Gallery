@@ -1,6 +1,6 @@
 # DockMagic Gallery
 
-92 Widgets and 89 Dock skins for [DockMagic](https://dockmagic.app), the customizable widget Dock for macOS. Every one was built by an AI coding agent through DockMagic's MCP server, from a plain description, then checked on a real DockMagic Dock: built fresh, run live, measured for CPU, restarted, and reviewed at every Dock size and edge.
+101 Widgets and 101 Dock skins for [DockMagic](https://dockmagic.app), the customizable widget Dock for macOS. Every one was built by an AI coding agent through DockMagic's MCP server, from a plain description, then checked on a real DockMagic Dock: built fresh, run live, measured for CPU, restarted, and reviewed at every Dock size and edge.
 
 - **Widgets** sit on the Dock as a tile and open a popup when you click them.
 - **Skins** restyle the Dock itself: its background, frame, hover and colours. Your Widgets stay on top.
@@ -60,12 +60,21 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/lantern-lift/images/tile.webp" alt="" height="40"> | [Lantern Lift](widgets/lantern-lift) | Guide a glowing paper lantern through an ink-wash night and see how high you can climb in two minutes. |
 | <img src="widgets/orbit-sling/images/tile.webp" alt="" height="40"> | [Orbit Sling](widgets/orbit-sling) | Slingshot a tiny probe around striped planets, collect stardust, and thread the glowing gate in 15 hand-designed gravity puzzles. |
 | <img src="widgets/paper-regatta/images/tile.webp" alt="" height="40"> | [Paper Regatta](widgets/paper-regatta) | Race two folded paper boats down three winding watercolour streams, one puff of wind at a time. |
+| <img src="widgets/pocket-pinfall/images/tile.webp" alt="" height="40"> | [Pocket Pegfall](widgets/pocket-pinfall) | Steer ten marbles through a painted fairground board and chase today’s best score. |
+| <img src="widgets/glyph-duel/images/tile.webp" alt="" height="40"> | [Sigil Duel](widgets/glyph-duel) | Outguess a clockwork rival in a two-minute card battle illustrated in gold ink. |
+| <img src="widgets/reflex-switchboard/images/tile.webp" alt="" height="40"> | [Switchboard Rush](widgets/reflex-switchboard) | Run a 1920s telephone exchange and see how many callers you can connect before all three fuses blow. |
+| <img src="widgets/tide-pool-tap/images/tile.webp" alt="" height="40"> | [Tide Pool Tap](widgets/tide-pool-tap) | Catch as many clay crabs as you can in a 30-second tide pool break. |
 
 ### Learning
 
 | | Name | What it is |
 |---|---|---|
+| <img src="widgets/mental-math-sprint/images/tile.webp" alt="" height="40"> | [Math Sprint](widgets/mental-math-sprint) | Give your brain a one-minute warm-up with quick arithmetic on a wooden-framed chalkboard. |
+| <img src="widgets/morse-lamp-trainer/images/tile.webp" alt="" height="40"> | [Morse Lamp](widgets/morse-lamp-trainer) | Learn to read and send Morse code with a brass signal lamp overlooking a foggy harbor. |
 | <img src="widgets/word-a-day-press/images/tile.webp" alt="" height="40"> | [My Word Press](widgets/word-a-day-press) | Learn one word a day with a little letterpress in your Dock. |
+| <img src="widgets/leitner-box-cards/images/tile.webp" alt="" height="40"> | [Recall Boxes](widgets/leitner-box-cards) | Study under a green reading lamp with five oak drawers that bring tricky flashcards back sooner. |
+| <img src="widgets/times-table-garden/images/tile.webp" alt="" height="40"> | [Times Garden](widgets/times-table-garden) | Grow a stitched felt garden as you practise the 1 to 12 times tables. |
+| <img src="widgets/touch-type-rain/images/tile.webp" alt="" height="40"> | [Type Drops](widgets/touch-type-rain) | Practise typing in a minute of rain as words slide down a window overlooking a city at night. |
 
 ### Markets
 
@@ -218,8 +227,13 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | | Name | What it is |
 |---|---|---|
 | <img src="skins/concrete-brutal/images/dock.webp" alt="" height="40"> | [Board Concrete](skins/concrete-brutal) | A square-edged slab of cool grey concrete carries the faint grain of the boards it was cast against. |
+| <img src="skins/celadon-glaze/images/dock.webp" alt="" height="40"> | [Celadon Pool](skins/celadon-glaze) | A pale green ceramic Dock catches the light along its rim, with darker glaze settling into carved waves. |
+| <img src="skins/driftwood-shelf/images/dock.webp" alt="" height="40"> | [Driftwood Ledge](skins/driftwood-shelf) | A floating shelf of silver-grey driftwood gives your widgets a place to stand, with a loop of old twine wrapped around one end and two shells resting on the wood. |
+| <img src="skins/kintsugi-ceramic/images/dock.webp" alt="" height="40"> | [Gold Seam Pottery](skins/kintsugi-ceramic) | A creamy ceramic Dock with fine crackle and winding gold repairs that catch the light. |
 | <img src="skins/walnut-inlay/images/dock.webp" alt="" height="40"> | [Marquetry Walnut](skins/walnut-inlay) | Turn your Dock into a polished walnut jewellery box lid with maple and rosewood inlay. |
+| <img src="skins/raku-kiln/images/dock.webp" alt="" height="40"> | [Raku Embers](skins/raku-kiln) | A smoky black pottery Dock with shifting metallic glaze and fine cracks that glow like fresh embers. |
 | <img src="skins/river-pebble-slate/images/dock.webp" alt="" height="40"> | [Slate Cleft](skins/river-pebble-slate) | A quiet slab of matte blue-grey stone frames each Widget in hand-drawn chalk. |
+| <img src="skins/denim-stitch/images/dock.webp" alt="" height="40"> | [Worn Denim](skins/denim-stitch) | Give your Dock the faded indigo weave and orange seams of a favourite pair of jeans. |
 
 ### Nature
 
@@ -265,8 +279,15 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 | | Name | What it is |
 |---|---|---|
+| <img src="skins/atomic-lounge/images/dock.webp" alt="" height="40"> | [Atomic Lounge](skins/atomic-lounge) | A deep petrol teal Dock with walnut trim and a playful touch of 1950s living room design. |
+| <img src="skins/beige-console/images/dock.webp" alt="" height="40"> | [Beige Console](skins/beige-console) | Give your Dock the warm, yellowed plastic casing of a home computer that never existed. |
 | <img src="skins/y2k-bubble/images/dock.webp" alt="" height="40"> | [Chrome Bubble](skins/y2k-bubble) | A liquid-silver Dock with ice-blue and pink reflections, glossy white jelly pills and a little turn-of-the-millennium sparkle. |
+| <img src="skins/nixie-glow/images/dock.webp" alt="" height="40"> | [Glow Tubes](skins/nixie-glow) | Give your Dock the cosy glow of an old electronics lab with glass tubes, brass sockets and dark walnut. |
+| <img src="skins/drive-in/images/dock.webp" alt="" height="40"> | [Marquee Lights](skins/drive-in) | Give your Dock the warm glow of an old cinema entrance with deep red velvet, scalloped gold trim and a slow chase of lights. |
 | <img src="skins/seventies-swoop/images/dock.webp" alt="" height="40"> | [Rainbow Swoop](skins/seventies-swoop) | A dark chocolate Dock with sweeping seventies stripes and the soft grain of an old print. |
+| <img src="skins/test-pattern/images/dock.webp" alt="" height="40"> | [Signal Bars](skins/test-pattern) | A charcoal Dock with rounded picture-tube corners and seven faded colours borrowed from old television test screens. |
+| <img src="skins/sunset-grid/images/dock.webp" alt="" height="40"> | [Sunset Grid](skins/sunset-grid) | A sliced sunset glows above a rolling magenta grid in a purple wireframe landscape. |
+| <img src="skins/vapor-plaza/images/dock.webp" alt="" height="40"> | [Vapor Plaza](skins/vapor-plaza) | A dreamy midnight plaza brings marble arches, lilac checks and drifting lilac clouds to your Dock. |
 
 ### Seasons
 

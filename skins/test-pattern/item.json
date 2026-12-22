@@ -1,0 +1,11 @@
+{
+ "slug": "test-pattern",
+ "name": "Signal Bars",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 1,
+ "summary": "A charcoal Dock with rounded picture-tube corners and seven faded colours borrowed from old television test screens.",
+ "style": "Dark grey with thin muted colour strip, rounded tube edge",
+ "animation": "A faint static shimmer passes now and then.",
+ "permissions": []
+}

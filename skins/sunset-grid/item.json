@@ -1,0 +1,11 @@
+{
+ "slug": "sunset-grid",
+ "name": "Sunset Grid",
+ "kind": "skin",
+ "category": "Retro",
+ "complexity": 3,
+ "summary": "A sliced sunset glows above a rolling magenta grid in a purple wireframe landscape.",
+ "style": "Purple night, magenta grid, sliced sun, mountain wireframe",
+ "animation": "The grid scrolls toward you slowly and the sun dips with the evening.",
+ "permissions": []
+}
