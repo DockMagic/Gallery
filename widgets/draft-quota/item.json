@@ -1,0 +1,11 @@
+{
+ "slug": "draft-quota",
+ "name": "Draft Pace",
+ "kind": "widget",
+ "category": "Reading & Writing",
+ "complexity": 3,
+ "summary": "Turn your novel’s deadline into a daily word goal that adjusts as you write.",
+ "style": "manuscript box with a growing stack of typed pages",
+ "animation": "Fresh pages drop onto the stack and the graph line extends.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "grid-method",
+ "name": "Grid Transfer",
+ "kind": "widget",
+ "category": "Art & Photo",
+ "complexity": 3,
+ "summary": "Copy a photo onto paper or canvas one square at a time.",
+ "style": "taped tracing paper with red pencil grid",
+ "animation": "The selected cell lifts and enlarges over the dimmed picture.",
+ "permissions": [
+  "files.read"
+ ]
+}

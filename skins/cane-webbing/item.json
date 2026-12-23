@@ -1,0 +1,11 @@
+{
+ "slug": "cane-webbing",
+ "name": "Cane Webbing",
+ "kind": "skin",
+ "category": "Wood & Stone",
+ "complexity": 2,
+ "summary": "Turn your Dock into a mid-century chair seat with open cane webbing, rounded beech hoops and cream linen pads.",
+ "style": "mid-century cane furniture",
+ "animation": "The hovered pad sinks and the surrounding weave tenses.",
+ "permissions": []
+}

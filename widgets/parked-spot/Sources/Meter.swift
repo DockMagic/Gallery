@@ -49,6 +49,11 @@ struct Meter: Codable {
         end = max(now,end ?? now).addingTimeInterval(Double(n)*60)
         paid = (paid ?? 0)+n
     }
+    mutating func correctLocation(_ draft: Place) {
+        guard active, draft.valid else { return }
+        place.level = draft.level
+        place.bay = draft.bay
+    }
     mutating func clear() {
         recent = [place] + (recent ?? []).filter { $0.level != place.level || $0.bay != place.bay }.prefix(11)
         end = nil

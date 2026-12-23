@@ -1,0 +1,11 @@
+{
+ "slug": "grip-tape",
+ "name": "Grip Tape",
+ "kind": "skin",
+ "category": "Sport & Play",
+ "complexity": 3,
+ "summary": "Turn your Dock into a skateboard deck with sparkling black grip and a striped maple edge.",
+ "style": "street sport hardware, graphic ply stripes",
+ "animation": "Tile tilts and flashes ply colours.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "solar-array",
+ "name": "Solar Wings",
+ "kind": "skin",
+ "category": "Space & Physics",
+ "complexity": 1,
+ "summary": "Turn your Dock into an unfolded satellite wing with deep blue solar cells, silver wiring and aluminium hinges.",
+ "style": "precise engineering grid, cool blue gloss, thin metal frames",
+ "animation": "A sunlight band slides over the hovered rim; the blue shifts very slowly.",
+ "permissions": []
+}

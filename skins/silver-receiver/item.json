@@ -1,0 +1,11 @@
+{
+ "slug": "silver-receiver",
+ "name": "Silver Receiver",
+ "kind": "skin",
+ "category": "Retro Decades",
+ "complexity": 3,
+ "summary": "Give your Dock the dark figured walnut case, brushed aluminium and blue-green dial light of a 1970s stereo receiver.",
+ "style": "brushed aluminium and walnut hi-fi",
+ "animation": "Knobs turn and backlight swells around the hovered plate.",
+ "permissions": []
+}

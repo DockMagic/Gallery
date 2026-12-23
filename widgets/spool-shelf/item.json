@@ -1,0 +1,11 @@
+{
+ "slug": "spool-shelf",
+ "name": "Spool Shelf",
+ "kind": "widget",
+ "category": "Hobbies & Makers",
+ "complexity": 2,
+ "summary": "See how much filament is left and find a spool that can finish your next print with 10 g to spare.",
+ "style": "Clean maker workshop with translucent colour spools",
+ "animation": "The loaded spool spins and its winding shrinks after a print.",
+ "permissions": []
+}

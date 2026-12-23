@@ -1,0 +1,11 @@
+{
+ "slug": "birch-peel",
+ "name": "Birch Peel",
+ "kind": "skin",
+ "category": "Leaves & Flowers",
+ "complexity": 2,
+ "summary": "A white birch trunk forms the Dock, with a fresh sheet of bark beneath each widget.",
+ "style": "papery natural bark, high contrast marks",
+ "animation": "A bark end curls back and relaxes.",
+ "permissions": []
+}

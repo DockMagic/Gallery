@@ -1,0 +1,11 @@
+{
+ "slug": "lightbox-film",
+ "name": "Film Lightbox",
+ "kind": "skin",
+ "category": "Science & Medicine",
+ "complexity": 2,
+ "summary": "A slim steel lightbox holds blue-black sheets of film behind your Dock tiles.",
+ "style": "cool radiology room, steel clips, soft backlight",
+ "animation": "The backlight flickers on behind the hovered film and dims softly.",
+ "permissions": []
+}

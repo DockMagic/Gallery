@@ -1,0 +1,11 @@
+{
+ "slug": "pendulum-length",
+ "name": "Swing Lab",
+ "kind": "widget",
+ "category": "Science & Math",
+ "complexity": 2,
+ "summary": "Time ten full swings of a pendulum and estimate gravity from one trial or a whole set.",
+ "style": "brass pendulum over squared lab-notebook paper",
+ "animation": "The bob swings at the real period for the entered length.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "stove-door",
+ "name": "Stove Door",
+ "kind": "skin",
+ "category": "Metal & Machines",
+ "complexity": 3,
+ "summary": "Turn your Dock into an old kitchen range with orange firelight peeking through black iron doors.",
+ "style": "old kitchen range",
+ "animation": "Slow firelight flickers through the vent slots.",
+ "permissions": []
+}

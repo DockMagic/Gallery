@@ -1,0 +1,13 @@
+{
+ "slug": "pain-atlas",
+ "name": "Pain Atlas",
+ "kind": "widget",
+ "category": "Health Log",
+ "complexity": 5,
+ "summary": "Keep a daily record of where you hurt and see how it changes on an engraved body map.",
+ "style": "engraved anatomy atlas with red watercolor washes",
+ "animation": "A wash of color blooms outward from the tapped spot and dries.",
+ "permissions": [
+  "files.save"
+ ]
+}

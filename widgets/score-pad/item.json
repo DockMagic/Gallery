@@ -1,0 +1,11 @@
+{
+ "slug": "score-pad",
+ "name": "Score Pad",
+ "kind": "widget",
+ "category": "Events & People",
+ "complexity": 2,
+ "summary": "Keep score round by round and settle family rivalries with a local record of who won.",
+ "style": "paper score pad and stub pencil on green baize",
+ "animation": "A pencil circle draws around the leader after each round.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "memory-shards",
+ "name": "Memory Shards",
+ "kind": "skin",
+ "category": "Sci-Fi Interfaces",
+ "complexity": 3,
+ "summary": "A pearly archive console seats each Dock tile in a milled slot as a slab of frosted data crystal.",
+ "style": "luminous pale future, faceted glass, soft lilac refraction",
+ "animation": "Hovered crystals eject slightly while light threads run along their facets.",
+ "permissions": []
+}

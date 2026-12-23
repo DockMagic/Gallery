@@ -1,0 +1,11 @@
+{
+ "slug": "air-theremin",
+ "name": "Air Theremin",
+ "kind": "widget",
+ "category": "Toys & Ambient",
+ "complexity": 3,
+ "summary": "Play three octaves with your mouse on a wooden theremin with chrome antennas and a glowing green tuning eye.",
+ "style": "1930s wooden radio cabinet with green magic eye",
+ "animation": "The magic eye closes with loudness and the wave follows pitch.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "moon-imprint",
+ "name": "Lunar Imprint",
+ "kind": "skin",
+ "category": "Space & Physics",
+ "complexity": 3,
+ "summary": "A strip of pale moon dust holds a row of boot-tread impressions beneath a sliver of black sky.",
+ "style": "soft monochrome relief, hard sunlight, fine grain",
+ "animation": "Shadows creep slowly and the hovered print presses deeper with a small dust puff.",
+ "permissions": []
+}

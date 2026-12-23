@@ -1,0 +1,11 @@
+{
+ "slug": "commit-telegram",
+ "name": "Commit Telegram",
+ "kind": "widget",
+ "category": "Software Dev",
+ "complexity": 2,
+ "summary": "Turn a rough change description into a formatted commit message on a tear-off telegram.",
+ "style": "yellow telegraph form with typewriter capitals and perforated edge",
+ "animation": "On copy the finished telegram tears along the perforation and drops away.",
+ "permissions": []
+}

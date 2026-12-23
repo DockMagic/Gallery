@@ -1,0 +1,11 @@
+{
+ "slug": "snip-calendar",
+ "name": "Snip Calendar",
+ "kind": "widget",
+ "category": "Gardening",
+ "complexity": 2,
+ "summary": "See what needs pruning this month and mark each cut on a kraft paper year wheel.",
+ "style": "kraft paper season wheel with steel secateurs",
+ "animation": "Ticking a job snips its twig, which falls away once.",
+ "permissions": []
+}

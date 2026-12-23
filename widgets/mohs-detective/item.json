@@ -1,0 +1,11 @@
+{
+ "slug": "mohs-detective",
+ "name": "Scratch Kit",
+ "kind": "widget",
+ "category": "Science & Math",
+ "complexity": 2,
+ "summary": "Use simple scratch tests, streak color and luster to explore 30 possible minerals and keep a dated collection of finds.",
+ "style": "wooden specimen drawer with typed paper labels",
+ "animation": "Ruled-out minerals slide from the drawer as each test is answered.",
+ "permissions": []
+}

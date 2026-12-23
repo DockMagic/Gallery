@@ -1,0 +1,13 @@
+{
+ "slug": "litter-due",
+ "name": "Litter Due",
+ "kind": "widget",
+ "category": "Pets",
+ "complexity": 2,
+ "summary": "Keep a barn calendar of expected births and each mother’s past litters.",
+ "style": "barn wall chalk calendar with rope and pegs",
+ "animation": "A wooden peg slides along the rope to today.",
+ "permissions": [
+  "notifications"
+ ]
+}

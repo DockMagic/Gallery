@@ -1,0 +1,14 @@
+{
+ "slug": "return-spike",
+ "name": "Return Spike",
+ "kind": "widget",
+ "category": "Money",
+ "complexity": 2,
+ "summary": "Keep purchase slips in deadline order so you can see what to return next and find the receipt when something breaks.",
+ "style": "thermal receipts on a steel spike atop a worn counter",
+ "animation": "A new slip drops onto the spike and the stack reorders by urgency.",
+ "permissions": [
+  "notifications",
+  "files.read"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "phrase-pocket",
+ "name": "Phrase Pocket",
+ "kind": "widget",
+ "category": "Languages",
+ "complexity": 2,
+ "summary": "Keep the phrases you hear around town in a cloth-bound book on your Dock.",
+ "style": "cloth pocket phrasebook with thumb tabs",
+ "animation": "Pages fan to the chosen tab and settle.",
+ "permissions": []
+}

@@ -7,6 +7,7 @@ struct Desk:View {
     let now:Date
     let status:String?
     @ObservedObject var garage:Garage
+    @State var draft: Place?
     @State var extra = 15
     func change(_ alert:Bool = false,_ work:(inout Meter)->Void){
         work(&garage.meter)
@@ -20,10 +21,19 @@ struct Desk:View {
                 .background(selected ? amber : asphalt,in:RoundedRectangle(cornerRadius:5))
         }.buttonStyle(.plain)
     }
+    func input(_ path:WritableKeyPath<Place,String>) -> Binding<String> {
+        Binding(get:{ (draft ?? m.place)[keyPath:path] },set:{ value in
+            if draft != nil {
+                draft?[keyPath:path] = value
+            } else if !garage.meter.active || path == \.priceText {
+                change { $0.place[keyPath:path] = value }
+            }
+        })
+    }
     func field(_ title:String,_ path:WritableKeyPath<Place,String>,_ hint:String)->some View {
         VStack(alignment:.leading,spacing:3) {
             Text(title)
-            TextField("",text:Binding(get:{m.place[keyPath:path]},set:{ value in change { $0.place[keyPath:path] = value } }),prompt:Text(hint).foregroundColor(.gray))
+            TextField("",text:input(path),prompt:Text(hint).foregroundColor(.gray))
                 .textFieldStyle(.plain).font(.system(size:16,weight:.bold,design:.monospaced))
                 .padding(7).background(.white.opacity(0.64)).environment(\.colorScheme,.light)
         }
@@ -40,12 +50,25 @@ struct Desk:View {
             }
         }.frame(height:32)
     }
+    @ViewBuilder var locationFields:some View {
+        HStack {
+            field("LEVEL",\.level,"Level").frame(width:86)
+            field("ZONE OR BAY",\.bay,"e.g. West 12")
+        }
+        ScrollView(.horizontal,showsIndicators:false) {
+            HStack(spacing:5){
+                ForEach(["A","B","C","D","1","2","3","B1","B2"],id:\.self){ l in
+                    key(l,(draft ?? m.place).level==l){ input(\.level).wrappedValue = l }
+                }
+            }
+        }.frame(height:30)
+    }
     var body:some View {
         VStack(spacing:12){
             HStack {
                 Text("PARKED SPOT").tracking(2).font(.system(size:17,weight:.black))
                 Spacer()
-                if status == nil {
+                if status == nil && draft == nil {
                     key(m.enabled ? "✓  10 min alert" : "Alert off",m.enabled) { change(true){ $0.alerts = !m.enabled } }
                 }
             }.foregroundStyle(stock)
@@ -62,23 +85,29 @@ struct Desk:View {
                     }
                     Spacer()
                     Text("PARKED SPOT   /   METER TICKET")
+                } else if let draft {
+                    Text("EDIT PARKED SPOT").font(.headline)
+                    Divider()
+                    locationFields
+                    if !draft.valid {
+                        Text(draft.level.utf8.count > 2048 || draft.bay.utf8.count > 2048
+                             ? "Shorten location" : "Enter a level and a zone or bay.")
+                            .foregroundStyle(alarm)
+                    }
+                    Spacer()
+                    Text("PAID FOR  \(m.paid ?? 0) MINUTES")
+                    Text("Editing keeps your original meter time.")
+                    barcode
                 } else {
                     if !m.active {
-                        HStack {
-                            field("LEVEL",\.level,"Level").frame(width:86)
-                            field("ZONE OR BAY",\.bay,"e.g. West 12")
-                        }
-                        ScrollView(.horizontal,showsIndicators:false) {
-                            HStack(spacing:5){
-                                ForEach(["A","B","C","D","1","2","3","B1","B2"],id:\.self){ l in
-                                    key(l,m.place.level==l){ change { $0.place.level = l } }
-                                }
-                            }
-                        }.frame(height:30)
+                        locationFields
                     } else {
-                        ScrollView(.horizontal){
-                            Text("Level \(m.place.level)   /   Bay \(m.place.bay)").font(.headline).textSelection(.enabled)
-                        }.frame(height:27)
+                        HStack {
+                            ScrollView(.horizontal){
+                                Text("Level \(m.place.level)   /   Bay \(m.place.bay)").font(.headline).textSelection(.enabled)
+                            }.frame(height:27)
+                            key("Edit"){ draft = m.place }
+                        }
                         Text("PAID FOR  \(m.paid ?? 0) MINUTES")
                     }
                     Divider().overlay(asphalt.opacity(0.35))
@@ -127,7 +156,16 @@ struct Desk:View {
                 }
             }.font(.system(size:12,weight:.bold,design:.monospaced)).foregroundStyle(asphalt)
                 .padding(13).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.leading).background(Paper())
-            if status == nil {
+            if let draft, status == nil {
+                HStack {
+                    Spacer()
+                    key("Cancel"){ self.draft = nil }
+                    key("Save",true){
+                        change { $0.correctLocation(draft) }
+                        self.draft = nil
+                    }.disabled(!draft.valid).opacity(draft.valid ? 1 : 0.5)
+                }
+            } else if status == nil {
                 HStack {
                     if garage.saveError {
                         key("Unsaved · Retry"){ garage.save() }

@@ -16,7 +16,7 @@ Every size shows your level in stencil paint and the minutes left on a ticket un
 
 ## In the popup
 
-Choose a preset and adjust it by the minute. Add an hourly price for a cost estimate. Extend updates the countdown, so pay the garage separately. Found it clears the ticket and keeps the place among your last 12 for reuse. Choose Forget to remove one.
+Choose a preset and adjust it by the minute. Add an hourly price for a cost estimate. Use Edit to correct the level or bay. Save keeps your original parking time and expiry. Cancel discards the correction. Extend updates the countdown, so pay the garage separately. Found it clears the ticket and keeps the place among your last 12 for reuse. Choose Forget to remove one.
 
 ## Motion
 

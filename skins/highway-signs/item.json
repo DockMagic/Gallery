@@ -1,0 +1,11 @@
+{
+ "slug": "highway-signs",
+ "name": "Road Signs",
+ "kind": "skin",
+ "category": "Maps & Travel",
+ "complexity": 1,
+ "summary": "Turn your Dock into a highway gantry with green enamel signs against a dusk-blue sky.",
+ "style": "flat reflective signage, simple steelwork",
+ "animation": "A reflective sweep crosses the hovered border.",
+ "permissions": []
+}

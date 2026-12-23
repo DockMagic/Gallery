@@ -1,0 +1,63 @@
+import Foundation
+let day = 19783
+expect(Day.label(day) == "Mar 1, 2024","March boundary")
+expect(Day.label(day-1) == "Feb 29, 2024","leap day")
+expect(Day.monday(day) == day-4,"week starts Monday")
+expect(Day.monday(day+3) == day+3,"Monday rollover")
+expect(Day.number(Day.date(day)) == day,"local day round trip")
+expect(Day.number(Date(timeIntervalSince1970:-1),zone:.gmt) == -1,"before midnight")
+expect(amount(" 45 ",max:60) == 45,"trim spaces")
+expect(amount("-1",max:60) == nil,"negative")
+expect(amount("0",max:60) == nil,"zero")
+expect(amount("1.3",max:60) == nil,"whole minutes")
+expect(amount(String(repeating:"9",count:400),max:60) == nil,"huge")
+expect(amount("169",max:168) == nil,"weekly limit")
+expect(duration(200) == "3.3h","rounded hours")
+expect(duration(60) == "1h","whole hours")
+expect(duration(59) == "59m","minutes")
+var l = Language(name:"Japanese")
+expect(l.forecast(day) == "No recent study","empty pace")
+expect(l.least(day).isEmpty,"empty no skill")
+let s = Session(day:day,skill:.reading,minutes:60)
+l.sessions = [s,Session(day:day-13,skill:.listening,minutes:60),Session(day:day-14,skill:.speaking,minutes:60)]
+expect(l.week(day) == [s],"current week only")
+expect(l.least(day) == [.speaking,.writing],"14 day cutoff and ties")
+expect(l.total == 180,"lifetime")
+l.target = 4
+expect(l.forecast(day) == Day.label(day+7),"forecast rounds to calendar day")
+l.target = 3
+expect(l.forecast(day) == "Reached","already reached")
+expect(!l.valid(Session(day:day+1,skill:.reading,minutes:1),today:day),"future date")
+expect(!l.valid(Session(day:day,skill:.reading,minutes:1381),today:day),"daily limit")
+expect(l.valid(Session(id:s.id,day:day,skill:.reading,minutes:1440),today:day),"edit excludes old entry")
+var j = Journal()
+j.current = l
+j.languages.append(Language(name:"French"))
+j.index = 1
+expect(j.current.total == 0,"independent languages")
+let raw = j.encoded() ?? ""
+expect(Journal.read(raw)?.languages.first?.sessions == l.sessions,"saved sessions read back")
+expect(Journal.read(raw)?.index == 1,"selection persists")
+expect(Journal.read("broken") == nil,"corrupt data")
+j.version = nil
+expect(Journal.read(j.encoded() ?? "")?.languages.first?.target == 3,"unversioned goals")
+j.index = Int.max
+expect(Journal.read(j.encoded() ?? "") == nil,"invalid selected index")
+j.index = 0
+j.draft = .init(page:"New language",name:"Korean",weekly:"7",target:"300",minutes:"45",skill:.reading,day:day,editing:nil)
+expect(Journal.read(j.encoded() ?? "")?.draft?.name == "Korean","unfinished language draft persists")
+j.current.sessions.append(s)
+expect(Journal.read(j.encoded() ?? "") == nil,"duplicate session identity rejected")
+expect(amount("1440",max:1440) == 1440,"full day limit inclusive")
+let sampleWeek = Journal.example(day).current.week(day)
+let heap = Resting.pile(sampleWeek)
+expect(Resting.pile([]).isEmpty,"empty jar")
+expect(heap.map{$0.session.id} == sampleWeek.map{$0.id},"one object for every session")
+expect(heap.map{$0.x} == Resting.pile(sampleWeek).map{$0.x},"positions repeat after reload")
+expect(heap.allSatisfy{abs($0.tilt) <= 60},"resting angles")
+expect(Set(heap.map{$0.tilt}).count > 4,"varied angles")
+expect(Set(heap.map{Int($0.y)}).count > 4,"uneven pile")
+let busy = Resting.pile((0..<500).map{Session(day:day,skill:.reading,minutes:1+$0%4)})
+expect(busy.count == 500,"dense jar keeps all sessions")
+expect(busy.allSatisfy{$0.y-$0.size*0.55 >= 30 && $0.x > 9 && $0.x < 91},"dense heap fits inside glass")
+expect((busy.first?.size ?? 100) < (heap.first?.size ?? 0),"objects shrink to fit")

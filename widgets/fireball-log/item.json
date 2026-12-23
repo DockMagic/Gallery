@@ -1,0 +1,13 @@
+{
+ "slug": "fireball-log",
+ "name": "Fireball Log",
+ "kind": "widget",
+ "category": "Weather & Space",
+ "complexity": 2,
+ "summary": "Browse the latest bright meteors in a little wooden specimen cabinet.",
+ "style": "Museum meteorite specimen drawer with typed labels",
+ "animation": "A bright streak crosses the tile once when a new fireball appears.",
+ "permissions": [
+  "network:ssd-api.jpl.nasa.gov"
+ ]
+}

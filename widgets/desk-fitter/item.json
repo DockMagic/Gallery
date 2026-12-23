@@ -1,0 +1,11 @@
+{
+ "slug": "desk-fitter",
+ "name": "Desk Fitter",
+ "kind": "widget",
+ "category": "Office & Meetings",
+ "complexity": 3,
+ "summary": "Find a starting desk height and see how your chair and screen line up with it.",
+ "style": "drafting side elevation on grid paper",
+ "animation": "The chair, desk and screen lines glide to their new heights and stop.",
+ "permissions": []
+}

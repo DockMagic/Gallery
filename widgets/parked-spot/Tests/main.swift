@@ -76,3 +76,29 @@ expect(!meterClock.sameDisplay(t.addingTimeInterval(60),t.addingTimeInterval(61)
 expect(!meterClock.sameDisplay(t.addingTimeInterval(660),t.addingTimeInterval(661)), "remove animation when raised")
 expect(meterClock.sameDisplay(t.addingTimeInterval(661),t.addingTimeInterval(670)), "settled flag stays idle")
 expect(!ticket.sameDisplay(t.addingTimeInterval(299),t.addingTimeInterval(301),calendar:cal), "refresh date at midnight")
+
+var parked = Meter(place:Place(level:"B",bay:"42",price:"3.50"),recent:[Place(level:"C",bay:"7")])
+parked.add(60,at:t)
+parked.add(15,at:t)
+let original = parked
+var draft = parked.place
+draft.level = "B2"
+draft.bay = "West 24"
+expect(parked.place == original.place,"discarding a draft leaves the saved location untouched")
+for bad in [Place(level:" ",bay:"12"), Place(level:"A",bay:"\n"), Place(bay:String(repeating:"x",count:2049))] {
+    parked.correctLocation(bad)
+    expect(parked.place == original.place,"invalid correction cannot partially replace location")
+}
+draft.price = nil
+parked.correctLocation(draft)
+let corrected = try Meter.read(parked.encode())
+expect(corrected.place.level == "B2" && corrected.place.bay == "West 24","correction persists")
+expect(corrected.end == original.end && corrected.paid == 75 && corrected.left(t.addingTimeInterval(600)) == 65,"editing after extension preserves elapsed time across midnight")
+expect(corrected.alert(t) == original.alert(t) && corrected.cost == original.cost && corrected.place.price == "3.50","price and reminder unchanged")
+expect(corrected.recent == original.recent,"editing does not archive the typo")
+parked.correctLocation(Place(level:"B2",bay:"25"))
+expect(parked.label(t.addingTimeInterval(5000)) == "Expired","correction does not restart expired meter")
+parked.clear()
+expect(parked.recent?.first?.bay == "25","found it remembers corrected bay")
+parked.correctLocation(draft)
+expect(!parked.active && parked.place == Place(),"stale edit ignored after clear")

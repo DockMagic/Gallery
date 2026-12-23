@@ -1,0 +1,11 @@
+{
+ "slug": "kuba-raffia",
+ "name": "Raffia Velvet",
+ "kind": "skin",
+ "category": "World Textiles",
+ "complexity": 3,
+ "summary": "A strip of woven straw with soft geometric borders inspired by Kuba raffia cloth from the Congo.",
+ "style": "plush natural fibre with improvised geometry",
+ "animation": "A brushing sweep reverses the pile's shade around the hovered tile.",
+ "permissions": []
+}

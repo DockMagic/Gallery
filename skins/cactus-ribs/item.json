@@ -1,0 +1,11 @@
+{
+ "slug": "cactus-ribs",
+ "name": "Cactus Ribs",
+ "kind": "skin",
+ "category": "Leaves & Flowers",
+ "complexity": 2,
+ "summary": "A plump blue-green cactus wraps around the Dock, with little fans of ivory spines that blush rose as you pass.",
+ "style": "graphic succulent close-up, soft and prickly",
+ "animation": "Spines bristle in a ring around the segment.",
+ "permissions": []
+}

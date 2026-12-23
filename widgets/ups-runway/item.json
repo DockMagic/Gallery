@@ -1,0 +1,11 @@
+{
+ "slug": "ups-runway",
+ "name": "Backup Watts",
+ "kind": "widget",
+ "category": "IT & Networks",
+ "complexity": 2,
+ "summary": "Estimate how many minutes your battery backup can keep your devices running during a power cut.",
+ "style": "industrial power cabinet with segmented glass cells and copper bus bars",
+ "animation": "Battery cells refill or drain to the new runtime level and hold.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "bisect-stakes",
+ "name": "Bisect Stakes",
+ "kind": "widget",
+ "category": "Software Dev",
+ "complexity": 2,
+ "summary": "Find the first build that broke your app by testing one flagged stake at a time.",
+ "style": "surveyor's field plan with wooden stakes, rope and orange flags",
+ "animation": "The rope pulls across the cleared half and the flag hops to the new middle.",
+ "permissions": []
+}

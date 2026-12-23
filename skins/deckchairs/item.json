@@ -1,0 +1,11 @@
+{
+ "slug": "deckchairs",
+ "name": "Beach Loungers",
+ "kind": "skin",
+ "category": "Maps & Travel",
+ "complexity": 2,
+ "summary": "Cream canvas slings hang between turned teak dowels on a blue-and-white striped Dock.",
+ "style": "sun-bleached stripes, turned wood, soft fabric shading",
+ "animation": "The sling sags and rebounds on hover.",
+ "permissions": []
+}

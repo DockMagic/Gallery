@@ -1,0 +1,11 @@
+{
+ "slug": "mobile-poise",
+ "name": "Mobile Poise",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 2,
+ "summary": "Balance a hanging sculpture by choosing where to hang each brightly colored weight.",
+ "style": "Modernist gallery mobile in primary colours",
+ "animation": "Rods swing and settle at the angle their imbalance gives.",
+ "permissions": []
+}

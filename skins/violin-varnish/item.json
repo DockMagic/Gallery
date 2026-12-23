@@ -1,0 +1,11 @@
+{
+ "slug": "violin-varnish",
+ "name": "Violin Varnish",
+ "kind": "skin",
+ "category": "Stage & Music",
+ "complexity": 3,
+ "summary": "Bookmatched flamed maple wraps the Dock in the amber and red-brown varnish of a violin back.",
+ "style": "luthier craft, deep lacquer",
+ "animation": "Wood figure shimmers slowly as if tilting.",
+ "permissions": []
+}

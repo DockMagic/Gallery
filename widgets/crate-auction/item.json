@@ -1,0 +1,11 @@
+{
+ "slug": "crate-auction",
+ "name": "Crate Auction",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 3,
+ "summary": "Read one clue and outbid two rival traders at a foggy 1920s dock sale.",
+ "style": "Stencilled timber crates on a foggy dock",
+ "animation": "Three slates flip together, then the crate lid pops open to reveal its worth.",
+ "permissions": []
+}

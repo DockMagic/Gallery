@@ -1,0 +1,11 @@
+{
+ "slug": "erg-split",
+ "name": "Erg Split",
+ "kind": "widget",
+ "category": "Fitness & Sport",
+ "complexity": 2,
+ "summary": "Turn a rowing goal into a 500 m split, watts and finish time from your Dock.",
+ "style": "boathouse woodwork with a racing shell from above",
+ "animation": "Oars stroke twice at the split's rhythm and rest.",
+ "permissions": []
+}

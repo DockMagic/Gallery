@@ -1,0 +1,11 @@
+{
+ "slug": "fiber-optic",
+ "name": "Fiber Optic",
+ "kind": "skin",
+ "category": "Glass & Light",
+ "complexity": 4,
+ "summary": "Fine glass fibres part around smoked lenses and carry violet and lime light to the tile you point at.",
+ "style": "light guiding filaments",
+ "animation": "Pulses converge along fibres into a glowing ring.",
+ "permissions": []
+}

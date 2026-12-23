@@ -1,0 +1,11 @@
+{
+ "slug": "gear-train",
+ "name": "Gear Train",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 5,
+ "summary": "Build a working gear train on a painted steel pegboard and match the output wheel’s direction and speed.",
+ "style": "Brass gears on painted workshop pegboard",
+ "animation": "The whole train spins at true relative speeds, or shudders if jammed.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "pancake-ice",
+ "name": "Pancake Ice",
+ "kind": "skin",
+ "category": "Sea & Ice",
+ "complexity": 3,
+ "summary": "Each widget rests on a white slab of sea ice in dark slate-teal water flecked with slush.",
+ "style": "polar realism, simple shapes",
+ "animation": "Slab dips, rings spread, slab rises.",
+ "permissions": []
+}

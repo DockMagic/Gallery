@@ -1,0 +1,11 @@
+{
+ "slug": "pass-breakeven",
+ "name": "Pass Breakeven",
+ "kind": "widget",
+ "category": "Travel & Commute",
+ "complexity": 2,
+ "summary": "Punch a railway ticket as you ride and see whether a pass would save you money.",
+ "style": "punched cardboard railway ticket",
+ "animation": "Each ride punches a hole and a paper dot drops away.",
+ "permissions": []
+}

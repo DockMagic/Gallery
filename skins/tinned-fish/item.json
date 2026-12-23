@@ -1,0 +1,11 @@
+{
+ "slug": "tinned-fish",
+ "name": "Key Tins",
+ "kind": "skin",
+ "category": "Drinks & Kitchen",
+ "complexity": 5,
+ "summary": "Key Tins turns each widget into a little silver sardine tin on a striped teal paper wrap.",
+ "style": "pressed metal realism, printed wrapper",
+ "animation": "The key turns and the lid edge curls back.",
+ "permissions": []
+}

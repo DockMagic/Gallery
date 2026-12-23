@@ -1,0 +1,11 @@
+{
+ "slug": "transposing-desk",
+ "name": "Transposer",
+ "kind": "widget",
+ "category": "Music Practice",
+ "complexity": 2,
+ "summary": "Turn concert notes or chord symbols into a player's written part, or go back to concert pitch.",
+ "style": "engraved sheet music with brass nameplates",
+ "animation": "Noteheads glide on the staff from concert to written pitch.",
+ "permissions": []
+}

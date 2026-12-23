@@ -1,0 +1,11 @@
+{
+ "slug": "target-brackets",
+ "name": "Lock Brackets",
+ "kind": "skin",
+ "category": "Sci-Fi Interfaces",
+ "complexity": 1,
+ "summary": "Four amber brackets close around each tile like a spaceship’s targeting display.",
+ "style": "flat amber vector display, sharp corners, plenty of dark",
+ "animation": "Brackets slide in and lock on hover; dots shimmer very faintly.",
+ "permissions": []
+}

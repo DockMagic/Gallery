@@ -1,0 +1,11 @@
+{
+ "slug": "ballpark-stitch",
+ "name": "Ballpark Stitch",
+ "kind": "skin",
+ "category": "Sport & Play",
+ "complexity": 2,
+ "summary": "Creamy hide and raised red stitches give the Dock the feel of a well-used baseball.",
+ "style": "crafted sporting leather",
+ "animation": "Stitches tighten in sequence around the patch.",
+ "permissions": []
+}

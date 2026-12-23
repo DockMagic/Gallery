@@ -1,0 +1,13 @@
+{
+ "slug": "mail-seals",
+ "name": "Mail Seals",
+ "kind": "widget",
+ "category": "IT & Networks",
+ "complexity": 2,
+ "summary": "Spot domains with weak or missing mail records at a glance.",
+ "style": "sealed letters on cream linen with red and green wax",
+ "animation": "Seals stamp down one after another when a check returns.",
+ "permissions": [
+  "network:dns.google"
+ ]
+}

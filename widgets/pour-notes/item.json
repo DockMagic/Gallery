@@ -1,0 +1,11 @@
+{
+ "slug": "pour-notes",
+ "name": "Pour Notes",
+ "kind": "widget",
+ "category": "Hobbies & Makers",
+ "complexity": 2,
+ "summary": "Plan a soy candle pour, price each jar and see which batch will be ready next.",
+ "style": "Apothecary recipe cards with amber jars",
+ "animation": "A cured batch's wick lights with a small steady flame.",
+ "permissions": []
+}

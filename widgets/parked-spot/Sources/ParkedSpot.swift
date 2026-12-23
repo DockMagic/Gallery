@@ -9,7 +9,7 @@ struct ParkedSpot: DockWidget {
     var tileChrome: TileChrome { .fullBleed }
     var handlesGlyphTier: Bool { true }
     var previewStates:[PreviewState] { [.empty,.failed,.loading] }
-    var previewExamples:[String] { ["Urgent","Expired"] }
+    var previewExamples:[String] { ["Urgent","Expired","Edit"] }
     var popupSizing: PopupSizing {
         let s = CGSize(width:390,height:578)
         return PopupSizing(preferred:s,min:s,max:s)
@@ -299,7 +299,8 @@ struct SpotView:View {
                     .overlay(RoundedRectangle(cornerRadius:6).strokeBorder(amber,lineWidth:t.isPopupOpen ? 2 : 0))
                     .tileValue(status ?? (m.active ? "Level \(m.place.level), bay \(m.place.bay), \(m.label(now))" : "Park here"))
             } else {
-                Desk(popup:popup,m:m,now:now,status:status,garage:garage)
+                Desk(popup:popup,m:m,now:now,status:status,garage:garage,
+                     draft:preview && popup?.previewExample == "Edit" && m.active ? m.place : nil)
             }
         }.task(id:next) {
             guard let next else { return }

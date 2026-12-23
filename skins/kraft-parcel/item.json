@@ -1,0 +1,11 @@
+{
+ "slug": "kraft-parcel",
+ "name": "Kraft Parcel",
+ "kind": "skin",
+ "category": "Paper & Print",
+ "complexity": 2,
+ "summary": "Wrap your Dock in brown kraft paper with folded ends and white labels tied in red and white twine.",
+ "style": "wrapped parcel craft",
+ "animation": "The twine loosens into a bow and retightens.",
+ "permissions": []
+}

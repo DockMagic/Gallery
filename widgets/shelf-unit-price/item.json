@@ -1,0 +1,11 @@
+{
+ "slug": "shelf-unit-price",
+ "name": "Shelf Ticket",
+ "kind": "widget",
+ "category": "Money",
+ "complexity": 2,
+ "summary": "Find the lowest price for the amount of a product your family will actually use.",
+ "style": "supermarket shelf-edge labels in bright yellow and white",
+ "animation": "The labels reorder along the shelf and a Best Buy flag pops onto the winner.",
+ "permissions": []
+}

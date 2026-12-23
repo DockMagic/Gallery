@@ -1,0 +1,11 @@
+{
+ "slug": "slate-sundial",
+ "name": "Sundial Stone",
+ "kind": "skin",
+ "category": "Sky & Weather",
+ "complexity": 2,
+ "summary": "A pale honey limestone Dock gives each widget its own carved sundial with an upright bronze gnomon.",
+ "style": "carved stone, strong side light",
+ "animation": "The pin's shadow sweeps the border.",
+ "permissions": []
+}

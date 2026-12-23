@@ -1,0 +1,11 @@
+{
+ "slug": "coffered-vault",
+ "name": "Coffered Vault",
+ "kind": "skin",
+ "category": "Architecture & Interiors",
+ "complexity": 5,
+ "summary": "A classical ceiling unfolds along your Dock in warm grey stone, with a patch of golden sunlight that follows you from tile to tile.",
+ "style": "monumental stone, deep shadow",
+ "animation": "A golden light patch travels slowly across the ledges.",
+ "permissions": []
+}

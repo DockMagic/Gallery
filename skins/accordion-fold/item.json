@@ -1,0 +1,11 @@
+{
+ "slug": "accordion-fold",
+ "name": "Accordion Fold",
+ "kind": "skin",
+ "category": "Paper & Print",
+ "complexity": 2,
+ "summary": "A pale mint concertina holds each white card in place with four folded paper tabs.",
+ "style": "folded paper engineering",
+ "animation": "Neighbouring pleats spread as the card rises.",
+ "permissions": []
+}

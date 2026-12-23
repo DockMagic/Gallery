@@ -1,0 +1,11 @@
+{
+ "slug": "study-hours",
+ "name": "Immersion Jar",
+ "kind": "widget",
+ "category": "Languages",
+ "complexity": 2,
+ "summary": "Log language practice in a glass jar and see which skill could use a little more time.",
+ "style": "glass keepsake jar of small objects",
+ "animation": "Logged time drops objects into the jar, which tumble and rest.",
+ "permissions": []
+}

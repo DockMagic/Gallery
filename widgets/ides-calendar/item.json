@@ -1,0 +1,11 @@
+{
+ "slug": "ides-calendar",
+ "name": "Kalends",
+ "kind": "widget",
+ "category": "History & Culture",
+ "complexity": 3,
+ "summary": "Learn to read Roman dates with a wooden writing tablet, red wax and a brass stylus.",
+ "style": "Roman wax tablet in a wooden frame",
+ "animation": "A stylus scratches the date into the wax after smoothing the old one.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "single-line",
+ "name": "Unbroken Line",
+ "kind": "skin",
+ "category": "Geometry & Minimal",
+ "complexity": 3,
+ "summary": "One fine black line curls around every tile on a warm off-white strip.",
+ "style": "continuous-line drawing, extreme restraint",
+ "animation": "A vermilion stroke traces the hovered loop and a dot rarely travels the line.",
+ "permissions": []
+}

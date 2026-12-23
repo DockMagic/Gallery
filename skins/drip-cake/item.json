@@ -1,0 +1,11 @@
+{
+ "slug": "drip-cake",
+ "name": "Ganache Drip",
+ "kind": "skin",
+ "category": "Sweets & Bakery",
+ "complexity": 3,
+ "summary": "A close-up slice of strawberry buttercream with glossy berry drips and a border of overlapping buttercream shells.",
+ "style": "thick glossy glaze on soft frosting",
+ "animation": "Drips lengthen slowly and glaze spreads around the hovered rim.",
+ "permissions": []
+}

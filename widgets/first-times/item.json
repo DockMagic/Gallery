@@ -1,0 +1,13 @@
+{
+ "slug": "first-times",
+ "name": "First Times",
+ "kind": "widget",
+ "category": "Family & Kids",
+ "complexity": 2,
+ "summary": "Keep a little clothbound book of the firsts you want to remember.",
+ "style": "cloth baby book with string-tied paper tags",
+ "animation": "A new tag swings on its string and comes to rest.",
+ "permissions": [
+  "files.save"
+ ]
+}

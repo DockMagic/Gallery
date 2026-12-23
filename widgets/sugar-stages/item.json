@@ -1,0 +1,11 @@
+{
+ "slug": "sugar-stages",
+ "name": "Sugar Stages",
+ "kind": "widget",
+ "category": "Cooking",
+ "complexity": 2,
+ "summary": "Keep a candy-making temperature range on your Dock and see how a drop of syrup behaves in cold water.",
+ "style": "confectioner's copper and amber sugar glass",
+ "animation": "The syrup drop falls into water and takes the stage's shape.",
+ "permissions": []
+}

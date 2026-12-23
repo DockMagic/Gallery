@@ -1,0 +1,11 @@
+{
+ "slug": "scallop-ribs",
+ "name": "Scallop Ribs",
+ "kind": "skin",
+ "category": "Sea & Ice",
+ "complexity": 3,
+ "summary": "A peach and cream scallop shell wraps the Dock, with a pale oval for each widget and ribs that fan open under the pointer.",
+ "style": "sculpted shell relief, warm pastels",
+ "animation": "Ribs fan out from the hinge in order.",
+ "permissions": []
+}

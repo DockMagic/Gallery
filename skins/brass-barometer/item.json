@@ -1,0 +1,11 @@
+{
+ "slug": "brass-barometer",
+ "name": "Brass Aneroid",
+ "kind": "skin",
+ "category": "Sky & Weather",
+ "complexity": 2,
+ "summary": "Turn your Dock into a row of old barometers set in polished mahogany.",
+ "style": "antique instrument, warm metal",
+ "animation": "A pointer glides round the tick scale.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "teak-blockprint",
+ "name": "Block Impression",
+ "kind": "skin",
+ "category": "Asian Textiles",
+ "complexity": 3,
+ "summary": "A strip of cream khadi with madder-red sprigs and flowering vines inspired by Rajasthan’s hand block prints.",
+ "style": "imperfect artisan printing with visible cotton slubs",
+ "animation": "The hovered border is stamped anew and its wet dye slowly turns matte.",
+ "permissions": []
+}

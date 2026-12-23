@@ -1,0 +1,11 @@
+{
+ "slug": "amber-resin",
+ "name": "Amber Drop",
+ "kind": "skin",
+ "category": "Gems & Jewellery",
+ "complexity": 3,
+ "summary": "Polished honey amber fades into deep cognac around each tile, with tiny air bubbles and sunburst fractures caught in the resin.",
+ "style": "warm translucent resin with depth",
+ "animation": "Light fills the hovered cabochon and its inclusions sparkle.",
+ "permissions": []
+}

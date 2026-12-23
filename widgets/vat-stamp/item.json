@@ -1,0 +1,14 @@
+{
+ "slug": "vat-stamp",
+ "name": "VAT Stamp",
+ "kind": "widget",
+ "category": "Freelance & Business",
+ "complexity": 2,
+ "summary": "Check a client’s VAT number with VIES and keep a dated stamp for your records.",
+ "style": "customs passport page with layered ink stamps",
+ "animation": "The stamp thumps down at a slight angle and the ink spreads a little.",
+ "permissions": [
+  "network:ec.europa.eu",
+  "files.save"
+ ]
+}

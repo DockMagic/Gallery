@@ -1,0 +1,11 @@
+{
+ "slug": "fishscale-glaze",
+ "name": "Fishscale Glaze",
+ "kind": "skin",
+ "category": "Ceramics & Tile",
+ "complexity": 3,
+ "summary": "Overlapping teal ceramic fans frame smooth ink-teal plaques, with a ripple of jade wherever you point.",
+ "style": "glazed scallop tile",
+ "animation": "Colour ripples outward row by row.",
+ "permissions": []
+}

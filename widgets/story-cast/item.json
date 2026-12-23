@@ -1,0 +1,11 @@
+{
+ "slug": "story-cast",
+ "name": "Cast List",
+ "kind": "widget",
+ "category": "Reading & Writing",
+ "complexity": 4,
+ "summary": "Keep a wall of portraits for each book and see only what you knew at the chapter you’re reading.",
+ "style": "silhouette portraits joined by threads on wallpapered board",
+ "animation": "A thread stretches from one portrait to another and tightens.",
+ "permissions": []
+}

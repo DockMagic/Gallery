@@ -1,0 +1,11 @@
+{
+ "slug": "brulee-torch",
+ "name": "Caramel Crack",
+ "kind": "skin",
+ "category": "Sweets & Bakery",
+ "complexity": 5,
+ "summary": "A blue-tipped flame turns pale sugar into glossy, crackled caramel around the edges of your Dock tiles.",
+ "style": "glossy torched sugar on porcelain",
+ "animation": "A flame front caramelises the border and fine cracks spread.",
+ "permissions": []
+}

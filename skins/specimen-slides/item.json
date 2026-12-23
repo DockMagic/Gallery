@@ -1,0 +1,11 @@
+{
+ "slug": "specimen-slides",
+ "name": "Specimen Slides",
+ "kind": "skin",
+ "category": "Science & Medicine",
+ "complexity": 3,
+ "summary": "A bright white slide tray holds clear glass tiles with frosted writing ends and square-edged cover slips.",
+ "style": "bright histology lab, clear glass, feathery dye",
+ "animation": "Stain wicks around the slip edge on hover and rinses away.",
+ "permissions": []
+}

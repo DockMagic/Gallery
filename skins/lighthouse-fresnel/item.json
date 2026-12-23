@@ -1,0 +1,11 @@
+{
+ "slug": "lighthouse-fresnel",
+ "name": "Lighthouse Fresnel",
+ "kind": "skin",
+ "category": "Glass & Light",
+ "complexity": 5,
+ "summary": "Pale sea-green prisms and riveted brass turn your Dock into a lighthouse lens with a slow golden beam.",
+ "style": "maritime optical engineering",
+ "animation": "A golden sweep lights the ribs sequentially.",
+ "permissions": []
+}

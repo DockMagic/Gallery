@@ -1,0 +1,11 @@
+{
+ "slug": "frame-hang",
+ "name": "Frame Hang",
+ "kind": "widget",
+ "category": "Home & Repairs",
+ "complexity": 2,
+ "summary": "Plan a centred row of pictures and find each nail’s position before making a hole.",
+ "style": "gallery wall elevation with tape measure and spirit level",
+ "animation": "Frames swing on their nails and settle level.",
+ "permissions": []
+}

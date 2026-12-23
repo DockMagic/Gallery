@@ -1,0 +1,11 @@
+{
+ "slug": "standup-strips",
+ "name": "Standup Strips",
+ "kind": "widget",
+ "category": "Office & Meetings",
+ "complexity": 2,
+ "summary": "Turn your daily plan into a three-panel comic you can read aloud or copy into chat.",
+ "style": "newspaper comic strip with halftone dots and speech bubbles",
+ "animation": "At a new day the strips slide left, Today becoming Yesterday.",
+ "permissions": []
+}

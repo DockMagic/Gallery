@@ -1,0 +1,11 @@
+{
+ "slug": "regnal-years",
+ "name": "Regnal Rolls",
+ "kind": "widget",
+ "category": "History & Culture",
+ "complexity": 3,
+ "summary": "Translate English regnal years into calendar dates and back, from Henry II to George III.",
+ "style": "illuminated parchment roll with gold initials and rubric",
+ "animation": "The scroll unrolls to the selected reign and settles.",
+ "permissions": []
+}

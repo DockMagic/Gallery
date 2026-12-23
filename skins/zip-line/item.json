@@ -1,0 +1,11 @@
+{
+ "slug": "zip-line",
+ "name": "Coral Zipper",
+ "kind": "skin",
+ "category": "Geometry & Minimal",
+ "complexity": 4,
+ "summary": "A matte black fabric pouch wraps the Dock, with a gunmetal zipper on each pocket and a flash of coral inside.",
+ "style": "minimal technical-apparel detailing",
+ "animation": "The pull travels the outline, opening and closing the teeth behind it.",
+ "permissions": []
+}

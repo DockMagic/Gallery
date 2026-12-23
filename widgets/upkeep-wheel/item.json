@@ -1,0 +1,11 @@
+{
+ "slug": "upkeep-wheel",
+ "name": "Upkeep Wheel",
+ "kind": "widget",
+ "category": "Home & Repairs",
+ "complexity": 3,
+ "summary": "Keep track of recurring housework, what it costs, and what needs doing next with a painted calendar wheel.",
+ "style": "hand-painted seasonal wheel around a little house",
+ "animation": "The wheel clicks one notch and the job turns green.",
+ "permissions": []
+}

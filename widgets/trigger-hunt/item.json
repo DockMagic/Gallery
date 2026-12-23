@@ -1,0 +1,11 @@
+{
+ "slug": "trigger-hunt",
+ "name": "Trigger Hunt",
+ "kind": "widget",
+ "category": "Health Log",
+ "complexity": 5,
+ "summary": "Pin meals and stomach symptoms to an evidence board to see which foods most often come before symptoms.",
+ "style": "detective evidence board, cork, index cards and red thread",
+ "animation": "Thread draws from a food card to the symptom card it precedes.",
+ "permissions": []
+}
