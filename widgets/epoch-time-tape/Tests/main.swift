@@ -21,4 +21,8 @@ expect(r.recent == [2,4,3], "Conversion check")
 let saved = try JSONEncoder().encode(r)
 let restored = try JSONDecoder().decode(Record.self,from:saved)
 expect(r == restored && restored.millis == 123, "Conversion check")
+for second in 0...4 {
+    let shift = Punches.offset(tick: 1797984000 + second, pitch: 6)
+    expect(shift == [0, -1.5, -3, -4.5, 0][second], "Tape advances and wraps within one pitch")
+}
 print("All checks passed")

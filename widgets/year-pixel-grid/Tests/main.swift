@@ -30,10 +30,19 @@ checkYear(2000,366,utc)
 let west = PixelYear(Date(timeIntervalSince1970:0),zone:TimeZone(secondsFromGMT:-3600)!)
 expectEqual(west.done,364,"local day index")
 expectEqual(west.label(west.done),"December 31, 1969","zone boundary")
-var notes = [365:Mark(sign:"♥",note:"A \"quote\" and 🌼"),0:Mark()]
-expect(Mark.read(Mark.encode(notes)) == notes,"saved marks round trip")
-notes[0] = nil
-notes[365]?.sign = "◆"
-expect(Mark.read(Mark.encode(notes)) == notes,"edit and clear")
+do {
+    var notes = [365:Mark(sign:"♥",note:"A \"quote\" and 🌼"),0:Mark()]
+    let saved = try Mark.encode(notes)
+    expect(Mark.read(saved) == notes,"saved marks round trip")
+    notes[0] = nil
+    notes[365]?.sign = "◆"
+    let edited = try Mark.encode(notes)
+    expect(Mark.read(edited) == notes,"edit and clear")
+    let cleared = try Mark.encode([:])
+    expectEqual(cleared, "{}", "clearing the final mark saves an empty object")
+    let invalid = try Mark.encode([-1:Mark(),366:Mark(),1:Mark(sign:"?")])
+    expect(Mark.read(invalid).isEmpty,"invalid fields")
+} catch {
+    expect(false, "Mark encoding failed: \(error)")
+}
 expect(Mark.read(nil).isEmpty && Mark.read("broken").isEmpty,"missing and malformed")
-expect(Mark.read(Mark.encode([-1:Mark(),366:Mark(),1:Mark(sign:"?")])).isEmpty,"invalid fields")

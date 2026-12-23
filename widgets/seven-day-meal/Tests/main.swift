@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 let utc = TimeZone(secondsFromGMT:0)!
 let west = TimeZone(identifier:"America/Los_Angeles")!
@@ -110,3 +111,23 @@ for i in 0..<14 {
 expect(grid.target(CGPoint(x:450,y:200)) == nil,"Paper is not a target")
 expect(grid.target(CGPoint(x:150,y:70)) == nil,"Shelf is not a target")
 print("Checked every slot center, corners, gaps and off-board drops.")
+
+// Measure the actual SwiftUI face, including intermediate Dock sizes the gallery skips.
+MainActor.assumeIsolated {
+    let tacos = Dish(name:"Roasted sweet potato tacos", drawing:.taco)
+    let sizes = (194...200).map { CGSize(width:$0, height:74) } +
+        [(86,32),(98,37),(150,54),(330,120),(35,23),(49,31),(70,52),(81,67),(95,75)]
+        .map { CGSize(width:$0.0, height:$0.1) }
+    let examples: [(Dish?,Phase)] = [(tacos,.ready),(Dish(name:"Ramen"),.ready),
+                                     (nil,.ready),(nil,.loading),(nil,.failed)]
+    for size in sizes {
+        for (dish,phase) in examples {
+            let renderer = ImageRenderer(content:MealFace(size:size, dish:dish, phase:phase))
+            renderer.proposedSize = ProposedViewSize(size)
+            var measured = CGSize.zero
+            renderer.render { actual, _ in measured = actual }
+            expect(abs(measured.width-size.width) < 0.001 && abs(measured.height-size.height) < 0.001,
+                   "\(dish?.name ?? "No meal") \(phase) at \(size) requested \(measured)")
+        }
+    }
+}

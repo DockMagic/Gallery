@@ -44,26 +44,46 @@ func tileName(_ name: String, width: CGFloat, twoLines: Bool) -> String {
 struct MealTile: View {
     let c: TileContext
     @ObservedObject private var kitchen = Kitchen.shared
-    @Environment(\.accessibilityReduceMotion) private var reduce
     var body: some View {
         TimelineView(.periodic(from:.now,by:60)) { tick in
             let phase: Phase = c.isPreview ? (c.previewState == .loading ? .loading : c.previewState == .failed ? .failed : .ready) : kitchen.phase
             let sample = Dish(name:c.previewExample == "Long name" ? "Roasted sweet potato tacos" : "Ramen",drawing:c.previewExample == "Long name" ? .taco : .noodles)
             let dinner = c.isPreview ? (c.previewState == .empty ? nil : sample) : kitchen.plan.dinner(tick.date)
-            face(dinner, phase)
+            MealFace(size:c.size, dish:dinner, phase:phase, isHovered:c.isHovered,
+                     isPressed:c.isPressed, isPopupOpen:c.isPopupOpen)
         }
     }
+}
 
-    func face(_ dish: Dish?, _ phase: Phase) -> some View {
-        let h = c.size.height, w = c.size.width
+struct MealFace: View {
+    let size: CGSize
+    let dish: Dish?
+    let phase: Phase
+    var isHovered = false
+    var isPressed = false
+    var isPopupOpen = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+
+    var body: some View {
+        let h = size.height, w = size.width
         let wide = w > h * 1.95
         let small = h < 38
         let tiny = !wide && w < 43
         let label = phase == .loading ? (w < 60 ? "Wait" : "Loading") : phase == .failed ? "Retry" : dish?.name ?? "Plan"
         let drawing: Drawing = phase == .loading ? .egg : phase == .failed ? .tomato : dish?.drawing ?? .tomato
         let large = wide && h >= 46
-        let withArt = wide && w >= 94 && (large || tileName(label,width:w - h*1.29 - 3,twoLines:false) == label)
-        let available = withArt ? w - h*1.29 - 3 : w - (w > 60 ? 21 : 11)
+        let inset: CGFloat = 1
+        let pad = wide ? max(3,h*0.09) : max(2,h*0.055)
+        let handle = max(4,h*0.094)
+        let drawingSize = h*0.59
+        let gap = h*0.09
+        let artPadding = h*0.11
+        // Text rounds fractional proposals up. Reserve whole points inside the magnet.
+        let innerWidth = w - 2*(inset + pad)
+        let besideArt = floor(innerWidth - handle - pad - drawingSize - gap - 2*artPadding)
+        let withArt = wide && w >= 94 && (large || tileName(label,width:besideArt,twoLines:false) == label)
+        let textPadding: CGFloat = withArt ? artPadding : w > 60 ? 5 : 2
+        let available = max(0,withArt ? besideArt : floor(innerWidth - 2*textPadding))
         let fullTitle = large && dish == nil && phase == .ready ? "Plan dinner" : label
         let title = tileName(fullTitle, width:available, twoLines:!small && (!wide || large))
         let artOnly = tiny || (!wide && title == "Meal" && label != title)
@@ -72,23 +92,23 @@ struct MealTile: View {
             && tileName(title,width:available,twoLines:false) == title
         let radius = min(w,h)*0.23
         let fontSize = wide ? max(13,min(h*0.36, max(18, w*0.104))) : min(20,max(13,w * 0.22))
-        let accent = c.isPopupOpen ? Color.ocean : Color.pop
-        let focused = c.isHovered || c.isPopupOpen
-        let pad = wide ? max(3,h*0.09) : max(2,h*0.055)
+        let accent = isPopupOpen ? Color.ocean : Color.pop
+        let focused = isHovered || isPopupOpen
         return ZStack {
             Enamel(radius:radius)
             HStack(spacing:wide ? pad : 0) {
-                if withArt { Chrome().frame(width:max(4,h*0.094)).padding(.vertical,h*0.08) }
-                HStack(spacing:withArt ? h*0.09 : 0) {
+                if withArt { Chrome().frame(width:handle).padding(.vertical,h*0.08) }
+                HStack(spacing:withArt ? gap : 0) {
                     if withArt || artOnly {
+                        let side = artOnly ? h*0.64 : drawingSize
                         Group {
                             if artOnly && phase != .ready {
                                 Image(systemName: phase == .loading ? "hourglass" : "arrow.clockwise")
                                     .font(.round(max(11,h*0.5),.bold))
                             } else { FoodArt(drawing:drawing) }
                         }
-                            .frame(width:h*(artOnly ? 0.64 : 0.59), height:h*(artOnly ? 0.64 : 0.59))
-                            .rotationEffect(.degrees(c.isHovered && !reduce ? -10 : 0))
+                            .frame(width:side, height:side)
+                            .rotationEffect(.degrees(isHovered && !reduce ? -10 : 0))
                     }
                     if !artOnly {
                         VStack(alignment:wide ? .leading : .center,spacing:0) {
@@ -104,23 +124,23 @@ struct MealTile: View {
                                 .lineLimit(small || (wide && !large) || showDinner ? 1 : 2)
                                 .multilineTextAlignment(wide ? .leading : .center)
                                 .minimumScaleFactor(min(1,10/fontSize))
-                        }.frame(maxWidth: .infinity, alignment:withArt ? .leading : .center)
+                        }.frame(width:available, alignment:withArt ? .leading : .center)
                     }
                 }
                 .foregroundStyle(Color.ink)
-                .padding(.horizontal,artOnly ? 0 : withArt ? h*0.11 : w > 60 ? 5 : 2)
+                .padding(.horizontal,artOnly ? 0 : textPadding)
                 .padding(.bottom,h*0.045)
                 .frame(maxWidth:.infinity,maxHeight:.infinity)
                 .background(Rubber(color:drawing.tint,radius:radius*0.72,depth:max(1,h*0.045)))
-                .offset(y:c.isPressed ? 1 : c.isHovered && !reduce ? -1 : 0)
+                .offset(y:isPressed ? 1 : isHovered && !reduce ? -1 : 0)
             }.padding(pad)
             RoundedRectangle(cornerRadius:radius,style:.continuous)
-                .strokeBorder(accent.opacity(focused ? 1 : 0),lineWidth:c.isPopupOpen ? 2.5 : 1.5)
+                .strokeBorder(accent.opacity(focused ? 1 : 0),lineWidth:isPopupOpen ? 2.5 : 1.5)
         }
-        .padding(1)
-        .scaleEffect(c.isPressed ? 0.93 : 1)
-        .animation(reduce ? nil : .spring(response:0.31,dampingFraction:0.72),value:c.isHovered)
-        .animation(reduce ? nil : .easeOut(duration:0.11),value:c.isPressed)
+        .padding(inset)
+        .scaleEffect(isPressed ? 0.93 : 1)
+        .animation(reduce ? nil : .spring(response:0.31,dampingFraction:0.72),value:isHovered)
+        .animation(reduce ? nil : .easeOut(duration:0.11),value:isPressed)
         .tileValue("Dinner, " + label)
     }
 }

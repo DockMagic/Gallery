@@ -50,7 +50,7 @@ struct Letter: Codable, Equatable {
     func encoded() throws -> String { String(decoding: try JSONEncoder().encode(self), as: UTF8.self) }
     static func read(_ raw: String?) throws -> Letter {
         guard let raw else { return Letter() }
-        let value = try JSONDecoder().decode(Self.self, from: Data(raw.utf8))
+        guard let value = try JSONDecoder().decode(Self?.self, from: Data(raw.utf8)) else { return Letter() }
         guard choices.contains(value.minutes), (0...10000000).contains(value.days),
               !value.opened || value.end != nil, value.end == nil || value.valid
         else { throw CocoaError(.coderReadCorrupt) }

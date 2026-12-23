@@ -1,0 +1,11 @@
+{
+ "slug": "thank-notes",
+ "name": "Thank Notes",
+ "kind": "widget",
+ "category": "Events & People",
+ "complexity": 1,
+ "summary": "Keep track of gifts, favours and the thank-yous you still want to send.",
+ "style": "writing desk with envelopes and sealing wax",
+ "animation": "A wax seal presses on and the envelope slides to the post tray.",
+ "permissions": []
+}

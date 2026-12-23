@@ -1,0 +1,11 @@
+{
+ "slug": "emerald-step",
+ "name": "Emerald Setting",
+ "kind": "skin",
+ "category": "Gems & Jewellery",
+ "complexity": 3,
+ "summary": "Each tile becomes a step-cut emerald held by four gold claws on a dove-grey suede tray.",
+ "style": "precise faceted stone on soft suede",
+ "animation": "Facet steps flash inward and the hovered stone rises.",
+ "permissions": []
+}

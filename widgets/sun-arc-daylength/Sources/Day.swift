@@ -10,7 +10,9 @@ struct Moment: Codable, Identifiable, Equatable {
 struct Plan: Codable, Equatable {
     var wake = 420, stop = 1380, start = 540, finish = 1020, lunch = 750, resume = 810
     var moments = [Moment]()
-    var encoded: String { String(decoding: try! JSONEncoder().encode(self), as: UTF8.self) }
+    func encoded() throws -> String {
+        String(decoding: try JSONEncoder().encode(self), as: UTF8.self)
+    }
     static func read(_ string: String) -> Plan? {
         guard let p = try? JSONDecoder().decode(Self.self, from: Data(string.utf8)),
               ([p.wake,p.stop,p.start,p.finish,p.lunch,p.resume] + p.moments.map(\.minute)).allSatisfy({ (0..<1440).contains($0) }),
@@ -108,10 +110,14 @@ struct Day {
     }
     func save() {
         guard ready else { return }
-        let value = plan.encoded, last = pending
+        let snapshot = plan, last = pending
         pending = Task {
             await last?.value
-            do { try await DM.storageSet(key,value); error = "" }
+            do {
+                let value = try snapshot.encoded()
+                try await DM.storageSet(key,value)
+                error = ""
+            }
             catch { self.error = "Changes are not saved." }
         }
     }

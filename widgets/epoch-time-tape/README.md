@@ -20,7 +20,7 @@ Paste a number or set the date, time and seconds. Auto treats 12 or more digits 
 
 ## Motion
 
-The punched tape steps forward each second while visible and rests when hidden. Reduce Motion keeps the paper still while the number updates.
+The punched tape advances in one small step per second while visible and rests when hidden. Reduce Motion keeps the paper still while the number updates.
 
 ## Data and permissions
 

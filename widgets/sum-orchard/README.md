@@ -24,7 +24,7 @@ Fruit drops and bounces into place. Go over the target and the basket tips, roll
 
 ## Data and permissions
 
-No permissions needed. The game saves today’s picks and scores locally and starts fresh at local midnight.
+No permissions needed. The game saves today’s picks and scores locally and starts fresh at local midnight. If a save fails, click Retry to save your current progress.
 
 ## Make it yours
 

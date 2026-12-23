@@ -1,0 +1,11 @@
+{
+ "slug": "tempo-ladder",
+ "name": "Tempo Ladder",
+ "kind": "widget",
+ "category": "Music Practice",
+ "complexity": 4,
+ "summary": "Build speed one passage at a time with a metronome that follows your clean and messy repetitions.",
+ "style": "mahogany pyramid metronome with brass weight",
+ "animation": "The arm swings on the beat and the weight moves with tempo.",
+ "permissions": []
+}

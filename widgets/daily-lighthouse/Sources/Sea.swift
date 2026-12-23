@@ -149,7 +149,9 @@ struct Logbook: Codable {
             if daily.won { days.insert(daily.seed) }
         }
     }
-    var json:String { String(decoding:try! JSONEncoder().encode(self),as:UTF8.self) }
+    var json:String {
+        get throws { String(decoding:try JSONEncoder().encode(self),as:UTF8.self) }
+    }
     static func restore(_ raw:String, day:Int) -> Logbook {
         if var s = try? JSONDecoder().decode(Self.self,from:Data(raw.utf8)),
            s.daily.seed>0, (-1000000000 ..< 0).contains(s.extra.seed),
@@ -170,11 +172,16 @@ final class Keeper: ObservableObject {
     @Published var book = Logbook(daily:Round(Logbook.day())) {
         didSet {
             guard ready else { return }
-            let value = book.json, previous = saving
+            let snapshot = book, previous = saving
             saving = Task { @MainActor in
                 await previous?.value
-                do { try await DM.storageSet("logbook",value); failed = false }
-                catch { failed = true }
+                do {
+                    let value = try snapshot.json
+                    try await DM.storageSet("logbook",value)
+                    failed = false
+                } catch {
+                    failed = true
+                }
             }
         }
     }

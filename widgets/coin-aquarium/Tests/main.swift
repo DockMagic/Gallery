@@ -1,43 +1,93 @@
 import Foundation
 
 func checkMarkets() throws {
-    let usdData = sample("fish.json")
-    let eurData = sample("euro.json")
+    // /coins/markets responses for USD and EUR, trimmed to the fields we read
+    // and the first three hourly prices per coin.
+    let usdJSON = """
+    [
+      {
+        "id": "bitcoin", "current_price": 47324, "market_cap": 952068283471,
+        "price_change_percentage_24h": 4.03864,
+        "price_change_percentage_24h_in_currency": 4.03864,
+        "last_updated": "2026-12-23T12:31:53.000Z",
+        "sparkline_in_7d": {"price": [43925.84832575438, 44057.122854431334, 43749.93291139749]}
+      },
+      {
+        "id": "ethereum", "current_price": 1524.24, "market_cap": 186410235413,
+        "price_change_percentage_24h": 3.63762,
+        "price_change_percentage_24h_in_currency": 3.63762,
+        "last_updated": "2026-12-23T12:31:53.000Z",
+        "sparkline_in_7d": {"price": [1374.3969394331586, 1375.5357932032807, 1368.455190692777]}
+      }
+    ]
+    """
+    let eurJSON = """
+    [
+      {
+        "id": "bitcoin", "current_price": 44347, "market_cap": 892458855886,
+        "price_change_percentage_24h": 4.30055,
+        "price_change_percentage_24h_in_currency": 4.30055,
+        "last_updated": "2026-12-23T12:32:53.000Z",
+        "sparkline_in_7d": {"price": [43925.84832575438, 44057.122854431334, 43749.93291139749]}
+      }
+    ]
+    """
     let ids = Tank().ids
     let now = Date(timeIntervalSince1970: 1800000000)
-    let usd = try Quote.decode(usdData,ids:ids,now:now)
-    let eur = try Quote.decode(eurData,ids:ids,now:now)
-    expectEqual(usd.count,5)
-    expectEqual(eur.count,5)
+    let usd = try Quote.decode(Data(usdJSON.utf8),ids:ids,now:now)
+    let eur = try Quote.decode(Data(eurJSON.utf8),ids:ids,now:now)
+    expectEqual(usd.count,2)
+    expectEqual(usd["ethereum"]?.value,1524.24)
+    expectEqual(eur.count,1)
     guard let btc = usd["bitcoin"],let euro = eur["bitcoin"] else { expect(false,"missing price"); return }
-    expectEqual(btc.week.count,168)
-    expectEqual(btc.value,45025)
-    expectEqual(euro.value,42075)
+    expectEqual(btc.week,[43925.84832575438,44057.122854431334,43749.93291139749])
+    expectEqual(btc.value,47324)
+    expectEqual(euro.value,44347)
     expectEqual(btc.week,euro.week)
-    expectEqual(btc.cap,906121918295)
-    expectEqual(btc.change,0.38315)
-    expectEqual(btc.time,ISO8601DateFormatter().date(from:"2026-12-22T17:57:57Z"))
+    expectEqual(btc.cap,952068283471)
+    expectEqual(btc.change,4.03864)
+    expectEqual(euro.change,4.30055)
+    expectEqual(btc.time,ISO8601DateFormatter().date(from:"2026-12-23T12:31:53Z"))
     expect(!btc.stale(btc.time.addingTimeInterval(900)),"15 minute boundary")
     expect(btc.stale(btc.time.addingTimeInterval(901)),"stale")
     expectEqual(Tank.age(btc.time,now:btc.time.addingTimeInterval(-60)),"Just now")
     expectEqual(Tank.age(btc.time,now:btc.time.addingTimeInterval(3600)),"1 hr ago")
-    let bad = Data(#"[{"id":"bitcoin","current_price":null},{"id":"cardano","current_price":0},{"id":"unknown","current_price":6},{"id":"ethereum","current_price":5,"last_updated":"2026-12-22T17:57:57Z","sparkline_in_7d":{"price":[1,null,0,3]}}]"#.utf8)
-    let partial = try Quote.decode(bad,ids:ids,now:now)
+    let broken = #"[{"id":"bitcoin","current_price":"#
+    expect((try? Quote.decode(Data(broken.utf8),ids:ids,now:now)) == nil,"truncated JSON throws")
+    expect((try? Quote.decode(Data(),ids:ids,now:now)) == nil,"empty body throws")
+    let empty = try Quote.decode(Data("[]".utf8),ids:ids,now:now)
+    expect(empty.isEmpty,"empty response has no quotes")
+
+    let mixed = """
+    [
+      {"id":"bitcoin","current_price":null,"last_updated":"2026-12-23T12:31:53Z"},
+      {"id":"cardano","current_price":0,"last_updated":"2026-12-23T12:31:53Z"},
+      {"id":"unknown","current_price":6,"last_updated":"2026-12-23T12:31:53Z"},
+      {"id":"ethereum","current_price":5,"last_updated":"2026-12-23T12:31:53Z","sparkline_in_7d":{"price":[1,null,0,3]}}
+    ]
+    """
+    let partial = try Quote.decode(Data(mixed.utf8),ids:ids,now:now)
     expectEqual(partial.count,1)
     expectEqual(partial["ethereum"]?.week,[1,3])
     expect(partial["ethereum"]?.change == nil,"unknown change")
-    expect((try? Quote.decode(Data("no".utf8),ids:ids,now:now)) == nil,"invalid JSON")
-    let future = try Quote.decode(bad,ids:ids,now:btc.time.addingTimeInterval(-400))
+    let future = try Quote.decode(Data(usdJSON.utf8),ids:ids,now:btc.time.addingTimeInterval(-301))
     expect(future.isEmpty,"future data discarded")
+    let prices = (1...170).map(String.init).joined(separator:",")
+    let longHistory = """
+    [{"id":"bitcoin","current_price":170,"last_updated":"2026-12-23T12:31:53Z","sparkline_in_7d":{"price":[\(prices)]}}]
+    """
+    let trimmed = try Quote.decode(Data(longHistory.utf8),ids:ids,now:now)
+    expectEqual(trimmed["bitcoin"]?.week,(3...170).map { Double($0) })
+
     var tank = Tank()
     let key = tank.key("bitcoin")
-    tank.watches[key] = Watch(text:"45025",target:45025)
+    tank.watches[key] = Watch(text:"47324",target:btc.value)
     expectEqual(tank.accept(usd,now:btc.time),["bitcoin"])
     expectEqual(tank.accept(usd,now:btc.time),[])
-    expectEqual(tank.watch("bitcoin").reached,45025)
+    expectEqual(tank.watch("bitcoin").reached,btc.value)
     expect(!tank.canFetch(btc.time.addingTimeInterval(290)),"no early repeat")
     expect(tank.canFetch(btc.time.addingTimeInterval(300)),"5 minutes")
-    tank.watches[key] = Watch(above:false,text:"45100",target:45100)
+    tank.watches[key] = Watch(above:false,text:"47500",target:47500)
     expectEqual(tank.accept(usd,now:now),[])
     expectEqual(tank.accept(usd,now:btc.time),["bitcoin"])
     tank.watches[key] = Watch(text:"48000",target:48000)
@@ -57,7 +107,7 @@ func checkMarkets() throws {
     tank.setCurrency("EUR")
     expect(!tank.canFetch(now),"currency respects cooldown")
     expect(tank.quotes.isEmpty && tank.paused,"currency isolation")
-    expectEqual(tank.accept(eur,now:btc.time),[])
+    expectEqual(tank.accept(eur,now:euro.time),[])
     expectEqual(tank.failures,0)
     tank.toggle("ripple")
     expectEqual(tank.ids.count,5)

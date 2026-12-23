@@ -1,0 +1,11 @@
+{
+ "slug": "plate-loader",
+ "name": "Plate Loader",
+ "kind": "widget",
+ "category": "Fitness & Sport",
+ "complexity": 2,
+ "summary": "Enter your total weight and see which plates to put on each end of the bar.",
+ "style": "side-on gym barbell, matte rubber plates and knurled steel",
+ "animation": "Plates slide onto the sleeve one after another and stop.",
+ "permissions": []
+}

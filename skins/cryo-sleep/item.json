@@ -1,0 +1,11 @@
+{
+ "slug": "cryo-sleep",
+ "name": "Cryo Bay",
+ "kind": "skin",
+ "category": "Sci-Fi Interfaces",
+ "complexity": 3,
+ "summary": "Turn your Dock into a friendly starship’s sleeper bay, with a frosted window for every tile.",
+ "style": "clean medical spaceship, soft gloss, fine frost",
+ "animation": "Coolant pulses travel slowly; frost thaws on hover and regrows afterwards.",
+ "permissions": []
+}

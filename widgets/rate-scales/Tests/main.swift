@@ -5,27 +5,43 @@ expectEqual(Book.amount("1.500,25",locale:Locale(identifier:"vi_VN")),1500.25)
 expectEqual(Book.amount("1,500.25",locale:Locale(identifier:"en_US")),1500.25)
 for s in ["","-1","NaN","1e3","1000000000","1..2"] { expect(Book.amount(s) == nil,"invalid "+s) }
 expectEqual(Book.amount("0"),0)
+// Trimmed from https://api.frankfurter.dev/v2/rates on 2026-12-23.
+let response = """
+[{"date":"2026-12-23","base":"EUR","quote":"USD","rate":1.0699},
+ {"date":"2026-12-23","base":"EUR","quote":"VND","rate":27909}]
+"""
+let asOf = Book.formatter("yyyy-MM-dd").date(from:"2026-12-23")!
 var b = Book()
-b.rows = try Book.parse(sample("fx.json"),now:date)
-print(b.points.count,b.points.last as Any)
+b.rows = try Book.parse(Data(response.utf8),now:asOf)
+expectEqual(b.rows.count,2)
+expectEqual(b.points,[Point(day:"2026-12-23",rate:1/1.0699)])
+let broken = String(response.dropLast())
+for body in [broken, "[]", ""] {
+    expect((try? Book.parse(Data(body.utf8),now:asOf)) == nil,"reject invalid response: "+body)
+}
+
+// Exercise every supported currency independently of the short service response.
+var catalog = Book()
+catalog.rows = Book.codes.filter { $0 != "EUR" }.map {
+    Quote(date:"2026-12-23",base:"EUR",quote:$0,rate:2)
+}
 for code in Book.codes where code != "EUR" {
-    b.from = code
-    expect(!b.points.isEmpty,code)
+    catalog.from = code
+    expectEqual(catalog.points.first?.rate,0.5)
 }
 b.from = "USD"
 b.to = "VND"
 b.input = "123.45"
-let rate = b.points.last!.rate
+let rate = 27909 / 1.0699
+expectEqual(b.points,[Point(day:"2026-12-23",rate:rate)])
 b.reverse()
-expect(abs(b.points.last!.rate*rate-1)<0.000001,"inverse rate")
+expectEqual(b.points,[Point(day:"2026-12-23",rate:1.0699/27909)])
 let saved = try JSONEncoder().encode(b)
 let read = Book.restore(saved)
 expectEqual(read.input,b.input)
 expectEqual(read.points,b.points)
 expectEqual(read.from,"VND")
 expectEqual(Book.restore(Data()).from,"USD")
-expect((try? Book.parse(Data("[]".utf8),now:date)) == nil,"empty")
-expect((try? Book.parse(Data("invalid".utf8),now:date)) == nil,"bad")
 let sampleBook = Book.preview(nil)
 expectEqual(sampleBook.points.max(by:{$0.rate<$1.rate})?.day,"2026-06-09")
 expect(abs(sampleBook.points.last!.rate*100-92.8)<0.0001,"conversion")
@@ -43,5 +59,5 @@ let fixture = Data("""
 let valid = try Book.parse(fixture, now:date)
 expectEqual(valid.count,1)
 expectEqual(valid.first?.date,"2026-11-23")
-let roundTrip = read.points.last!.rate*rate
+let roundTrip = (read.points.last?.rate ?? 0)*rate
 expect(abs(roundTrip-1)<0.000001,"restored inverse")

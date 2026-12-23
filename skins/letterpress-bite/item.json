@@ -1,0 +1,11 @@
+{
+ "slug": "letterpress-bite",
+ "name": "Letterpress Bite",
+ "kind": "skin",
+ "category": "Paper & Print",
+ "complexity": 3,
+ "summary": "A square-cut strip of off-white cotton paper takes a fresh impression of vermilion ink wherever you hover.",
+ "style": "fine letterpress stationery",
+ "animation": "Ink rolls into the debossed frame.",
+ "permissions": []
+}

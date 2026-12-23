@@ -1,0 +1,11 @@
+{
+ "slug": "bakelite-wireless",
+ "name": "Wireless Set",
+ "kind": "skin",
+ "category": "Retro Decades",
+ "complexity": 3,
+ "summary": "Give your Dock the glossy brown Bakelite cabinet and warm amber dials of a 1930s wireless.",
+ "style": "moulded Art Deco plastic, warm lamp glow",
+ "animation": "Lamp warms slowly and a needle glides along the rim scale.",
+ "permissions": []
+}

@@ -1,14 +1,47 @@
 import Foundation
-let now=Track.sampleTime
-let live=Track.parse(sample("orbit.json"),at:now)
-expect(live != nil,"parse actual 10-point response")
-if var t=live {
-    expectEqual(t.fixes.count,10)
+
+// Trimmed responses from api.wheretheiss.at/v1/satellites/25544/positions.
+// Use the last requested timestamp as the clock for each response.
+let positions = """
+[
+    {
+        "name":"iss", "id":25544, "latitude":8.8850846494219, "longitude":120.27459860364,
+        "altitude":420.62847372236, "velocity":27571.527305655, "visibility":"eclipsed",
+        "timestamp":1797955860, "units":"kilometers"
+    },
+    {
+        "name":"iss", "id":25544, "latitude":14.908956557803, "longitude":124.79611349352,
+        "altitude":420.23584949176, "velocity":27575.11761818, "visibility":"eclipsed",
+        "timestamp":1797955980, "units":"kilometers"
+    }
+]
+"""
+let daylight = """
+[
+    {
+        "name":"iss", "id":25544, "latitude":-37.476003220783, "longitude":80.145775298115,
+        "altitude":432.9164171608, "velocity":27538.02616232, "visibility":"daylight",
+        "timestamp":1797954900, "units":"kilometers"
+    }
+]
+"""
+// Trimmed /v1/coordinates responses for the last position and a point on land.
+let ocean = #"{"latitude":"14.90896","longitude":"124.79611","country_code":"??"}"#
+let country = #"{"latitude":"37.77493","longitude":"-122.41942","country_code":"US"}"#
+
+let now = 1797955980
+let response = Data(positions.utf8)
+let parsed = Track.parse(response, at: now)
+expect(parsed != nil,"parse two consecutive station positions")
+expectEqual(Track.parse(Data(daylight.utf8),at:1797954900)?.latest.light,"Sunlight")
+if var t=parsed {
+    expectEqual(t.fixes.count,2)
+    expectEqual(t.fixes.first?.timestamp,now-120)
+    expectEqual(t.latest.timestamp,now)
     expectEqual(t.latest.light,"Shadow")
-    expectEqual(t.fixes[0].light,"Sunlight")
     expectEqual(Int(t.latest.velocity.rounded()),27575)
     expectEqual(Int(t.latest.altitude.rounded()),420)
-    expectEqual(t.coordinateURL,"https://api.wheretheiss.at/v1/coordinates/14.89300,124.78016")
+    expectEqual(t.coordinateURL,"https://api.wheretheiss.at/v1/coordinates/14.90896,124.79611")
     expectEqual(t.ageLabel(now+37),"37s ago")
     expectEqual(t.ageLabel(now+60),"1m ago")
     expectEqual(t.ageLabel(now+3600),"1h ago")
@@ -16,9 +49,9 @@ if var t=live {
     expect(t.isOld(now-11),"future timestamp")
     expect(!t.isOld(now+180),"background reading fresh")
     expect(t.isOld(now+241),"outdated")
-    t.code=Track.country(sample("ocean.json"))
+    t.code=Track.country(Data(ocean.utf8))
     expectEqual(t.title,"Pacific Ocean")
-    t.code=Track.country(sample("country.json"))
+    t.code=Track.country(Data(country.utf8))
     expectEqual(t.place,"United States")
     expectEqual(t.short,"US")
     let record=Saved(track:t,home:City(name:"London, GB",point:PointLL(51.5,0)),draft:"Par",editing:true)
@@ -29,17 +62,22 @@ if var t=live {
     t.fixes.reverse()
     expect(!t.valid,"out of order")
 }
-expectEqual(Track.country(Data("{}".utf8)),nil)
-expectEqual(Track.country(sample("ocean.json")),"??")
-expectEqual(Track.country(sample("country.json")),"US")
-expect(Track.url(1080).hasSuffix("timestamps=0,120,240,360,480,600,720,840,960,1080"),"18 minute window")
-expect(Track.parse(Data("[]".utf8),at:now)==nil,"empty response")
-expect(Track.parse(Data("bad".utf8),at:now)==nil,"broken JSON")
-expect(Track.parse(sample("track.json"),at:now)==nil,"stale sample")
-for bad in ["miles","missing"] {
-    let json=String(decoding:sample("orbit.json"),as:UTF8.self).replacingOccurrences(of:"kilometers",with:bad)
-    expect(Track.parse(Data(json.utf8),at:now)==nil,"bad unit")
+expectEqual(Track.country(Data(ocean.utf8)),"??")
+expectEqual(Track.country(Data(country.utf8)),"US")
+for invalid in ["", "{}", #"{"country_code":"US""#] {
+    expectEqual(Track.country(Data(invalid.utf8)),nil)
 }
+expect(Track.url(1080).hasSuffix("timestamps=0,120,240,360,480,600,720,840,960,1080"),"18 minute window")
+expect(Track.parse(Data("".utf8),at:now)==nil,"empty body")
+expect(Track.parse(Data("[]".utf8),at:now)==nil,"empty position list")
+expect(Track.parse(Data(positions.dropLast().utf8),at:now)==nil,"truncated JSON")
+expect(Track.parse(response,at:now+5) != nil,"timestamp at tolerance limit")
+expect(Track.parse(response,at:now+6)==nil,"stale response")
+expect(Track.parse(response,at:now-6)==nil,"future response")
+let miles = positions.replacingOccurrences(of:"kilometers",with:"miles")
+let missingUnits = positions.replacingOccurrences(of:#", "units":"kilometers""#,with:"")
+expect(Track.parse(Data(miles.utf8),at:now)==nil,"wrong units")
+expect(Track.parse(Data(missingUnits.utf8),at:now)==nil,"missing units")
 expect(Saved.read("{").home == nil,"corrupt storage")
 let broken=Saved(track:Track(fixes:[]),home:City(name:"bad",point:PointLL(91,0)),draft:String(repeating:"a",count:500))
 let restored=Saved.read(broken.json ?? "")

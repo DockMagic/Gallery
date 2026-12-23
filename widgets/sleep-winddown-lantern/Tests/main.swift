@@ -1,4 +1,8 @@
 import Foundation
+for width in 95...97 {
+    expect(!fitsBesideLantern(CGSize(width:width,height:76)), "Side Dock stacks the countdown at \(width)×76")
+}
+expect(fitsBesideLantern(CGSize(width:101,height:54)), "Wide bottom Dock retains the caption")
 var cal = Calendar(identifier:.gregorian)
 cal.timeZone = TimeZone(identifier:"Asia/Ho_Chi_Minh")!
 func instant(_ s:String) -> Date { ISO8601DateFormatter().date(from:s)! }

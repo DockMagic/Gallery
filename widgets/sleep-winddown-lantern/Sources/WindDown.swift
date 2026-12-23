@@ -47,6 +47,11 @@ struct SceneData {
     var time:String { minutes == 0 ? "Bedtime":minutes<60 ? "\(minutes) min":String(format:"%d:%02d",minutes/60,minutes%60) }
 }
 
+// Keep the countdown on its own row when the lantern would crowd it.
+func fitsBesideLantern(_ size: CGSize) -> Bool {
+    size.width >= 96 && size.height >= 49 && size.width >= 1.75 * size.height
+}
+
 struct Face:View {
     let c:TileContext
     @ObservedObject var model = Journal.shared
@@ -56,7 +61,7 @@ struct Face:View {
             let w = c.size.width
             let h = c.size.height
             let glyph = c.tier == .glyph && w<52
-            let large = w >= 96 && h >= 49
+            let large = fitsBesideLantern(c.size)
             let compact = !large && !glyph
             let waiting = c.isPreview ? c.previewState == .loading:!model.ready && model.error.isEmpty
             let failed = c.isPreview ? c.previewState == .failed:!model.ready && !model.error.isEmpty

@@ -1,0 +1,11 @@
+{
+ "slug": "venetian-slats",
+ "name": "Venetian Slats",
+ "kind": "skin",
+ "category": "Architecture & Interiors",
+ "complexity": 3,
+ "summary": "Thin stripes of evening sunlight slip through charcoal blinds behind matte Dock panels.",
+ "style": "film-noir interior light, rhythmic stripes",
+ "animation": "Slats tilt open around the hovered tile.",
+ "permissions": []
+}

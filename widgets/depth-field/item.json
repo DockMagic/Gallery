@@ -1,0 +1,11 @@
+{
+ "slug": "depth-field",
+ "name": "Focus Zone",
+ "kind": "widget",
+ "category": "Art & Photo",
+ "complexity": 3,
+ "summary": "Plan portraits and landscapes with a blueprint that shows what will look sharp.",
+ "style": "white-on-blue technical blueprint",
+ "animation": "The sharp zone widens or narrows and figures blur in or out of it.",
+ "permissions": []
+}

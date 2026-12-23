@@ -1,0 +1,11 @@
+{
+ "slug": "subway-bevel",
+ "name": "Subway Bevel",
+ "kind": "skin",
+ "category": "Ceramics & Tile",
+ "complexity": 2,
+ "summary": "Glossy white bricks, charcoal grout and bottle-green trim bring a classic station wall to your Dock.",
+ "style": "classic station tiling",
+ "animation": "A wet gleam wipes across the hovered tile.",
+ "permissions": []
+}

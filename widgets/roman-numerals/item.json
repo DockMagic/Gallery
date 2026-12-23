@@ -1,0 +1,11 @@
+{
+ "slug": "roman-numerals",
+ "name": "Cornerstone",
+ "kind": "widget",
+ "category": "History & Culture",
+ "complexity": 1,
+ "summary": "Read a date carved in stone and remember where you found it.",
+ "style": "chiselled capitals on a warm limestone lintel",
+ "animation": "Each letter is carved into the stone with a small puff of dust.",
+ "permissions": []
+}

@@ -67,8 +67,8 @@ struct Mark: Codable, Equatable {
         guard let string, let marks = try? JSONDecoder().decode([Int:Mark].self, from: Data(string.utf8)) else { return [:] }
         return marks.filter { (0..<366).contains($0.key) && signs.contains($0.value.sign) }
     }
-    static func encode(_ marks: [Int:Mark]) -> String {
-        String(decoding: try! JSONEncoder().encode(marks), as: UTF8.self)
+    static func encode(_ marks: [Int:Mark]) throws -> String {
+        String(decoding: try JSONEncoder().encode(marks), as: UTF8.self)
     }
 }
 
@@ -184,7 +184,8 @@ final class Journal: ObservableObject {
         pending = Task {
             await previous?.value
             do {
-                try await DM.storageSet(key, Mark.encode(marks))
+                let encoded = try Mark.encode(marks)
+                try await DM.storageSet(key, encoded)
                 error = false
             } catch { self.error = true }
         }

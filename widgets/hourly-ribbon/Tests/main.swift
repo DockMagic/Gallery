@@ -1,12 +1,64 @@
 import Foundation
-let cities = try! JSONDecoder().decode(Matches.self,from:sample("city.json")).results!
+// Paris search results, trimmed to the fields used here.
+let cityJSON = """
+{"results":[
+  {"id":2988507,"name":"Paris","latitude":48.85341,"longitude":2.3488,"country":"France"},
+  {"id":4717560,"name":"Paris","latitude":33.66094,"longitude":-95.55551,"admin1":"Texas","country":"United States"}
+]}
+"""
+let decoder = JSONDecoder()
+let cities = try decoder.decode(Matches.self, from: Data(cityJSON.utf8)).results ?? []
+expectEqual(cities.count, 2)
 expectEqual(cities.first?.name,"Paris")
 expectEqual(cities.first?.country,"France")
-expect(cities[1].region.contains("Texas"),"disambiguates cities")
+expect(cities.last?.region.contains("Texas") == true,"disambiguates cities")
 expect(City.search("  Đà & +? ").contains("%26%20%2B%3F&count"),"encoded query")
-expectEqual(try! JSONDecoder().decode(Matches.self,from:Data("{}".utf8)).results?.count,nil)
-let raw = sample("weather.json")
-let fc = try! Forecast.parse(raw)
+let broken = Data(#"{"results":["#.utf8)
+let empty = Data("{}".utf8)
+expect((try? decoder.decode(Matches.self, from: broken)) == nil, "malformed city response")
+let noMatches = try decoder.decode(Matches.self, from: empty)
+expectEqual(noMatches.results?.count, nil)
+
+// Reconstructed from the Open-Meteo values recorded in the original Paris tests.
+// Unrecorded hourly metrics are represented as null.
+let weatherJSON = """
+{
+  "timezone":"Europe/Paris",
+  "current":{"time":1797953400,"temperature_2m":9.1,"apparent_temperature":5.5,"wind_speed_10m":13.5},
+  "hourly":{"time":[1797955200],"temperature_2m":[8.8],
+            "apparent_temperature":[null],"wind_speed_10m":[null],"precipitation_probability":[null]}
+}
+"""
+expect((try? Forecast.parse(broken)) == nil, "malformed forecast")
+expect((try? Forecast.parse(empty)) == nil, "empty forecast object")
+
+let short = Data(weatherJSON.utf8)
+let decoded = try decoder.decode(Forecast.Response.self, from: short)
+expectEqual(decoded.hourly.temperature_2m.count, 1)
+expect((try? Forecast.parse(short)) == nil, "one hour cannot fill a day")
+
+// Extend the excerpt with synthetic hours for the full-day parser.
+let obj = try JSONSerialization.jsonObject(with: short) as! [String:Any]
+var hourly = obj["hourly"] as! [String:Any]
+let firstTime = decoded.hourly.time[0]
+let firstTemp = decoded.hourly.temperature_2m[0]!
+func response(_ columns: [String:Any]) throws -> Data {
+    var body = obj
+    body["hourly"] = columns
+    return try JSONSerialization.data(withJSONObject: body)
+}
+
+// Include an elapsed hour to exercise selection of the first future hour.
+hourly["time"] = (-1..<24).map { firstTime + Double($0) * 3600 }
+hourly["temperature_2m"] = [9.0] + Array(repeating: firstTemp, count: 24)
+hourly["apparent_temperature"] = Array(repeating: 5.0, count: 25)
+hourly["wind_speed_10m"] = Array(repeating: 12.0, count: 25)
+hourly["precipitation_probability"] = Array(14...38)
+let fc = try Forecast.parse(response(hourly))
+expectEqual(fc.hours[0].rain, 15)
+expectEqual(fc.hours[1].feels, 5.0)
+expectEqual(fc.hours[1].wind, 12.0)
+expectEqual(fc.hours.last?.rain, 38)
 expectEqual(fc.hours.count,25)
 expectEqual(fc.hours[0].temp,9.1)
 expectEqual(fc.hours[0].feels,5.5)
@@ -35,15 +87,11 @@ expect(back.fahrenheit,"units saved")
 expectEqual(back.forecast?.hours.last?.rain,fc.hours.last?.rain)
 expectEqual(Preferences.restore("bad").city?.name,nil)
 expect((try? Forecast.parse(Data())) == nil,"empty response")
-var obj = try! JSONSerialization.jsonObject(with:raw) as! [String:Any]
-var hourly = obj["hourly"] as! [String:Any]
-hourly["precipitation_probability"] = Array(repeating:NSNull(),count:26)
-obj["hourly"] = hourly
-let nullable = try! Forecast.parse(JSONSerialization.data(withJSONObject:obj))
-expectEqual(nullable.hours[1].rain,nil)
-hourly["time"] = [0,1]
-obj["hourly"] = hourly
-expect((try? Forecast.parse(JSONSerialization.data(withJSONObject:obj))) == nil,"short forecast")
+hourly["precipitation_probability"] = Array(repeating: NSNull(), count: 25)
+let nullable = try Forecast.parse(response(hourly))
+expectEqual(nullable.hours[1].rain, nil)
+hourly["time"] = [0, 1]
+expect((try? Forecast.parse(response(hourly))) == nil, "mismatched hourly columns")
 
 func motion(_ phase:Double,_ lift:Double = 0,_ center:Double = 0,skip:Bool = false,reduced:Bool = false) -> FabricMotion {
     FabricMotion(phase:phase,lift:lift,center:center,skipOpening:skip,reduced:reduced)

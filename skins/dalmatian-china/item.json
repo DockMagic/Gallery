@@ -1,0 +1,11 @@
+{
+ "slug": "dalmatian-china",
+ "name": "Dalmatian Spots",
+ "kind": "skin",
+ "category": "Animal Patterns",
+ "complexity": 1,
+ "summary": "A glossy white Dock pairs playful black spots with tiny stitched red collars.",
+ "style": "graphic, cheerful, high contrast",
+ "animation": "Spots near the tile swell and the ring swings.",
+ "permissions": []
+}

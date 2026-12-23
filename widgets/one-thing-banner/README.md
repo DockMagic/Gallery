@@ -24,7 +24,7 @@ Hover over the sign or change your task and the string and cardboard swing gentl
 
 ## Data and permissions
 
-No permissions or sign-in needed. Your draft and recent finishes stay on your device. Only today’s and yesterday’s three latest finishes per day are kept.
+Switch on One Thing in the macOS Widgets list once. No data permissions or sign-in needed. Your draft and recent finishes stay on your device. Only today’s and yesterday’s three latest finishes per day are kept.
 
 ## Make it yours
 

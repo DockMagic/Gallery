@@ -1,0 +1,11 @@
+{
+ "slug": "vault-bolts",
+ "name": "Vault Bolts",
+ "kind": "skin",
+ "category": "Metal & Machines",
+ "complexity": 4,
+ "summary": "Each Dock tile becomes a little bank vault door set into a wall of satin brushed steel.",
+ "style": "heavy security engineering",
+ "animation": "Bolts retract in sequence before the door eases forward.",
+ "permissions": []
+}

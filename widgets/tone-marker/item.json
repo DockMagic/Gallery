@@ -1,0 +1,11 @@
+{
+ "slug": "tone-marker",
+ "name": "Tone Marker",
+ "kind": "widget",
+ "category": "Languages",
+ "complexity": 2,
+ "summary": "Turn numbered Mandarin pinyin into marked text and see how each syllable sounds on red-gridded practice paper.",
+ "style": "brush ink on red-gridded practice paper",
+ "animation": "Each tone contour is painted as one brush stroke.",
+ "permissions": []
+}

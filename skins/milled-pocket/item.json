@@ -1,0 +1,11 @@
+{
+ "slug": "milled-pocket",
+ "name": "Soft Pocket",
+ "kind": "skin",
+ "category": "Geometry & Minimal",
+ "complexity": 1,
+ "summary": "A rounded block of pale putty grey holds a row of shallow pockets that rise to meet your pointer.",
+ "style": "monochrome soft relief",
+ "animation": "The hovered pocket eases from recessed to raised and back.",
+ "permissions": []
+}

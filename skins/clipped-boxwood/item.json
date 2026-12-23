@@ -1,0 +1,11 @@
+{
+ "slug": "clipped-boxwood",
+ "name": "Clipped Boxwood",
+ "kind": "skin",
+ "category": "Leaves & Flowers",
+ "complexity": 1,
+ "summary": "A neatly trimmed hedge of glossy boxwood leaves surrounds each widget with a square-cut pocket of shade.",
+ "style": "formal garden, dense leaf texture",
+ "animation": "Leaves around the hovered niche shiver once.",
+ "permissions": []
+}

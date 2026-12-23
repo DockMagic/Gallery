@@ -1,0 +1,11 @@
+{
+ "slug": "sailcloth-panels",
+ "name": "Sailcloth Seams",
+ "kind": "skin",
+ "category": "Sea & Ice",
+ "complexity": 1,
+ "summary": "Creamy woven sailcloth wraps the Dock, and each widget catches the wind like a small sail.",
+ "style": "clean maritime canvas",
+ "animation": "The patch billows and slackens.",
+ "permissions": []
+}

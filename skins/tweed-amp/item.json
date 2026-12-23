@@ -1,0 +1,11 @@
+{
+ "slug": "tweed-amp",
+ "name": "Tweed Amplifier",
+ "kind": "skin",
+ "category": "Stage & Music",
+ "complexity": 2,
+ "summary": "Turn your Dock into a vintage guitar amp wrapped in striped amber tweed, with a tiny red pilot light and a grille for every tile.",
+ "style": "mid-century backline, rich woven textures",
+ "animation": "Grille cloth thumps softly on hover.",
+ "permissions": []
+}

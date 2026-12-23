@@ -1,0 +1,11 @@
+{
+ "slug": "pearl-strand",
+ "name": "Pearl Strand",
+ "kind": "skin",
+ "category": "Gems & Jewellery",
+ "complexity": 3,
+ "summary": "Gathered oyster-pink satin cradles ivory panels edged with a single strand of pearls.",
+ "style": "soft lustre and draped satin",
+ "animation": "Pearls roll round the hovered tile as a shine passes along them.",
+ "permissions": []
+}

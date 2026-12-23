@@ -1,0 +1,11 @@
+{
+ "slug": "mackerel-sky",
+ "name": "Mackerel Sky",
+ "kind": "skin",
+ "category": "Sky & Weather",
+ "complexity": 1,
+ "summary": "Rows of white clouds ripple across a powder-blue Dock, catching a little sunset wherever you point.",
+ "style": "airy, soft repeating cloud pattern",
+ "animation": "Peach light sweeps the cloud rim.",
+ "permissions": []
+}

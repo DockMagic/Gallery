@@ -12,7 +12,7 @@ Search for a city and choose °C or °F. Your city and units are remembered.
 
 ## On the Dock
 
-Click **Set city** to get started. At the smallest size, look for the pastel ribbon alone.
+Click the tile to set your city. Before setup, the smallest tile shows just the pastel ribbon.
 
 The number shows the current temperature. The curve traces the next five hours. A ~ marks an older reading.
 

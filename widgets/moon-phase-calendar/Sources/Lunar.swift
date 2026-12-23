@@ -54,7 +54,8 @@ enum Lunar {
     static func month(_ date: Date, _ c: Calendar) -> [Date] {
         let start = c.dateInterval(of: .month, for: date)!.start
         return c.range(of: .day, in: .month, for: start)!.map {
-            c.date(byAdding: .day, value: $0-1, to: start)!.addingTimeInterval(43200)
+            let day = c.date(byAdding: .day, value: $0-1, to: start)!
+            return c.date(bySettingHour: 12, minute: 0, second: 0, of: day) ?? day
         }
     }
     static func interpolate(_ position: Double,_ dates: [Date]) -> Date {

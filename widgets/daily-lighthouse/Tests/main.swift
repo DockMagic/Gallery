@@ -28,7 +28,10 @@ func solve(_ book:inout Logbook) {
 }
 let piece = Sea(seed:d).prisms.first!
 b.rotate(piece)
-b = Logbook.restore(b.json,day:d)
+let savedMove = try b.json
+let savedOrientation = b.daily.slash
+b = Logbook.restore(savedMove,day:d)
+expectEqual(b.daily.slash,savedOrientation)
 expectEqual(b.daily.moves,1)
 solve(&b)
 let count = b.daily.moves
@@ -37,7 +40,8 @@ expectEqual(b.daily.moves,count)
 expectEqual(b.streak,1)
 b.practice = true
 solve(&b)
-b = Logbook.restore(b.json,day:d+1)
+let savedPractice = try b.json
+b = Logbook.restore(savedPractice,day:d+1)
 expect(b.extra.won && b.practice && !b.daily.won,"independent saves")
 expectEqual(b.streak,1)
 b.practice = false
@@ -49,7 +53,8 @@ b.update(d)
 expect(b.daily.won,"already solved date")
 var invalid = b
 invalid.daily.slash.insert(99)
-expectEqual(Logbook.restore(invalid.json,day:d).days.count,0)
+let invalidSave = try invalid.json
+expectEqual(Logbook.restore(invalidSave,day:d).days.count,0)
 let ny = TimeZone(identifier:"America/New_York")!
 expectEqual(Logbook.day(fmt.date(from:"2024-03-11T03:59:59Z")!,zone:ny),day("2024-03-10"))
 expectEqual(Logbook.day(fmt.date(from:"2024-03-11T04:00:00Z")!,zone:ny),day("2024-03-11"))

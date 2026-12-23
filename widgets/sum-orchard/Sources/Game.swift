@@ -6,8 +6,9 @@ struct Harvest: Codable, Equatable {
     static func dateKey(_ date: Date = .now, zone: TimeZone = .current) -> Int {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = zone
-        let d = cal.dateComponents([.year,.month,.day], from: date)
-        return d.year! * 10000 + d.month! * 100 + d.day!
+        return cal.component(.year, from: date) * 10000
+            + cal.component(.month, from: date) * 100
+            + cal.component(.day, from: date)
     }
     let day: Int
     var scores = [Int]()
@@ -39,7 +40,9 @@ struct Harvest: Codable, Equatable {
         for i in h.picks where !replay.pick(i) { return fresh }
         return replay == h ? h : fresh
     }
-    var encoded: String { String(decoding: try! JSONEncoder().encode(self), as: UTF8.self) }
+    func encoded() throws -> String {
+        String(decoding: try JSONEncoder().encode(self), as: UTF8.self)
+    }
 }
 
 struct Board {
@@ -108,7 +111,8 @@ struct Board {
         pending = Task {
             await previous?.value
             do {
-                try await DM.storageSet("sum-orchard.v1", h.encoded)
+                let raw = try h.encoded()
+                try await DM.storageSet("sum-orchard.v1", raw)
                 failed = false
             } catch { failed = true }
         }

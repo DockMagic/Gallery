@@ -60,26 +60,35 @@ struct Machine: View {
     }
 }
 
-struct Punches: View, Animatable {
-    var phase:Double
-    init(tick:Int,pitch:CGFloat) {
-        phase = Double(tick)
-        self.pitch = pitch
+struct Punches: View {
+    let tick: Int
+    let pitch: CGFloat
+
+    // Advance a quarter pitch per second. The pattern repeats at the wrap.
+    static func offset(tick: Int, pitch: CGFloat) -> CGFloat {
+        -CGFloat(tick % 4) * pitch / 4
     }
-    var animatableData: Double {
-        get { phase }
-        set { phase = newValue }
-    }
-    let pitch:CGFloat
 
     var body: some View {
-        Canvas { g,s in
-            let r = s.height*0.45
-            for i in -2...Int(s.width/pitch)+2 {
-                g.fill(Path(ellipseIn:CGRect(x:(CGFloat(i)-phase.truncatingRemainder(dividingBy:1))*pitch,y:0,width:r*2,height:r*2)),with:.color(bronze.opacity(0.74)))
+        HolePattern(pitch: pitch)
+            .padding(.trailing, -pitch)
+            .offset(x: Self.offset(tick: tick, pitch: pitch))
+            .clipped()
+            .transaction { $0.animation = nil }
+    }
+}
+
+private struct HolePattern: View {
+    let pitch: CGFloat
+    var body: some View {
+        Canvas { g, s in
+            let diameter = s.height * 0.9
+            var holes = Path()
+            for i in 0...Int(s.width / pitch) {
+                holes.addEllipse(in: CGRect(x: CGFloat(i) * pitch, y: 0, width: diameter, height: diameter))
             }
+            g.fill(holes, with: .color(bronze.opacity(0.74)))
         }
-        .clipped()
     }
 }
 
@@ -102,10 +111,11 @@ struct TapeTile: View {
         let holes = !split && h >= 31
         let radius = min(6,h*0.12)
         let size = min((w-6)/(split ? 3.2 : 6.55),(h-top)*(split ? 0.41 : holes ? 0.54 : 0.76))
+        let feed = reduced ? 0 : tick
         let digits = String(tick)
         let copied = !c.isPreview && model.copied == tick
         let strip = VStack(spacing:0) {
-            if holes { Punches(tick:tick,pitch:h*0.17).frame(height:h*0.06).animation(reduced ? nil : .easeOut(duration:0.36),value:tick) }
+            if holes { Punches(tick:feed,pitch:h*0.17).frame(height:h*0.06) }
             if split {
                 Canvas { g,s in
                     let font = Font.system(size:max(10,min(s.height*0.47,(s.width-5)/2.9)),weight:.bold).width(.condensed)
@@ -120,7 +130,7 @@ struct TapeTile: View {
                     .monospacedDigit().lineLimit(1).minimumScaleFactor(0.88)
                     .foregroundStyle(ink).frame(maxWidth:.infinity,maxHeight:.infinity)
             }
-            if holes { Punches(tick:tick,pitch:h*0.17).frame(height:h*0.06).animation(reduced ? nil : .easeOut(duration:0.36),value:tick) }
+            if holes { Punches(tick:feed,pitch:h*0.17).frame(height:h*0.06) }
         }
         .padding(.vertical,holes ? 2 : 0)
         .overlay(alignment:.bottom) {
@@ -128,14 +138,12 @@ struct TapeTile: View {
                 HStack(spacing:0) {
                     ForEach(0..<2,id:\.self) { index in
                         if index == 1 { Spacer() }
-                        Punches(tick:tick,pitch:5).frame(width:h,height:1.8)
+                        Punches(tick:feed,pitch:5).frame(width:h,height:1.8)
                             .rotationEffect(.degrees(90)).frame(width:2,height:h-top).clipped()
-                            .animation(reduced ? nil : .easeOut(duration:0.36),value:tick)
                     }
                 }.padding(.horizontal,0.5)
             } else if !holes {
-                Punches(tick:tick,pitch:6).frame(height:1.6)
-                    .animation(reduced ? nil : .easeOut(duration:0.36),value:tick)
+                Punches(tick:feed,pitch:6).frame(height:1.6)
             }
         }
         .background(LinearGradient(colors:[brass,paper,paper,.white,paper,paper,brass],startPoint:.leading,endPoint:.trailing))

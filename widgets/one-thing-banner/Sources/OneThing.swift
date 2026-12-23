@@ -54,8 +54,17 @@ struct Ledger: Codable, Equatable {
     @Published var crossed = ""
     private var writer: Task<Void, Never>?
     private let key = "one-thing-ledger"
-    init() { Task { await load() } }
-    func load() async {
+    private var loading = false
+
+    // Only live surfaces have a storage connection. Share one read across
+    // the tile and popup, even if either disappears during startup.
+    func start() {
+        guard !ready, !loading else { return }
+        loading = true
+        Task { await load() }
+    }
+    private func load() async {
+        defer { loading = false }
         error = false
         do {
             ledger = try Ledger.decode(try await DM.storageGet(key))
@@ -129,6 +138,11 @@ struct Lettering {
 struct Swing {
     static let limit = 3.0
     static let stops: [(degrees: Double, ms: Int)] = [(limit,160),(-1.9,320),(1.05,310),(-0.52,300),(0.19,280),(0,220)]
+    static func fiberCount(width: CGFloat, height: CGFloat) -> Int {
+        let count = width * height / 24
+        guard count.isFinite, width > 0, height > 0 else { return 0 }
+        return Int(min(count, 2400))
+    }
     static func inset(_ size: CGSize) -> CGSize {
         // Reserve the maximum travel about the pin, even at the widest Dock size.
         let sine = sin(limit * .pi / 180)
@@ -179,7 +193,7 @@ struct Sign: View {
                             Color(red:0.96,green:0.78,blue:0.53),Color(red:0.83,green:0.59,blue:0.35)
                         ]),startPoint:point(0,0.2),endPoint:point(0.26,1)))
                         var fibers = Path()
-                        for i in 0..<Int(w*h/24) {
+                        for i in 0..<Swing.fiberCount(width:w,height:h) {
                             let x = CGFloat((i*157)%997)/1000
                             let y = CGFloat((i*313+i*i*7)%991)/1350+0.215
                             fibers.move(to:point(x,y))
@@ -301,7 +315,8 @@ struct BannerTile: View {
             .brightness(c.isHovered ? 0.07 : 0)
             .animation(reduced || !c.dockVisible ? nil : .easeOut(duration:0.16),value:c.isPressed)
             .tileValue(value.isEmpty ? "Choose a task" : value)
-            .onReceive(NotificationCenter.default.publisher(for:.NSCalendarDayChanged)) { _ in model.rollover() }
+            .onAppear { if !c.isPreview { model.start() } }
+            .onReceive(NotificationCenter.default.publisher(for:.NSCalendarDayChanged)) { _ in if !c.isPreview { model.rollover() } }
     }
 }
 
@@ -323,7 +338,7 @@ struct Desk: View {
                 Spacer()
                 if failed {
                     Button(model.ready ? "Save failed · Retry" : "Load failed · Retry") {
-                        if model.ready { model.save() } else { Task { await model.load() } }
+                        if model.ready { model.save() } else { model.start() }
                     }.buttonStyle(.plain).foregroundStyle(coral)
                 } else {
                     Text(done ? "FINISHED" : "TODAY").tracking(1.6).foregroundStyle(mint)
@@ -375,7 +390,12 @@ struct Desk: View {
                 }
             }.font(.system(size:13)).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
         }.foregroundStyle(cream).padding(18).background(desk)
-        .onAppear { typing = true; if !c.isPreview { model.rollover() } }
+        .onAppear {
+            guard !c.isPreview else { return }
+            model.start()
+            model.rollover()
+            typing = model.ready
+        }
         .onChange(of:done) { _, active in typing = !active }
         .onChange(of:waiting) { _, active in typing = !active }
     }

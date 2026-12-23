@@ -1,7 +1,7 @@
 import Foundation
 
 // Semicolon-terminated HTML names from Python html.entities.html5.
-let entities = try! JSONDecoder().decode([String:String].self, from: Data(#"""
+let entities = try? JSONDecoder().decode([String:String].self, from: Data(#"""
 {
  "AElig": "\u00c6",
  "AMP": "&",

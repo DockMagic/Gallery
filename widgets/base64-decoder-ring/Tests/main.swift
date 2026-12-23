@@ -1,4 +1,8 @@
 
+expectEqual(entities?.count, Optional(2125))
+expectEqual(try? Format.html.convert("&Afr;&NotEqualTilde;", decode:true), Optional("𝔄≂̸"))
+expectEqual(try? Format.html.convert("&#65;&#x1F600;", decode:true), Optional("A😀"))
+
 for f in Format.allCases {
     for s in ["","abc","é✨ &<>\"' +/%\n","👋🏾","Hello, world!", String(repeating:"abc",count:2000)] {
         let roundTrip = try? f.convert(f.convert(s,decode:false),decode:true)

@@ -25,9 +25,18 @@ expectEqual(at(1200,shift).work,300,"overnight break")
 expectEqual(at(0,shift).work,210,"midnight work")
 expectEqual(at(0,shift).marks.map{$0.0},["Lunch","Tea"],"filter and sort")
 expectEqual(at(359,shift).left,1,"overnight end")
-expectEqual(Plan.read(shift.encoded),shift,"round trip")
+do {
+    let saved = try shift.encoded()
+    expectEqual(Plan.read(saved),shift,"round trip")
+    let invalid = try Plan(wake:1440).encoded()
+    expect(Plan.read(invalid) == nil,"invalid minutes")
+    let item = Moment(name:"Walk")
+    let duplicate = try Plan(moments:[item,item]).encoded()
+    expect(Plan.read(duplicate) == nil,"duplicate moment IDs")
+} catch {
+    expect(false,"Schedule encoding failed: \(error)")
+}
 expect(Plan.read("bad") == nil,"malformed")
-expect(Plan.read(Plan(wake:1440).encoded) == nil,"invalid minutes")
 expectEqual(clock(5),"00:05","clock")
 expectEqual(duration(65),"1h 5m","duration")
 for m in stride(from:0,to:1440,by:13) {

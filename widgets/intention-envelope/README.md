@@ -24,7 +24,7 @@ The sheet folds in half and slides into an open envelope. The flap closes, then 
 
 ## Data and permissions
 
-No permissions or account needed. Your draft, session, duration and streak stay on your Mac. Answering clears the letter and saves your latest answer and check-in date.
+Switch on Focus Envelope in the macOS Widgets list once if prompted. No account or data permissions needed. Your draft, session, duration and streak stay on your Mac. Answering clears the letter and saves your check-in date. Your latest answer stays visible until you seal another letter.
 
 ## Make it yours
 

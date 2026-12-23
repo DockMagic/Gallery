@@ -8,7 +8,7 @@ Keep an illustrated weather postcard for each city where your friends live.
 
 ## What it does
 
-Each skyline follows the city's daylight, with a warm sky at sunrise and lit windows after dark. Weather refreshes every 30 minutes while the Dock is visible. If a refresh fails, the last reading stays on the card with its age.
+Each skyline switches between a sunny or cloudy daytime sky and lit windows after dark. Weather refreshes every 30 minutes while the Dock is visible. If a refresh fails, the last reading stays on the card with its age.
 
 ## On the Dock
 
@@ -26,7 +26,7 @@ Cards slide and flip with a soft spring. Rain falls and snow drifts only on the 
 
 ## Data and permissions
 
-Network access sends city searches and selected city coordinates to the [free weather service](https://open-meteo.com/) for noncommercial use. The **Data** link asks for permission to open the source in your browser. Your stack and recent weather stay on your Mac. No account, key, contacts or device location required.
+Network access sends city searches and selected city coordinates to the [free weather service](https://open-meteo.com/) for noncommercial use. Link permission lets **Data** open the source in your browser. Your stack and recent weather stay on your Mac. No account, key, contacts or device location required.
 
 [Forecasts](https://open-meteo.com/en/licence) and [place names](https://www.geonames.org/) are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Temperatures are rounded and weather codes are illustrated.
 

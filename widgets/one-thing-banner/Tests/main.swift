@@ -50,3 +50,9 @@ for (width,height) in [(86,32),(98,37),(150,54),(330,120),(177,65),(35,23),(49,3
     }
     expect(safe,"Swing clearance \(size)")
 }
+expect(OneThing().id == "one-thing", "Stable tile identifier")
+expect(Swing.fiberCount(width: 120, height: 48) == 240, "Cardboard density")
+for dimension in [CGFloat.nan, .infinity, -1, 0] {
+    expect(Swing.fiberCount(width: dimension, height: 48) == 0, "Invalid layout proposal")
+}
+expect(Swing.fiberCount(width: 100000, height: 100000) == 2400, "Bounded texture work")

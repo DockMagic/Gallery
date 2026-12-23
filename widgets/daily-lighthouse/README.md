@@ -24,7 +24,7 @@ The beam draws its route as you turn pieces. Lit boats glow and rock gently. Red
 
 ## Data and permissions
 
-No permissions, account, or internet connection needed. Your boards, move counts, and solved dates stay on this Mac.
+No permissions, account, or internet connection needed. Your boards, move counts, and solved dates stay on this Mac. If progress doesn’t save, click Retry while the game is still running.
 
 ## Make it yours
 

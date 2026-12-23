@@ -16,7 +16,7 @@ Today’s Moon stays round at every size. Full-size tiles leave room for the pha
 
 ## In the popup
 
-Pick a miniature Moon or drag the slider to explore a month. Red marks your selection. The countdowns show how many calendar days remain until the next full and new moons from that point. Click either to jump there, or choose Today to return.
+Pick a miniature Moon for local noon or drag the slider to explore a month. Red marks your selection. The countdowns show how many calendar days remain until the next full and new moons from that point. Click either to jump there, or choose Today to return.
 
 ## Motion
 

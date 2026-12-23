@@ -4,7 +4,15 @@ expectEqual(Harvest.dateKey(instant,zone:TimeZone(secondsFromGMT:-3600)!),202402
 expectEqual(Harvest.dateKey(instant,zone:TimeZone(secondsFromGMT:0)!),20240301)
 let day = 20261223
 let fresh = Harvest(day:day)
-for raw in [nil,"bad","{}",Harvest(day:day-1).encoded,Harvest(day:day,picks:[1,1]).encoded,Harvest(day:day,picks:[99]).encoded,Harvest(day:day,won:true).encoded,Harvest(day:day,scores:[99]).encoded] {
+let invalid: [String?] = [
+    nil, "bad", "{}",
+    try Harvest(day:day-1).encoded(),
+    try Harvest(day:day,picks:[1,1]).encoded(),
+    try Harvest(day:day,picks:[99]).encoded(),
+    try Harvest(day:day,won:true).encoded(),
+    try Harvest(day:day,scores:[99]).encoded()
+]
+for raw in invalid {
     expectEqual(Harvest.load(raw,day:day),fresh)
 }
 for d in 20261201...20261231 {
@@ -33,7 +41,9 @@ for d in 20261201...20261231 {
         for i in best {
             expect(h.pick(i),"valid pick")
             expect(!h.pick(i),"duplicate")
-            expectEqual(Harvest.load(h.encoded,day:d),h)
+            let saved = try h.encoded()
+            expectEqual(Harvest.load(saved,day:d),h)
+            expectEqual(Harvest.load(saved,day:d+1),Harvest(day:d+1))
         }
         expect(h.won,"match")
         expectEqual(h.sum,b.target)

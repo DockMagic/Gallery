@@ -37,11 +37,13 @@ h.index = 999
 expectEqual(Hanging.restore(h.saved).index,0)
 expectEqual(Hanging.restore("bad").theme,0)
 expectEqual(Hanging.restore(nil).index,0)
+// dm_test runs at the project root. Test the shipped artwork independently of saved HTTP samples.
 for i in 0..<9 {
-    let name = i == 0 ? "snow.jpg":"\(i).jpg"
-    let data = try sample(name)
-    expect(data.count < 2000000,"fits")
-    expect(NSImage(data:data) != nil,"image parses")
+    let path = "Resources/p\(i).jpg"
+    let data = try Data(contentsOf: URL(fileURLWithPath: path))
+    expect(!data.isEmpty && data.count < 2000000,"\(path) has a valid file size")
+    let image = NSImage(data:data)
+    expect(image?.cgImage(forProposedRect:nil,context:nil,hints:nil) != nil,"\(path) decodes")
     expectEqual(URL(string:works[i].url)?.host,"upload.wikimedia.org")
 }
 let canvasSize = CGSize(width:200,height:100)

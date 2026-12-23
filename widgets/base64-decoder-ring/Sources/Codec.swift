@@ -59,12 +59,15 @@ enum Format: String, CaseIterable {
                 let tail = rest[amp...].dropFirst()
                 guard let end = tail.firstIndex(of: ";") else { throw Issue("End each HTML entity with a semicolon.") }
                 let name = String(tail[..<end])
-                if let value = entities[name] { result += value }
-                else {
+                if name.hasPrefix("#") {
                     let hex = name.hasPrefix("#x") || name.hasPrefix("#X")
                     let digits = name.dropFirst(hex ? 2 : 1)
-                    guard name.hasPrefix("#"), digits.first != "+", let n = UInt32(digits, radix: hex ? 16 : 10), n > 0, let u = Unicode.Scalar(n) else { throw Issue("Unknown HTML name or invalid character number.") }
+                    guard digits.first != "+", let n = UInt32(digits, radix: hex ? 16 : 10), n > 0, let u = Unicode.Scalar(n) else { throw Issue("Invalid HTML character number.") }
                     result.unicodeScalars.append(u)
+                } else {
+                    guard let entities else { throw Issue("HTML names are unavailable. Use numeric references instead.") }
+                    guard let value = entities[name] else { throw Issue("Unknown HTML entity name.") }
+                    result += value
                 }
                 rest = tail[end...].dropFirst()
             }

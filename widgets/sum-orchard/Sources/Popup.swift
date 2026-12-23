@@ -7,6 +7,7 @@ struct OrchardPopup: View {
     @ObservedObject var store = OrchardStore.shared
     @Environment(\.accessibilityReduceMotion) var reduced
     @State private var flight = [Int]()
+    @State private var flightDay: Int?
     @State private var phase = 0
     @State private var animation: Task<Void,Never>?
     @State private var hover: Int?
@@ -18,6 +19,7 @@ struct OrchardPopup: View {
     func reset() {
         animation?.cancel()
         flight = []
+        flightDay = nil
         phase = 0
         hover = nil
     }
@@ -25,6 +27,7 @@ struct OrchardPopup: View {
         var h = game
         guard flight.isEmpty, h.pick(i) else { return }
         hover = nil
+        flightDay = h.day
         flight = game.picks + [i]
         let over = h.picks.isEmpty
         store.save(h)
@@ -86,7 +89,8 @@ struct OrchardPopup: View {
     var body: some View {
         let h = game
         let b = h.board
-        let ids = flight.isEmpty ? h.picks : flight
+        // A new day can replace the board before onChange cancels the animation.
+        let ids = flightDay == h.day ? flight : h.picks
         let total = ids.reduce(0) { $0 + b.values[$1] }
         let over = total > b.target
         let done = h.scores.count == 5

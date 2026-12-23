@@ -1,0 +1,11 @@
+{
+ "slug": "exposure-triangle",
+ "name": "Sunny Sixteen",
+ "kind": "widget",
+ "category": "Art & Photo",
+ "complexity": 2,
+ "summary": "Find a starting exposure for film from the speed on the box and the light on your subject.",
+ "style": "engraved chrome camera top plate with leatherette",
+ "animation": "Concentric exposure rings turn and click into alignment.",
+ "permissions": []
+}

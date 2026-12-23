@@ -1,0 +1,11 @@
+{
+ "slug": "iced-gingerbread",
+ "name": "Iced Gingerbread",
+ "kind": "skin",
+ "category": "Festivals & Folklore",
+ "complexity": 2,
+ "summary": "A warm, crackled slab of gingerbread holds dark biscuit plaques edged with white icing and tiny red sugar pearls.",
+ "style": "winter market baking",
+ "animation": "Icing draws around the hovered plaque.",
+ "permissions": []
+}

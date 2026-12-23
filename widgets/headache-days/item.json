@@ -1,0 +1,11 @@
+{
+ "slug": "headache-days",
+ "name": "Headache Days",
+ "kind": "widget",
+ "category": "Health Log",
+ "complexity": 3,
+ "summary": "Keep a storm chart of headache days and painkiller use over the last 30 days.",
+ "style": "meteorological storm chart, hatched clouds on pale chart paper",
+ "animation": "A cloud gathers into the day square and settles.",
+ "permissions": []
+}

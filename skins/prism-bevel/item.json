@@ -1,0 +1,11 @@
+{
+ "slug": "prism-bevel",
+ "name": "Prism Bevel",
+ "kind": "skin",
+ "category": "Glass & Light",
+ "complexity": 3,
+ "summary": "A long slab of cut crystal holds dark glass tiles that catch a rainbow when you point at them.",
+ "style": "cut crystal optics",
+ "animation": "A spectrum band travels once around the bevels.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "false-coin",
+ "name": "False Coin",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 1,
+ "summary": "Find the odd coin and prove whether it’s heavy or light in just three weighings.",
+ "style": "Royal mint assay desk, gold on worn green leather",
+ "animation": "The beam tips with weight and settles slowly.",
+ "permissions": []
+}

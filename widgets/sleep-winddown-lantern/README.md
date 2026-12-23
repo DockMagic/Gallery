@@ -12,7 +12,7 @@ Choose a bedtime and up to five small steps. An optional daily reminder gives yo
 
 ## On the Dock
 
-The countdown updates every minute. The lantern dims during the last hour, and stands alone on the smallest side Dock.
+The countdown updates every minute. On taller tiles it sits below the lantern. The lantern dims during the last hour and stands alone on the smallest side Dock.
 
 ## In the popup
 

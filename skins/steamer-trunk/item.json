@@ -1,0 +1,11 @@
+{
+ "slug": "steamer-trunk",
+ "name": "Steamer Trunk",
+ "kind": "skin",
+ "category": "Maps & Travel",
+ "complexity": 3,
+ "summary": "Deep green waxed canvas, wooden slats and riveted brass give your Dock the look of a vintage ocean-liner trunk.",
+ "style": "rich travel luggage, polished brass, waxed canvas",
+ "animation": "The latch flips and the panel lifts a crack, then clicks shut.",
+ "permissions": []
+}

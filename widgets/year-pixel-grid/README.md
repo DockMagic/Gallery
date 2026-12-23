@@ -16,7 +16,7 @@ See the percentage of whole days completed, rounded down, beside a miniature gri
 
 ## In the popup
 
-Each month has its own row. Hover for a date, then click to choose a star, heart, diamond or flower and add a short note. Changes save as you type. Clear removes both the symbol and note. Click Today to jump back.
+Each month has its own row. Hover for a date, then click to choose a star, heart, diamond or flower and add a short note. Changes save as you type. If saving fails, click Retry. Clear removes both the symbol and note. Click Today to jump back.
 
 ## Motion
 
