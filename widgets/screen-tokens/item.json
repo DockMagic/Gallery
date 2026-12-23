@@ -1,0 +1,13 @@
+{
+ "slug": "screen-tokens",
+ "name": "Screen Tokens",
+ "kind": "widget",
+ "category": "Family & Kids",
+ "complexity": 2,
+ "summary": "Give two children a weekly screen-time allowance and let them earn extra 15-minute blocks for jobs.",
+ "style": "clear arcade coin chutes with chunky tokens",
+ "animation": "Spent tokens fall through the chute and the stack settles.",
+ "permissions": [
+  "notifications"
+ ]
+}

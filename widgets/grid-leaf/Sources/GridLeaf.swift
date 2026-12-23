@@ -11,7 +11,7 @@ struct GridLeaf: DockWidget {
     var refreshInterval:TimeInterval? { 1800 }
     var previewStates:[PreviewState] { [.empty,.loading,.failed] }
     var popupSizing:PopupSizing {
-        let size = CGSize(width:460,height:554)
+        let size = CGSize(width:520,height:622)
         return PopupSizing(preferred:size,min:size,max:size)
     }
     func tile(_ c:TileContext)->some View { Face(c:c) }
@@ -19,8 +19,8 @@ struct GridLeaf: DockWidget {
 }
 func word(_ band:String)->String {
     switch band {
-    case "Very Low": return "Low"
-    case "Very High": return "High"
+    case "Very Low": return "Lowest"
+    case "Very High": return "Peak"
     case "Moderate": return "Mid"
     case "Unknown": return "Open"
     default:return band
@@ -43,7 +43,7 @@ struct Face:View {
             let d = min(w,h)
             let shape = RoundedRectangle(cornerRadius:d*0.24,style:.continuous)
             let leaf = Sprig(band:stale && glyph ? "" : slot?.band ?? "").frame(width:d*(glyph ? 0.82 : row ? 0.65 : 0.44),height:d*(glyph ? 0.82 : row ? 0.65 : 0.44))
-            let title = Text(label).font(.system(size:max(10,min(d*(row ? 0.39 : 0.34),(row ? w-d*0.65-12 : w-11)/(label.count > 3 ? 2.84 : 2.25))),weight:.bold,design:.serif)).foregroundStyle(ink).fixedSize()
+            let title = Text(label).font(.system(size:max(10,min(d*(row ? 0.39 : 0.34),(row ? w-d*0.65-12 : w-11)/(label.count > 5 ? 3.65 : label.count > 3 ? 2.84 : 2.25))),weight:.bold,design:.serif)).foregroundStyle(ink).fixedSize()
             ZStack {
                 shape.fill(c.isPressed ? moss : c.isPopupOpen ? Color(red:0.81,green:0.9,blue:0.71) : paper)
                 if glyph { leaf }

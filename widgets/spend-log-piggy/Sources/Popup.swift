@@ -4,7 +4,6 @@ import DockMagicKit
 struct DailySpendPopup:View {
     let c: PopupContext
     @ObservedObject var ledger = Ledger.shared
-    @Environment(\.accessibilityReduceMotion) var reduce
     @State var editing = false
     @FocusState var focused:Bool
     var b:Book { ledger.face(c.isPreview,c.previewState,c.previewExample) }
@@ -23,9 +22,16 @@ struct DailySpendPopup:View {
         focused = true
     }
     var body:some View {
+        if c.previewState == .loading || (!c.isPreview && !ledger.ready) {
+            RestingPig(failed:!c.isPreview && ledger.failed,size:96)
+        } else {
+            contents
+        }
+    }
+    var contents:some View {
         VStack(spacing:12) {
             HStack {
-                Text(ledger.failed ? "Storage unavailable" : (c.previewState == .loading || (!c.isPreview && !ledger.ready) ? "Loading Daily Spend" : "Daily Spend")).font(roundFont(21,.heavy))
+                Text(ledger.failed ? "Storage unavailable" : "Daily Spend").font(roundFont(21,.heavy))
                 Spacer()
                 if b.allowance > 0 {
                     Button {
@@ -88,22 +94,8 @@ struct DailySpendPopup:View {
             week
         }.font(roundFont(13)).foregroundStyle(ink).buttonStyle(.plain).environment(\.colorScheme,.light)
         .padding(16).frame(maxWidth:.infinity,maxHeight:.infinity).background(paper)
-        .disabled(c.previewState == .loading || !c.isPreview && !ledger.ready)
         .onAppear { if !c.isPreview { ledger.sync(); focused = true } }
         .onReceive(NotificationCenter.default.publisher(for:.NSCalendarDayChanged)) { _ in if !c.isPreview { ledger.sync() } }
-    }
-    var token:some View {
-                ZStack {
-                    Circle().fill(gold.gradient).overlay(Circle().strokeBorder(.yellow,lineWidth:2))
-                    Image(systemName:"star.fill").foregroundStyle(.white).font(.system(size:11))
-                }.frame(width:22,height:22)
-                .keyframeAnimator(initialValue:CGFloat(0),trigger:reduce ? 0 : ledger.pulse) { v,k in
-                    v.scaleEffect(1-k).offset(y:-36+25*k).opacity(Double(1-k))
-                } keyframes: { _ in
-                    CubicKeyframe(1,duration:0.27)
-                    LinearKeyframe(1,duration:0.2)
-                    CubicKeyframe(0,duration:0.26)
-                }
     }
     var detail:String {
         let base = "$" + money(b.allowance) + " daily"
@@ -112,10 +104,7 @@ struct DailySpendPopup:View {
     }
     var hero:some View {
         HStack(spacing:12) {
-            ZStack {
-                Pig(thin:b.left < 0,pulse:ledger.pulse).frame(width:78,height:78).offset(y:11)
-                token
-            }.frame(width:88,height:100)
+            Pig(fullness:b.pigWidth,pulse:ledger.pulse).frame(width:88,height:96)
             VStack(alignment:.leading,spacing:3) {
                 if b.allowance == 0 {
                     Text("Welcome").foregroundStyle(berry)

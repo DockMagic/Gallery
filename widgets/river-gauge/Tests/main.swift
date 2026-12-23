@@ -1,15 +1,54 @@
 import Foundation
 
 let decoder = JSONDecoder()
-let response = try! decoder.decode(Forecast.self,from:sample("river.json"))
+// Open-Meteo search for Basel and flood response at 47.55839, 7.57327.
+// Keep only the fields and dated pairs used by these offline tests.
+let townJSON = """
+{"results":[
+  {"id":2661604,"name":"Basel","latitude":47.55839,"longitude":7.57327,"country":"Switzerland","admin1":"Canton of Basel-City"},
+  {"id":2802529,"name":"Bazel","latitude":51.14741,"longitude":4.30129,"country":"Belgium","admin1":"Flanders"}
+]}
+"""
+let riverJSON = """
+{"daily_units":{"time":"iso8601","river_discharge":"m³/s"},
+ "daily":{
+   "time":["2026-12-13","2026-12-21","2026-12-22","2026-12-23","2026-12-29"],
+   "river_discharge":[1038.92,777.04,804.38,689.24,892.31]
+ }}
+"""
+func forecast(_ json: String) throws -> Forecast {
+    try decoder.decode(Forecast.self, from: Data(json.utf8))
+}
+func places(_ json: String) throws -> [Place] {
+    try decoder.decode(Places.self, from: Data(json.utf8)).results ?? []
+}
+let brokenJSON = #"{"daily":"#
+let emptyJSON = #"{"daily_units":{"river_discharge":"m³/s"},"daily":{"time":[],"river_discharge":[]}}"#
+expect((try? forecast(brokenJSON)) == nil, "reject truncated forecast")
+let emptyForecast = try! forecast(emptyJSON)
+expect((try? emptyForecast.values()) == nil, "reject empty daily series")
+expect((try? forecast("")) == nil, "reject empty body")
+expect((try? places(#"{"results":false}"#)) == nil, "reject malformed search results")
+expectEqual(try! places("{}").count, 0)
+
+let response = try! forecast(riverJSON)
 let values = try! response.values()
-let towns = try! decoder.decode(Places.self,from:sample("town.json")).results!
+let towns = try! places(townJSON)
+expectEqual(towns.count,2)
 expectEqual(towns.first?.name,"Basel")
-expectEqual(values.count,29)
-let date = ISO8601DateFormatter().date(from:response.daily.time[14]+"T23:59:59Z")!
+expectEqual(towns.first?.latitude,47.55839)
+expectEqual(towns.first?.longitude,7.57327)
+expectEqual(towns.last?.country,"Belgium")
+expectEqual(values.count,5)
+expectEqual(values["2026-12-29"],892.31)
+let date = ISO8601DateFormatter().date(from:"2026-12-22T23:59:59Z")!
 var rec = Record(query:"New town",site:towns[0],line:"804.38",readings:values,fetched:date)
 let window = Window(rec,date)
-expectEqual(window.keys,response.daily.time)
+expectEqual(window.keys.count,29)
+expectEqual(window.keys.first,"2026-12-08")
+expectEqual(window.keys.last,"2027-01-05")
+expectEqual(window.keys[14],"2026-12-22")
+expectEqual(window.points.compactMap { $0 }, [1038.92,777.04,804.38,689.24,892.31])
 expectEqual(window.today,804.38)
 expectEqual(window.peak,21)
 expectEqual(window.arrow,"arrow.up")
@@ -64,3 +103,9 @@ let still = WaterLevel(target:0.5,moving:false)
 expect(WaterSettle.change(from:high,to:still,current:rise,at:10.25) == nil,"reduce motion cancels transition")
 expect(WaterSettle.change(from:still,to:low,current:nil,at:15) == nil,"no replay on resume")
 expect(WaterSettle.change(from:high,to:high,current:nil,at:15) == nil,"steady reading")
+
+expectEqual(gaugeY(0), 0.89)
+expect(abs(gaugeY(1) - 0.22) < 0.00001, "full scale below cap")
+expectEqual(gaugeY(window.today! / window.top), gaugeY(window.limit! / window.top))
+expect(gaugeY(0.75) < gaugeY(0.5), "higher discharge appears above the alert mark")
+expectEqual(number(window.top / 2), "519.46")

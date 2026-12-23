@@ -1,0 +1,11 @@
+{
+ "slug": "stamp-perforation",
+ "name": "Stamp Perforation",
+ "kind": "skin",
+ "category": "Paper & Print",
+ "complexity": 3,
+ "summary": "A faintly ruled slate blue album page holds a row of cream postage stamps, one for each Dock tile.",
+ "style": "collector stamp album",
+ "animation": "The stamp lifts, curls and receives a ring postmark.",
+ "permissions": []
+}

@@ -11,7 +11,7 @@ struct ReleaseBell: DockWidget {
     var refreshInterval: TimeInterval? { 3600 }
     var previewStates: [PreviewState] { [.empty,.loading,.failed] }
     var popupSizing: PopupSizing {
-        let size = CGSize(width:408,height:438)
+        let size = CGSize(width:424,height:528)
         return PopupSizing(preferred:size,min:size,max:size)
     }
     func tile(_ c: TileContext) -> some View { BellTile(c:c) }
@@ -26,18 +26,70 @@ struct Marble: View {
         Canvas { g,s in
             let box = CGRect(origin:.zero,size:s)
             g.fill(Path(box),with:.linearGradient(Gradient(colors:[Color(white:0.16),ink,Color(white:0.11),ink]),startPoint:.zero,endPoint:CGPoint(x:s.width,y:s.height)))
-            for i in 0..<12 {
+            let spacing = min(83, s.width * 0.29)
+            let steps = max(24, Int(s.height / 2))
+            for i in 0...Int((s.width+s.height*0.82)/spacing)+1 {
+                let phase = Double(i)*9.32
                 var vein = Path()
-                for j in 0...50 {
-                    let t = Double(j)/50
-                    let a = Double(i)*13
-                    let x = Double(i)/8 - t*0.54 + 0.04*sin(14*t+a) + 0.009*sin(83*t+a)
-                    let p = CGPoint(x:x*s.width,y:t*s.height)
-                    if j == 0 { vein.move(to:p) } else { vein.addLine(to:p) }
+                var branch = Path()
+                for j in 0...steps {
+                    let t = Double(j)/Double(steps)
+                    let y = t*s.height
+                    let u = y/spacing
+                    let ripple = sin(6*u+phase)*0.15 + sin(26*u+phase)*0.045 + sin(121*u+phase)*0.023
+                    let x = spacing*(Double(i)-0.35+ripple) - y*0.82
+                    let point = CGPoint(x:x,y:y)
+                    if j == 0 { vein.move(to:point) } else { vein.addLine(to:point) }
+                    let fork = CGPoint(x:x+spacing*0.21*(1+sin(7*u+phase)),y:y)
+                    if j == 0 { branch.move(to:fork) } else { branch.addLine(to:fork) }
                 }
-                g.stroke(vein,with:.color(.white.opacity(0.07)),lineWidth:0.7)
+                g.stroke(vein,with:.color(.white.opacity(0.065)),lineWidth:spacing*0.13)
+                g.stroke(vein,with:.color(gold.opacity(i.isMultiple(of:2) ? 0.64 : 0.32)),lineWidth:0.9)
+                g.stroke(branch,with:.color(ivory.opacity(0.29)),lineWidth:0.55)
             }
         }
+    }
+}
+
+struct BrassPlate: View {
+    var body: some View {
+        Canvas { g,s in
+            let w = s.width, h = s.height
+            func outline(_ inset: CGFloat) -> Path {
+                let d = min(w,h)*0.11
+                let x = w-inset, y = h-inset
+                var p = Path()
+                p.addLines([CGPoint(x:d+inset,y:inset),CGPoint(x:x-d,y:inset),
+                    CGPoint(x:x,y:d+inset),CGPoint(x:x,y:y-d),
+                    CGPoint(x:x-d,y:y),CGPoint(x:d+inset,y:y),
+                    CGPoint(x:inset,y:y-d),CGPoint(x:inset,y:d+inset)])
+                p.closeSubpath()
+                return p
+            }
+            let bronze = Color(red:0.73,green:0.48,blue:0.2)
+            g.fill(outline(0),with:.linearGradient(Gradient(colors:[bronze,gold,ivory,gold,bronze,gold]),startPoint:.zero,endPoint:CGPoint(x:w,y:h*0.35)))
+            if min(w,h) >= 22 {
+                g.stroke(outline(2),with:.color(ink.opacity(0.68)),lineWidth:0.7)
+            }
+        }
+    }
+}
+
+struct DecoFan: View {
+    var body: some View {
+        Canvas { g,s in
+            g.translateBy(x:s.width/2,y:s.height-2)
+            for i in -5...5 {
+                var ray = g
+                ray.rotate(by:.degrees(Double(i)*13))
+                let length = (s.height-3)*(1-Double(abs(i))*0.061)
+                var blade = Path()
+                blade.addLines([.zero,CGPoint(x:-length*0.084,y:-length*0.93),
+                                CGPoint(x:0,y:-length),CGPoint(x:length*0.084,y:-length*0.93)])
+                blade.closeSubpath()
+                ray.fill(blade,with:.linearGradient(Gradient(colors:[gold.opacity(0.18),gold]),startPoint:.zero,endPoint:CGPoint(x:0,y:-length)))
+            }
+        }.frame(width:56,height:36)
     }
 }
 
@@ -90,7 +142,7 @@ struct BellTile: View {
         let failed = c.isPreview ? c.previewState == .failed : desk.book.projects.contains { $0.error != nil }
         let empty = c.isPreview ? c.previewState == .empty : desk.book.projects.isEmpty
         let label = failed ? "Stale" : busy ? "Loading" : empty ? "Watch" : "Unseen"
-        let large = w >= 94 && h >= 48
+        let large = w >= 94 && h >= 52
         let radius = min(w,h)*0.23
         HStack(spacing:0) {
             Group {
@@ -105,18 +157,19 @@ struct BellTile: View {
             .padding(.leading,tiny ? 2 : 4)
             .padding(.vertical,tiny ? 2 : 4)
             VStack(spacing:0) {
-                Text(String(count)).font(.system(size:min(h*(large ? 0.48 : 0.59),w*(count > 9 ? 0.315 : 0.43)),weight:.bold,design:.serif))
+                Text(String(count)).font(.system(size:min(h*(large ? 0.41 : 0.54),w*(count > 9 ? (large ? 0.33 : 0.285) : (large ? 0.37 : 0.38))),weight:.bold,design:.serif))
                 if large {
-                    Text(label).font(.system(size:11,weight:.medium)).foregroundStyle(gold)
+                    Text(label).font(.system(size:10,weight:.semibold))
                 }
             }
-            .foregroundStyle(ivory)
-            .frame(width:w*(large ? 0.53 : count > 9 ? 0.46 : 0.35))
-            .background(ink)
-            .padding(.trailing,tiny ? 3 : 5)
+            .foregroundStyle(ink).lineLimit(1)
+            .frame(width:w*(large ? 0.56 : count > 9 ? 0.46 : 0.35))
+            .frame(height:h*(large ? 0.84 : 0.76))
+            .background(BrassPlate())
+            .padding(.trailing,tiny ? 3 : large ? 7 : 5)
         }
         .frame(width:w,height:h)
-        .background(Marble().mask(LinearGradient(stops:[.init(color:.white,location:0.24),.init(color:.clear,location:0.42)],startPoint:.leading,endPoint:.trailing)).background(ink))
+        .background(Marble())
         .overlay(ink.opacity(c.isPressed ? 0.45 : 0))
         .clipShape(RoundedRectangle(cornerRadius:radius))
         .overlay(RoundedRectangle(cornerRadius:radius).strokeBorder(c.isPopupOpen ? ivory : gold.opacity(c.isHovered ? 1 : 0.62),lineWidth:c.isPopupOpen ? 2.5 : c.isHovered ? 2 : 1))

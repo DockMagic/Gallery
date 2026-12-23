@@ -69,3 +69,28 @@ expectEqual(pair.total,5400)
 expectEqual(shortMoney(1),"<$1")
 expectEqual(shortMoney(99950000),"$1M")
 expectEqual(shortMoney(842000),"$8.4K")
+
+for width in 95...97 {
+    let size = CGSize(width:width,height:76)
+    expect(!usesHorizontalIce(size:size,side:true),"Side balance keeps full width at \(width) pt")
+}
+expect(usesHorizontalIce(size:CGSize(width:101,height:54),side:false),"Wide bottom tile")
+
+let sample = Ledger.sample
+let event = Melt(id:sample.debts[0].id,rowStart:sample.debts[0].fraction,tileStart:sample.fraction)
+expectEqual(event.progress(at:event.start),0)
+expect(abs(event.progress(at:event.start.addingTimeInterval(0.55))-0.5)<0.001,"halfway through payment")
+expectEqual(event.progress(at:event.start.addingTimeInterval(1.2)),1)
+expectEqual(event.tileStart,842000.0/1490000)
+expectEqual(Ledger().fraction,1)
+let first = MeltFrame(from:0.67,to:0.55,progress:0)
+let mid = MeltFrame(from:0.67,to:0.55,progress:0.5)
+let last = MeltFrame(from:0.67,to:0.55,progress:1)
+expect(first.scale > mid.scale && mid.scale > last.scale,"row shrinks")
+expect(first.tileScale > mid.tileScale && mid.tileScale > last.tileScale,"tile shrinks")
+expect(first.pool < mid.pool && first.pool < last.pool,"pool grows")
+expect(first.scale > 1.2*last.scale,"distinct balance sizes")
+let done = MeltFrame(from:0.4,to:0,progress:1)
+expectEqual(done.scale,0)
+expectEqual(done.tileScale,0)
+expectEqual(done.pool,94)

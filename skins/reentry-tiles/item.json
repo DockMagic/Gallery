@@ -1,0 +1,11 @@
+{
+ "slug": "reentry-tiles",
+ "name": "Heat Shield",
+ "kind": "skin",
+ "category": "Space & Physics",
+ "complexity": 2,
+ "summary": "Turn your Dock into the underside of a spacecraft, with matte black ceramic tiles that glow orange under the pointer.",
+ "style": "matte industrial ceramic, soft char, glowing seams",
+ "animation": "Edges heat up on hover and cool gradually afterwards.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "decay-clock",
+ "name": "Isotope Shelf",
+ "kind": "widget",
+ "category": "Science & Math",
+ "complexity": 3,
+ "summary": "Track the remaining activity of a sample on a yellow-and-black decay meter.",
+ "style": "1950s yellow enamel instrument panel",
+ "animation": "The decay curve draws once, then the now-dot settles onto it.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "laminated-pastry",
+ "name": "Puff Layers",
+ "kind": "skin",
+ "category": "Sweets & Bakery",
+ "complexity": 3,
+ "summary": "Turn your Dock into a strip of golden croissant dough with glossy panels and curling, toasted edges.",
+ "style": "flaky layered bakery detail",
+ "animation": "Layers separate and rise with a few falling flakes.",
+ "permissions": []
+}

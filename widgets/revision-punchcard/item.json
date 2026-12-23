@@ -1,0 +1,11 @@
+{
+ "slug": "revision-punchcard",
+ "name": "Revision Punchcard",
+ "kind": "widget",
+ "category": "Freelance & Business",
+ "complexity": 1,
+ "summary": "Track the revision rounds in each quote and see what extra work adds to the bill.",
+ "style": "coffee-shop style loyalty punch cards in thick coloured card stock",
+ "animation": "The punch presses down and a paper chad drops from the card.",
+ "permissions": []
+}

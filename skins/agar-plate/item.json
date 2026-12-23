@@ -1,0 +1,11 @@
+{
+ "slug": "agar-plate",
+ "name": "Agar Plate",
+ "kind": "skin",
+ "category": "Science & Medicine",
+ "complexity": 4,
+ "summary": "A pale amber Dock holds a row of glass culture dishes where tiny colonies bloom around the rims.",
+ "style": "backlit lab glass, soft organic growth, muted colour",
+ "animation": "Colonies branch around the hovered rim and recede slowly.",
+ "permissions": []
+}

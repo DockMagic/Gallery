@@ -1,0 +1,11 @@
+{
+ "slug": "visa-stamps",
+ "name": "Visa Pages",
+ "kind": "skin",
+ "category": "Maps & Travel",
+ "complexity": 2,
+ "summary": "Turn your Dock into a cream travel document with fine teal waves, stitched margins and worn ink stamps.",
+ "style": "engraved security print and uneven rubber ink",
+ "animation": "The hovered border restamps with a thump and soaks in.",
+ "permissions": []
+}

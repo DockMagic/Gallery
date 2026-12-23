@@ -74,6 +74,41 @@ left.p.x = 5
 left.v.x = -500
 Table.wall(&left,51)
 expect(left.v.x > 0 && left.v.x < 500 && left.p.x == 51,"inelastic wall bounce")
+
+// The wall clamps the free die back into the locked one after each contact.
+// One substep has moved it 15 points down the narrow gap.
+let safe = [Point(150,100), Point(51,125), Point(320,160)]
+var wedge = [
+    DieBody(p:safe[0],yaw:0),
+    DieBody(p:Point(51,110),yaw:0,v:Point(0,-1800)),
+    DieBody(p:Point(330,160),yaw:0,v:Point(1200,0))
+]
+Table.resolve(&wedge,inverse:[0,1,1],radius:51,previous:safe)
+expectEqual(wedge[0].p,safe[0])
+expectEqual(wedge[2].p,Point(330,160))
+expect(wedge[1].p.x >= 51 && simd_distance(wedge[0].p,wedge[1].p) >= 101.9999,
+       "locked die and wall cannot trap a neighbor in overlap")
+
+var old = Game([6,6,8])
+for i in old.dice.indices {
+    old.dice[i].point = [Point(150,100),Point(51,110),Point(330,160)][i]
+    old.dice[i].value = i+1
+    if i < 2 { old.hold(i) }
+}
+old.history = [ThrowRecord(when:date,dice:old.dice)]
+do {
+    var repaired = try Game.restore(old.encoded())
+    expectEqual(repaired.history,old.history)
+    expectEqual(repaired.dice.map(\.value),old.dice.map(\.value))
+    expectEqual(repaired.dice.map(\.held),old.dice.map(\.held))
+    let locks = Array(repaired.dice.prefix(2))
+    expect(simd_distance(locks[0].point,locks[1].point) >= 101.9999,"repair old overlapping locks")
+    let restored = try Game.restore(repaired.encoded())
+    expectEqual(restored,repaired)
+    _ = repaired.roll(Point(-1800,-500))
+    expectEqual(Array(repaired.dice.prefix(2)),locks)
+} catch { expect(false,"restore older tray") }
+
 var one = Game([6])
 for i in 0..<82 { _ = one.roll(.zero,at:date.addingTimeInterval(Double(i))) }
 expectEqual(one.history.count,80)
@@ -89,6 +124,11 @@ for n in 1...15 {
         elapsed = max(elapsed,Date().timeIntervalSince(start))
         expect(tray.dice.allSatisfy { (1...$0.sides).contains($0.value) },"each die in range")
         expect(frames.allSatisfy { $0.allSatisfy { (r...Table.width-r).contains($0.p.x) && (r...Table.height-r).contains($0.p.y) } },"frames stay in bounds")
+        expect(frames.allSatisfy { frame in
+            frame.indices.allSatisfy { i in
+                (0..<i).allSatisfy { j in simd_distance(frame[i].p,frame[j].p) >= 2*r-0.0001 }
+            }
+        },"every frame keeps dice separated for \(n) dice, throw \(t+1)")
         for i in tray.dice.indices {
             for j in 0..<i {
                 worst = max(worst,2*r-simd_distance(tray.dice[i].point,tray.dice[j].point))

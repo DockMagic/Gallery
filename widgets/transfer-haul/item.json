@@ -1,0 +1,13 @@
+{
+ "slug": "transfer-haul",
+ "name": "Transfer Haul",
+ "kind": "widget",
+ "category": "IT & Networks",
+ "complexity": 2,
+ "summary": "Estimate how long a backup will take and see when to start it to meet your deadline.",
+ "style": "mid-century road atlas with a freight truck and mile markers",
+ "animation": "The truck's position on the road advances with the estimated progress of the haul.",
+ "permissions": [
+  "notifications"
+ ]
+}

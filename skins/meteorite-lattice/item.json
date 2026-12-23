@@ -1,0 +1,11 @@
+{
+ "slug": "meteorite-lattice",
+ "name": "Meteorite Lattice",
+ "kind": "skin",
+ "category": "Space & Physics",
+ "complexity": 3,
+ "summary": "Three sets of straight silver plates cross a slab of dark iron framed by a rough, rusty crust.",
+ "style": "photographic metal texture, crisp geometric crystal bands, restrained shine",
+ "animation": "A soft glint travels the bar every so often and the etched lines brighten on hover.",
+ "permissions": []
+}

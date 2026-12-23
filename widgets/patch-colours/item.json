@@ -1,0 +1,11 @@
+{
+ "slug": "patch-colours",
+ "name": "Patch Colours",
+ "kind": "widget",
+ "category": "IT & Networks",
+ "complexity": 1,
+ "summary": "Check the eight RJ45 wire colours at a glance and follow them pin by pin as you crimp.",
+ "style": "macro product drawing of a clear RJ45 plug on a cutting mat",
+ "animation": "The eight wires reorder by sliding into their new pin channels.",
+ "permissions": []
+}

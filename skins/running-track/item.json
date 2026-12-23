@@ -1,0 +1,11 @@
+{
+ "slug": "running-track",
+ "name": "Sprint Lanes",
+ "kind": "skin",
+ "category": "Sport & Play",
+ "complexity": 2,
+ "summary": "Turn your Dock into a finely speckled blue running track with a flash of lime on hover.",
+ "style": "clean stadium graphics",
+ "animation": "A lime streak laps the hovered tile.",
+ "permissions": []
+}

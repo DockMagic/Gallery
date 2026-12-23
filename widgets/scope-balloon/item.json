@@ -1,0 +1,11 @@
+{
+ "slug": "scope-balloon",
+ "name": "Scope Balloon",
+ "kind": "widget",
+ "category": "Freelance & Business",
+ "complexity": 2,
+ "summary": "See how much unpaid work is eating into your hourly rate.",
+ "style": "vintage aeronaut engraving with striped balloon and sandbags",
+ "animation": "The balloon inflates to its new size and sags by the added weight.",
+ "permissions": []
+}

@@ -158,8 +158,8 @@ struct Poster:View {
     func controls(_ date:Date,uv:Double?)->some View {
         let skin=preview ? 2:m.state.skin
         let estimate=Exposure(skin:skin,uv:uv)
-        let state=preview ? ShieldState(skin:skin,applied:date.addingTimeInterval(-300)) : m.state
-        let left=state.remaining(date,uv:uv)
+        let applied = c.previewExample == "Before application" ? nil : date.addingTimeInterval(-300)
+        let state=preview ? ShieldState(skin:skin,applied:applied) : m.state
         let burnText = skin == nil ? "Pick a type" : uv == 0 ? "UV zero" : estimate.label
         return VStack(alignment:.leading,spacing:8){
             HStack {
@@ -182,7 +182,7 @@ struct Poster:View {
                 Text(burnText).bold().foregroundStyle(sea)
             }
             HStack {
-                Text(left.map{$0==0 ? "Reapply now":"Reapply in ~\($0) min"} ?? "Reapply in ~\(estimate.interval) min").font(.system(size:16,weight:.bold))
+                Text(state.reminder(date, uv: uv)).font(.system(size:16,weight:.bold))
                 Spacer()
                 Button("Applied now"){m.state.applied = .now}.font(.system(size:12,weight:.bold)).padding(9).foregroundStyle(paper).background(navy,in:Capsule())
             }

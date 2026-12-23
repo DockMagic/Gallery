@@ -1,0 +1,11 @@
+{
+ "slug": "penny-rounds",
+ "name": "Penny Rounds",
+ "kind": "skin",
+ "category": "Ceramics & Tile",
+ "complexity": 3,
+ "summary": "A vintage bathroom floor for your Dock, with soft mint rings in a field of white porcelain and a flash of coral under the pointer.",
+ "style": "vintage mosaic floor",
+ "animation": "Border discs flip in a travelling wave.",
+ "permissions": []
+}

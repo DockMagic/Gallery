@@ -1,0 +1,11 @@
+{
+ "slug": "old-style-dates",
+ "name": "Lost Days",
+ "kind": "widget",
+ "category": "History & Culture",
+ "complexity": 2,
+ "summary": "Read a Julian or Gregorian date alongside its weekday and its equivalent in the other calendar.",
+ "style": "black-and-red letterpress almanac",
+ "animation": "Skipped days fall out of the month grid and the rest close up.",
+ "permissions": []
+}

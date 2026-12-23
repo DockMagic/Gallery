@@ -51,7 +51,9 @@ struct SkyBook: Codable, Equatable {
         if days.contains(day) { days.removeAll { $0 == day } }
         else { days.insert(day, at: 0) }
     }
-    var encoded: String { String(decoding: try! JSONEncoder().encode(self), as: UTF8.self) }
+    func encoded(using encoder: JSONEncoder = JSONEncoder()) throws -> String {
+        String(decoding: try encoder.encode(self), as: UTF8.self)
+    }
     static func read(_ raw: String?) -> SkyBook? {
         guard let raw else { return SkyBook() }
         guard let book = try? JSONDecoder().decode(Self.self, from: Data(raw.utf8)),

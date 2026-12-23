@@ -3,8 +3,7 @@ import SwiftUI
 
 extension View {
     func pane() -> some View {
-        self.padding(12).background(.white.opacity(0.075),in:RoundedRectangle(cornerRadius:14))
-            .overlay(RoundedRectangle(cornerRadius:14).strokeBorder(.white.opacity(0.14)))
+        self.padding(12).background(Frosted())
     }
 }
 struct Panel: View {
@@ -55,19 +54,29 @@ struct Panel: View {
                     Text("\(b.melted)% melted").fontWeight(.semibold).foregroundStyle(frost)
                     action("Add debt"){adding = true}
                 }
-                ScrollView {
+                ScrollViewReader { reader in
+                    ScrollView {
                     LazyVStack(spacing:7) {
-                        ForEach(Array(b.debts.enumerated()),id:\.element.id) { i,d in row(d,i) }
+                        ForEach(Array(b.debts.enumerated()),id:\.element.id) { i,d in row(d,i).id(d.id) }
                     }.padding(.trailing,6)
+                    }
+                    .onAppear {
+                        if let id = store.melt?.id { reader.scrollTo(id,anchor:.center) }
+                    }
                 }
                 if b.total > 0 {
                     TimelineView(.periodic(from:.now,by:60)) { context in comparison(context.date) }
                 } else {
-                    Text("All paid off. Every block has melted.").font(.headline).frame(maxWidth:.infinity).pane()
+                    VStack(spacing:6) {
+                        Image(systemName:"sparkles").font(.system(size:26)).foregroundStyle(frost)
+                        Text("You’re debt free!").font(.system(size:28,weight:.bold,design:.rounded))
+                        Text("Every last block has melted.").foregroundStyle(frost)
+                        Pool().frame(height:64)
+                    }.frame(maxWidth:.infinity).pane()
                 }
             }
         }.font(.system(size:13)).foregroundStyle(.white).monospacedDigit()
-        .padding(18).frame(maxWidth:.infinity,maxHeight:.infinity).background(glass)
+        .padding(18).frame(maxWidth:.infinity,maxHeight:.infinity).background(Frosted(radius:0,base:true))
         .task { if !c.isPreview { await store.load() } }
     }
     func row(_ d:Debt,_ i:Int) -> some View {
@@ -78,7 +87,10 @@ struct Panel: View {
                 Button("Cancel"){removing = nil}
                 Button("Remove"){store.book.debts.removeAll{$0.id == d.id}; removing = nil}
             } else {
-                DMAnimation(c,fps:10){ time in Ice(fill:d.fraction,time:time+Double(i)*1.43) }.frame(width:56,height:56)
+                let event = !c.isPreview && store.melt?.id == d.id ? store.melt : nil
+                DMAnimation(c,fps:event == nil ? 10 : 24){ time in
+                    Ice(fill:d.fraction,time:time+Double(i)*1.43,event:event)
+                }.frame(width:64,height:64)
                 VStack(alignment:.leading,spacing:5) {
                     HStack {
                         Text(d.name).fontWeight(.semibold).lineLimit(1).help(d.name)
@@ -95,7 +107,7 @@ struct Panel: View {
                     Button("Remove debt"){removing = d.id}
                 } label: { Image(systemName:"ellipsis.circle") }.menuStyle(.borderlessButton).frame(width:32)
             }
-        }.padding(.horizontal,10).frame(height:68).background(.white.opacity(0.085),in:RoundedRectangle(cornerRadius:12))
+        }.padding(.horizontal,10).frame(height:68).background(Frosted(radius:12))
     }
     func comparison(_ now:Date) -> some View {
         let low = b.estimate(high:false), high = b.estimate(high:true)
@@ -125,7 +137,7 @@ struct Panel: View {
                 if let other { Text(dollars(max(0,other.cost-p.cost))+" saved").foregroundStyle(frost) }
                 else { Text("Savings unavailable") }
             } else { Text("No payoff within 100 years. Try more per month.") }
-        }.frame(maxWidth:.infinity,alignment:.leading).padding(9).background(ocean.opacity(0.55),in:RoundedRectangle(cornerRadius:9))
+        }.frame(maxWidth:.infinity,alignment:.leading).padding(9).background(Frosted(radius:9))
     }
     var editor: some View {
         VStack(spacing:13) {
@@ -170,7 +182,7 @@ struct Panel: View {
             HStack {
                 Button("Cancel"){store.book.closePayment(); error = ""}
                 action("Record payment"){
-                    if !store.book.pay() { error = "Principal must be above zero and within the balance." }
+                    if !store.recordPayment() { error = "Principal must be above zero and within the balance." }
                 }
             }
             Spacer()

@@ -1,0 +1,11 @@
+{
+ "slug": "trail-time",
+ "name": "Trail Time",
+ "kind": "widget",
+ "category": "Fitness & Sport",
+ "complexity": 2,
+ "summary": "Plan a hike and see when to turn back to leave daylight in reserve.",
+ "style": "hand-drawn contour map and elevation profile",
+ "animation": "A dotted route traces leg by leg and a flag plants at the end.",
+ "permissions": []
+}

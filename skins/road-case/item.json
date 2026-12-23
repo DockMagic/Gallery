@@ -1,0 +1,11 @@
+{
+ "slug": "road-case",
+ "name": "Road Case",
+ "kind": "skin",
+ "category": "Stage & Music",
+ "complexity": 2,
+ "summary": "Turn your Dock into a row of touring flight cases with bright aluminium rails and worn strips of white gaffer tape.",
+ "style": "backstage hardware, rugged",
+ "animation": "The lid cracks open with light from inside.",
+ "permissions": []
+}

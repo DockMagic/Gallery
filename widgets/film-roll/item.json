@@ -1,0 +1,13 @@
+{
+ "slug": "film-roll",
+ "name": "Roll Notes",
+ "kind": "widget",
+ "category": "Art & Photo",
+ "complexity": 2,
+ "summary": "Keep a frame-by-frame film diary so you can match your scans to the settings you used.",
+ "style": "contact sheet with grease pencil and film canisters",
+ "animation": "The film strip advances one frame with sprocket holes passing.",
+ "permissions": [
+  "files.save"
+ ]
+}

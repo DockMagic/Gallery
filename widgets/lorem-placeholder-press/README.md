@@ -12,7 +12,7 @@ Generate 1–20 paragraphs, sentences, headlines, names, emails or addresses in 
 
 ## On the Dock
 
-Tap the paper label to copy a fresh batch with your last settings. Click the scissors to open the board. At the smallest size, the whole tile opens the board. Narrow side tiles use shorter labels like Text for paragraphs and Lines for sentences.
+The taped strip stays blank while settings load. Tap the paper label to copy a fresh batch with your last settings. Click the scissors to open the board. At the smallest size, the whole tile opens the board. Narrow side tiles use shorter labels like Text for paragraphs and Lines for sentences.
 
 ## In the popup
 
@@ -20,11 +20,11 @@ Pick a kind and flavour, then adjust the quantity with minus and plus. Scroll th
 
 ## Motion
 
-New strips drop into place one after another. Reduce Motion skips the drop. The board rests between changes.
+When you make or copy a batch, scissors snip across the top strip on the tile and in the popup. The strips then drop into place. Reduce Motion skips the sequence. The board rests between changes.
 
 ## Data and permissions
 
-No extra permissions. Everything is generated locally. The widget remembers your settings and batch seed, and writes to the clipboard only when you copy. Email addresses end in .invalid.
+No extra permissions. Everything is generated locally. The widget remembers your settings and batch seed, and writes to the clipboard only when you copy. Invented names have matching .invalid emails. Streets are in Mockville, Nowhereland.
 
 ## Make it yours
 

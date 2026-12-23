@@ -1,0 +1,13 @@
+{
+ "slug": "sprout-test",
+ "name": "Sprout Test",
+ "kind": "widget",
+ "category": "Gardening",
+ "complexity": 1,
+ "summary": "Check how well old seeds sprout before giving them space in the garden.",
+ "style": "damp paper towel on a sunny windowsill",
+ "animation": "Counted seeds unfurl a tiny root and stop.",
+ "permissions": [
+  "notifications"
+ ]
+}

@@ -19,6 +19,8 @@ struct Hydrograph:View {
                 VStack(alignment:.trailing) {
                     Text(number(w.top))
                     Spacer()
+                    Text(number(w.top/2))
+                    Spacer()
                     Text("0")
                 }.font(.system(size:11,design:.monospaced)).padding(.vertical,4)
                 GeometryReader { geo in
@@ -64,16 +66,35 @@ struct Hydrograph:View {
                     } else {hover = nil}
                 }
             }
+                if let limit = w.limit {
+                    GeometryReader { geo in
+                        Text("ALERT").font(.system(size:10,weight:.bold,design:.monospaced))
+                            .foregroundStyle(.white).frame(width:40,height:16).background(rust)
+                            .offset(y:1+(geo.size.height-20)*(1-limit/w.top))
+                    }.frame(width:40)
+                }
             }
             ZStack {
                 HStack { Text(stamp(w.keys[0])); Spacer(); Text(stamp(w.keys[28])) }
                 Text("Today · UTC").bold()
             }.font(.system(size:12,design:.monospaced))
-        }.padding(12).foregroundStyle(ink).background(Color(red:0.96,green:0.97,blue:0.91),in:RoundedRectangle(cornerRadius:10))
+        }.padding(12).foregroundStyle(ink).background(.white.opacity(0.55)).overlay(Rectangle().stroke(moss.opacity(0.5)))
+    }
+}
+
+struct SheetButton: ButtonStyle {
+    @Environment(\.isEnabled) var enabled
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.system(size:12,weight:.semibold))
+            .padding(.horizontal,10).frame(height:26)
+            .foregroundStyle(paper).background(configuration.isPressed ? ink:moss)
+            .opacity(enabled ? 1:0.55)
     }
 }
 
 struct Panel:View {
+    @State private var changing = false
+    private var rule: some View { Rectangle().fill(moss.opacity(0.55)).frame(height:1) }
     let c:PopupContext
     @ObservedObject var model = Station.shared
     var body:some View {
@@ -86,47 +107,72 @@ struct Panel:View {
             let age = minutes < 60 ? "\(minutes) min ago":"\(minutes/60) h ago"
             VStack(alignment:.leading,spacing:11) {
                 HStack {
-                    Image(systemName:"water.waves").foregroundStyle(lime)
-                    Text("River Gauge").font(.system(size:18,weight:.bold))
+                    Canvas { g,size in
+                        drawGauge(&g,size,0.4,nil,false,0)
+                    }.frame(width:29,height:29).background(moss)
+                    .overlay(Rectangle().stroke(ink))
+                    Text("River Gauge").font(.system(size:21,weight:.bold,design:.serif))
                     Spacer()
                     Text(busy ? "Loading…" : r.fetched == nil ? "" : (failed || minutes > 360 ? "Stale · ":"Updated ") + age)
-                        .foregroundStyle(lime)
+                        .foregroundStyle(moss)
                     if r.site != nil {
                         Button {Task {await model.refresh()}} label:{Image(systemName:"arrow.clockwise").frame(width:22,height:22)}
                             .buttonStyle(.plain).help("Refresh discharge").disabled(busy)
                     }
                 }
+                rule
+                if r.site == nil || changing || !model.matches.isEmpty || !model.message.isEmpty {
                 HStack {
                     TextField("Town or city",text:Binding(get:{model.record.query},set:{
                         model.record.query = String($0.prefix(90)); model.matches = []; model.message = ""
-                    })).onSubmit {Task {await model.search()}}
+                    })).padding(6).background(.white.opacity(0.7)).overlay(Rectangle().stroke(moss.opacity(0.55))).onSubmit {Task {await model.search()}}
                     Button("Search") {Task {await model.search()}}
                         .disabled(model.record.query.trimmingCharacters(in:.whitespacesAndNewlines).count<2)
+                    if r.site != nil {
+                        Button("Cancel") {
+                            changing = false
+                            model.matches = []
+                            model.message = ""
+                            model.record.query = ""
+                        }
+                    }
                 }.disabled(busy || (!model.ready && !c.isPreview)).controlSize(.large)
+                } else if let site = r.site {
+                    HStack {
+                        Image(systemName:"mappin.and.ellipse").foregroundStyle(moss)
+                        Text(site.title).lineLimit(1).font(.system(size:14,weight:.bold)).help(site.title)
+                        Spacer()
+                        Button("Change place") { changing = true }.disabled(busy)
+                    }
+                }
                 if !model.matches.isEmpty || !model.message.isEmpty {
-                    Text(model.message.isEmpty ? "Choose a place · Changing places clears the alert line." : model.message).foregroundStyle(lime)
+                    Text(model.message.isEmpty ? "Choose a place · Changing places clears the alert line." : model.message).foregroundStyle(moss)
                     ForEach(model.matches) { place in
                         Button {
-                            model.record.select(place); model.failed = false; model.matches = []
+                            changing = false; model.record.select(place); model.failed = false; model.matches = []
                             Task {await model.refresh()}
                         } label:{
                             HStack {Image(systemName:"mappin"); Text(place.title).lineLimit(1); Spacer(); Image(systemName:"chevron.right")}
-                                .padding(10).background(.white.opacity(0.08),in:RoundedRectangle(cornerRadius:7))
+                                .padding(10).background(moss.opacity(0.1),in:RoundedRectangle(cornerRadius:7))
                         }.buttonStyle(.plain).disabled(busy)
                     }
                     Button("Dismiss") {model.matches = []; model.message = ""}
                     Spacer()
-                } else if let site = r.site, w.today != nil {
+                } else if w.today != nil {
                     VStack(alignment:.leading,spacing:4) {
-                        Text(site.title).lineLimit(1).font(.system(size:14,weight:.semibold)).foregroundStyle(lime)
+                        HStack {
+                            Text("TODAY").tracking(1.5)
+                            rule
+                            Text("OUTLOOK").tracking(1.5)
+                        }.font(.system(size:10,weight:.bold,design:.monospaced)).foregroundStyle(moss)
                         HStack(alignment:.center) {
-                            Image(systemName:w.arrow).font(.title2.bold()).foregroundStyle(lime)
+                            Image(systemName:w.arrow).font(.title2.bold()).foregroundStyle(moss)
                             Text(number(w.today)).font(.system(size:29,weight:.bold,design:.rounded)).minimumScaleFactor(0.65).lineLimit(1)
                             Text("m³/s")
                             Spacer()
                             if let i = w.peak {
                                 VStack(alignment:.trailing,spacing:2) {
-                                    Text("●  Forecast peak · "+stamp(w.keys[i])).foregroundStyle(Color(red:1,green:0.73,blue:0.53))
+                                    Text("●  Forecast peak · "+stamp(w.keys[i])).foregroundStyle(rust)
                                     Text(number(w.points[i])+" m³/s").bold()
                                 }
                             } else {Text("No forecast")}
@@ -134,30 +180,32 @@ struct Panel:View {
                     }
                     Hydrograph(w:w)
                     HStack {
-                        Text(w.warning ? "⚠ Alert" : "Alert line").bold().foregroundStyle(w.warning ? Color.orange:lime)
+                        Text(w.warning ? "⚠ Alert" : "Alert line").bold().foregroundStyle(w.warning ? rust:moss)
                         TextField("Off",text:Binding(get:{c.isPreview ? r.line:model.record.line},set:{model.record.line = String($0.prefix(24))}))
-                            .frame(width:108).controlSize(.large)
+                            .font(.system(size:14,weight:.bold,design:.monospaced)).padding(5).frame(width:116).background(.white.opacity(0.7)).overlay(Rectangle().stroke(rust))
                         Text("m³/s")
                         Spacer()
                         Button("Clear") {model.record.line = ""}.disabled(r.line.isEmpty)
                     }
                     Text(!r.line.isEmpty && w.limit == nil ? "Use a positive number like 1250.50 (up to 8 whole digits)." : w.warning ? "Today’s flow meets or exceeds your line." : "The tile warns when today’s flow reaches your line.")
-                        .foregroundStyle(lime)
+                        .foregroundStyle(moss)
                 } else {
                     Spacer()
                     VStack(spacing:12) {
-                        Image(systemName:failed ? "wifi.exclamationmark":"water.waves").font(.system(size:44)).foregroundStyle(lime)
+                        Image(systemName:failed ? "wifi.exclamationmark":"water.waves").font(.system(size:44)).foregroundStyle(moss)
                         Text(r.site?.title ?? "Find your river").font(.title2.bold())
                         Text(r.site == nil ? "Search for a town near the river, then choose a match to see four weeks of daily flow." : failed ? "Flow unavailable. Retry or search for a nearby town." : "Fetching daily river flow…")
                             .frame(maxWidth:280).multilineTextAlignment(.center)
                     }.frame(maxWidth:.infinity)
                     Spacer()
                 }
-                if model.saveFailed {Text("Settings could not be saved.").foregroundStyle(.orange)}
+                if model.saveFailed {Text("Settings could not be saved.").foregroundStyle(rust)}
+                rule
                 Text("Modelled daily flow near the place, not measured depth or an official warning. Check local flood alerts.")
-                    .foregroundStyle(.white.opacity(0.8)).fixedSize(horizontal:false,vertical:true)
+                    .foregroundStyle(ink.opacity(0.82)).fixedSize(horizontal:false,vertical:true)
             }.padding(16).frame(maxWidth:.infinity,maxHeight:.infinity)
-                .font(.system(size:12,weight:.medium)).monospacedDigit().foregroundStyle(.white).background(ink).preferredColorScheme(.dark)
+                .font(.system(size:12,weight:.medium)).monospacedDigit().foregroundStyle(ink).background(paper).preferredColorScheme(.light)
+                .buttonStyle(SheetButton()).textFieldStyle(.plain).tint(moss)
         }.task {if !c.isPreview {await model.start()}}
     }
 }

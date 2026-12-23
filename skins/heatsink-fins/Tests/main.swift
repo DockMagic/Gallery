@@ -1,0 +1,8 @@
+expectEqual(Heat.turn(0), 0)
+expectEqual(Heat.turn(1), Double.pi/2)
+expect(Heat.level(0.75,0) > Heat.level(0.75,0.8), "centre heats first")
+expect(Heat.level(1.83,0.6) > 0.99, "preview reaches magenta")
+expect(Heat.level(1.83,1.0) > 0.2, "violet beyond plate")
+expectEqual(Heat.level(2,1.4), 0)
+expect(Heat.level(4.4,0) < Heat.level(2,0), "heat subsides")
+expectEqual(1-Heat.ease(1.6/1.55),0)

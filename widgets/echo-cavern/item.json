@@ -1,0 +1,11 @@
+{
+ "slug": "echo-cavern",
+ "name": "Echo Cavern",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 4,
+ "summary": "Fly a bat through a pitch-black maze, using brief echoes to find the way out.",
+ "style": "Sonar contour lines in ice white on black",
+ "animation": "A ring expands from the bat, outlining walls that slowly fade.",
+ "permissions": []
+}

@@ -12,7 +12,7 @@ Checks schedules every six hours and groups each day's premieres and new episode
 
 ## On the Dock
 
-The curved screen shows days remaining until the earliest listed air date. Amber numbers mean a schedule check failed.
+The curved glass screen counts down to the earliest listed air date. Wider tiles show the title beneath the count, shortened to fit. Amber numbers mean a schedule check failed.
 
 ## In the popup
 
@@ -20,7 +20,7 @@ Search by title and choose Add. Your shows appear soonest first, with season, ep
 
 ## Motion
 
-Changing channels gives the screen a brief flicker of static. It rests between changes and respects Reduce Motion.
+When you switch shows, both screens collapse to a bright line and bloom back through a flicker of static. They rest between changes and skip the effect with Reduce Motion on.
 
 ## Data and permissions
 

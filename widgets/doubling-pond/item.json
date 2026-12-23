@@ -1,0 +1,11 @@
+{
+ "slug": "doubling-pond",
+ "name": "Doubling Pond",
+ "kind": "widget",
+ "category": "Money",
+ "complexity": 1,
+ "summary": "Turn a yearly rate into a pond of lily pads to see how long money takes to double or buying power takes to halve.",
+ "style": "top-down pond with lily pads and rings in soft greens",
+ "animation": "New lily pads unfold in doubling waves and then rest.",
+ "permissions": []
+}

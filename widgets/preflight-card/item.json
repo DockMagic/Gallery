@@ -1,0 +1,11 @@
+{
+ "slug": "preflight-card",
+ "name": "Preflight Card",
+ "kind": "widget",
+ "category": "Software Dev",
+ "complexity": 3,
+ "summary": "Keep a reusable release checklist for each project and see at a glance whether you’re ready to ship.",
+ "style": "laminated cockpit checklist card with grease-pencil ticks",
+ "animation": "Each tick is drawn as a pencil stroke and the Go lamp lights when the last required one lands.",
+ "permissions": []
+}

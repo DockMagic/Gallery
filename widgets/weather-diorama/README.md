@@ -16,7 +16,9 @@ See the island and temperature in Celsius. The smallest side tiles give the numb
 
 ## In the popup
 
-Turn the island with the two arrows. Drag along the next seven days, tap a date to jump ahead or choose **Now** to come back. See how it feels outside, the wind speed, humidity and chance of precipitation. Use **Change town** to travel.
+Use the arrows to turn the island through four views. Drag across the next seven days or tap a date to jump ahead. **Now** takes you back to the current weather. If the forecast is marked **Saved**, use **Start** to return to its first reading.
+
+Check the feels-like temperature, wind speed, humidity and chance of precipitation. Choose **Change town** to travel.
 
 ## Motion
 

@@ -100,7 +100,7 @@ struct Game: Codable, Equatable {
 
     static func restore(_ raw: String?) throws -> Game {
         guard let raw else { return Game() }
-        let g = try JSONDecoder().decode(Game.self, from: Data(raw.utf8))
+        var g = try JSONDecoder().decode(Game.self, from: Data(raw.utf8))
         func valid(_ dice: [Die], rolled: Bool) -> Bool {
             guard dice.count <= limit, !rolled || !dice.isEmpty else { return false }
             let r = Table.radius(dice.count)
@@ -115,6 +115,7 @@ struct Game: Codable, Equatable {
               g.sets.count <= setLimit, g.draft.count <= 28,
               g.sets.allSatisfy({ !$0.name.isEmpty && $0.name.count <= 28 && (1...limit).contains($0.sides.count) && $0.sides.allSatisfy(kinds.contains) })
         else { throw CocoaError(.coderReadCorrupt) }
+        Table.repairLayout(&g.dice)
         return g
     }
 

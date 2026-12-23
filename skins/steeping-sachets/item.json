@@ -1,0 +1,11 @@
+{
+ "slug": "steeping-sachets",
+ "name": "Steeping Sachets",
+ "kind": "skin",
+ "category": "Drinks & Kitchen",
+ "complexity": 3,
+ "summary": "A row of pale gauze tea bags steeps to amber on a torn kraft paper wrapper.",
+ "style": "quiet paper and gauze, natural tones",
+ "animation": "Amber tea clouds drift through the hovered bag.",
+ "permissions": []
+}

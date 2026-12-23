@@ -1,0 +1,11 @@
+{
+ "slug": "cubist-facets",
+ "name": "Cubist Facets",
+ "kind": "skin",
+ "category": "Art Movements",
+ "complexity": 3,
+ "summary": "Overlapping planes of sand, umber and slate grey turn your Dock into a small Cubist painting.",
+ "style": "muted analytic cubism, strong edges, flat centres",
+ "animation": "Facet shading rotates slowly from one plane to the next.",
+ "permissions": []
+}

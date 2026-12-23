@@ -61,21 +61,11 @@ struct Sketch: View {
             wood(P(x:49,y:104),P(x:54,y:129),4,true)
             wood(P(x:17,y:67),P(x:21,y:103),5,true)
             wood(P(x:19,y:104),P(x:55,y:104),6)
-            let phase = time*Double.pi/2
-            let u = (1-cos(phase))/2
-            let rise = lift < 0 ? 0 : min(1,lift/0.6)
-            let f = self.f * (1-rise*rise*(3-2*rise))
-            let reach = lift >= 0 ? pow(sin(.pi*min(1,max(0,lift-0.45)/1.95)),2) : move == 0 ? u : 0
-            let bend = f*0.49 - reach*0.1 - (move == 3 ? u*0.13 : 0)
-            func joint(_ p:P,_ length:Double,_ angle:Double)->P {
-                P(x:p.x+length*sin(angle),y:p.y-length*cos(angle))
-            }
-            let hip = P(x:39,y:94)
-            let waist = joint(hip,17,bend*0.55)
-            let shoulder = joint(waist,24,bend*1.35)
-            let neck = joint(shoulder,11,bend*1.9)
-            let tilt = bend*2.1 + (move == 2 ? u*0.8 : 0)
-            let head = joint(neck,12,tilt)
+            let pose = PosturePose(fraction:f,lift:lift,move:move,time:time)
+            let hip = pose.hip, waist = pose.waist, shoulder = pose.shoulder
+            let neck = pose.neck, head = pose.head, tilt = pose.tilt
+            let u = pose.u
+            let joint = PosturePose.joint
             for far in [true,false] {
                 let knee = P(x:far ? 74 : 69,y:far ? 92 : 94)
                 let kick = move == 4 && (far == (time.truncatingRemainder(dividingBy:8)<4)) ? u : 0
@@ -85,11 +75,7 @@ struct Sketch: View {
                 pin(knee,4)
             }
             func arm(_ far:Bool) {
-                var a = P(x:shoulder.x+(far ? 5 : -3),y:shoulder.y)
-                if move == 1 { a.x += sin(phase)*5; a.y -= u*7 }
-                let back = move == 3 ? u : 0
-                let elbow = joint(a,22,2.90+f*0.42+back*0.65-reach*(far ? 2.43 : 3.23))
-                let hand = joint(elbow,24,1.55+back*1.95-reach*(far ? 1.34 : 1.66))
+                let (a,elbow,hand) = pose.arm(far)
                 wood(a,elbow,7,far); wood(elbow,hand,6,far)
                 pin(a,5); pin(elbow,3.6)
                 oval(hand,4.3,4.3,ink); oval(hand,3.1,3.1,gold)
@@ -105,14 +91,70 @@ struct Sketch: View {
             wood(hip,waist,13); pin(hip,6)
             wood(waist,shoulder,17); pin(waist,5)
             wood(shoulder,neck,7)
+            if pose.reach > 0 || move == 1 { arm(false) }
             wood(joint(head,-3,tilt),joint(head,3,tilt),big ? 19 : 22)
-            arm(false)
-            if f >= 1 {
+            if pose.reach == 0 && move != 1 { arm(false) }
+            if pose.f >= 1 {
                 for i in -1...1 {
                     let a = Double(i)*0.59
                     line(joint(head,21,a),joint(head,29,a),3.5,rust)
                 }
             }
         }
+    }
+}
+
+struct PosturePose {
+    typealias P = CGPoint
+    let move:Int
+    let phase, u, f, reach, tilt:Double
+    let hip, waist, shoulder, neck, head:P
+
+    static func joint(_ p:P,_ length:Double,_ angle:Double)->P {
+        P(x:p.x+length*sin(angle),y:p.y-length*cos(angle))
+    }
+
+    init(fraction:Double, lift:Double = -1, move:Int = -1, time:Double = 0) {
+        self.move = move
+        let phase = time*Double.pi/2
+        let u = (1-cos(phase))/2
+        let rise = lift < 0 ? 0 : min(1,lift/0.6)
+        let f = fraction * (1-rise*rise*(3-2*rise))
+        let reach = lift >= 0 ? pow(sin(.pi*min(1,max(0,lift-0.45)/1.95)),2) : move == 0 ? u : 0
+        let curve = f + 0.58*f*(1-f)
+        let bend = curve*0.52 - reach*0.045 - (move == 3 ? u*0.13 : 0)
+        let joint = Self.joint
+        let hip = P(x:39,y:94)
+        let waist = joint(hip,17,bend*0.55)
+        var shoulder = joint(waist,24,bend*1.35)
+        if move == 1 {
+            shoulder.x += 4*sin(phase)
+            shoulder.y -= 4*u
+        }
+        let nod = move == 2 ? u : 0
+        let neck = joint(shoulder,11,bend*2.15 + nod*0.68)
+        let tilt = bend*2.8 + nod*1.38
+        let head = joint(neck,12,tilt)
+        self.phase = phase
+        self.u = u
+        self.f = f
+        self.reach = reach
+        self.hip = hip
+        self.waist = waist
+        self.shoulder = shoulder
+        self.neck = neck
+        self.tilt = tilt
+        self.head = head
+    }
+
+    func arm(_ far:Bool) -> (P,P,P) {
+        let joint = Self.joint
+        var a = P(x:shoulder.x+(far ? 5 : -3),y:shoulder.y)
+        let roll = move == 1 ? sin(phase) : 0
+        a.x += 2*roll
+        let back = move == 3 ? u : 0
+        let elbow = joint(a,22,2.90-0.48*roll+f*0.42+back*0.65-reach*(far ? 2.04 : 3.78))
+        let hand = joint(elbow,24,1.55-0.55*(move == 1 ? u : 0)+back*1.95-reach*(far ? 1.43 : 1.69))
+        return (a,elbow,hand)
     }
 }

@@ -12,11 +12,11 @@ Watch up to 30 projects. The first check quietly records the current version. Ho
 
 ## On the Dock
 
-The number counts projects with an unseen latest release. Larger tiles also show when a check is in progress or data is stale.
+The brass plate on black marble counts projects with an unseen latest release. Larger tiles also show when a check is in progress or data is stale.
 
 ## In the popup
 
-Enter owner/repository and choose Watch. Browse version tags, dates and the opening lines of notes. Click a version or its notes to open the release page and mark it seen. Use the × to stop watching.
+Enter owner/repository and choose Watch. Browse version tags, dates and the opening lines of notes. Click a version or its notes to open the release page and mark it seen. Choose Mark seen to clear a badge without opening a browser, or Mark all seen to clear several at once. Use the × to stop watching.
 
 ## Motion
 

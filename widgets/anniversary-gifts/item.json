@@ -1,0 +1,13 @@
+{
+ "slug": "anniversary-gifts",
+ "name": "Anniversary Theme",
+ "kind": "widget",
+ "category": "Events & People",
+ "complexity": 1,
+ "summary": "See how soon the next wedding anniversary arrives and keep a gift idea ready for each couple.",
+ "style": "jeweller's sample tray of material swatches",
+ "animation": "The nearest swatch lifts and a glint passes once.",
+ "permissions": [
+  "notifications"
+ ]
+}

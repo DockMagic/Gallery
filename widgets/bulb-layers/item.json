@@ -1,0 +1,11 @@
+{
+ "slug": "bulb-layers",
+ "name": "Bulb Layers",
+ "kind": "widget",
+ "category": "Gardening",
+ "complexity": 2,
+ "summary": "Plan a terracotta pot that flowers in waves from late winter through spring.",
+ "style": "cutaway terracotta pot in botanical illustration",
+ "animation": "Dragging the month slider grows shoots and opens flowers in order.",
+ "permissions": []
+}

@@ -78,6 +78,53 @@ enum Table {
         }
     }
 
+    private static func overlap(_ bodies: Frame, _ r: Double) -> (Int, Int)? {
+        let minimum = 2*r - 0.00001
+        for i in bodies.indices {
+            for j in 0..<i where simd_distance_squared(bodies[i].p, bodies[j].p) < minimum*minimum {
+                return (i,j)
+            }
+        }
+        return nil
+    }
+
+    // A later contact or a wall can undo an earlier separation. Validate the
+    // whole substep before accepting it, even when all velocities are small.
+    static func resolve(_ bodies: inout Frame, inverse: [Double], radius r: Double, previous: [Point]) {
+        for _ in 0..<32 {
+            for i in bodies.indices {
+                var a = bodies[i]
+                for j in (i+1)..<bodies.count {
+                    contact(&a,&bodies[j],inverse[i],inverse[j],2*r)
+                }
+                bodies[i] = a
+            }
+            for i in bodies.indices where inverse[i] > 0 { wall(&bodies[i],r) }
+            if overlap(bodies,r) == nil { return }
+        }
+
+        // A narrow wedge between locks and walls may never converge. Keep the
+        // bounce impulses but undo the blocked motion. Each conflict restores
+        // at least one more center to the last known collision-free positions.
+        for _ in bodies.indices {
+            guard let (i,j) = overlap(bodies,r) else { break }
+            bodies[i].p = previous[i]
+            bodies[j].p = previous[j]
+        }
+    }
+
+    // Older saves can already contain overlapping dice, even two locked ones.
+    // Repair only the live positions before they become the first safe frame.
+    static func repairLayout(_ dice: inout [Die]) {
+        let r = radius(dice.count)
+        var bodies = dice.map { DieBody(p:$0.point, yaw:$0.yaw) }
+        guard overlap(bodies,r) != nil else { return }
+        var fallback = dice
+        arrange(&fallback)
+        resolve(&bodies, inverse:Array(repeating:1, count:dice.count), radius:r, previous:fallback.map(\.point))
+        for i in dice.indices { dice[i].point = bodies[i].p }
+    }
+
     static func throwDice(_ dice: [Die], _ flick: Point) -> [Frame] {
         let r = radius(dice.count)
         let inverse = dice.map { $0.held ? 0 : 1.0/(0.85+Double($0.sides)*0.015) }
@@ -94,9 +141,11 @@ enum Table {
         }
         let dt = 1/(fps*4)
         var frames = [bodies]
+        var previous = bodies.map(\.p)
         for tick in 1...192 {
             for i in bodies.indices where !dice[i].held {
                 var b = bodies[i]
+                previous[i] = b.p
                 b.p += b.v*dt
                 b.z += b.rise*dt
                 b.rise -= 1580*dt
@@ -111,16 +160,7 @@ enum Table {
                 b.spin *= max(0,1-dt*(2.4 + 1.8/max(0.01,abs(b.spin))))
                 bodies[i] = b
             }
-            for _ in 0..<(dice.count > 8 ? 6 : 3) {
-                for i in bodies.indices {
-                    var a = bodies[i]
-                    for j in (i+1)..<bodies.count {
-                        contact(&a,&bodies[j],inverse[i],inverse[j],2*r)
-                    }
-                    bodies[i] = a
-                }
-                for i in bodies.indices where !dice[i].held { wall(&bodies[i],r) }
-            }
+            resolve(&bodies, inverse:inverse, radius:r, previous:previous)
             if tick%4 == 0 {
                 frames.append(bodies)
                 if tick >= 108 && bodies.allSatisfy({ simd_length($0.v)<7 && abs($0.spin)<0.1 }) { break }

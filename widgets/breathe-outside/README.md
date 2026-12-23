@@ -12,11 +12,11 @@ Enter a city name and pick the right match. The widget shows the current US Air 
 
 ## On the Dock
 
-A glass jar gets hazier as pollution rises. Read the number on its paper label, plus a one-word rating at larger sizes.
+Pale glass grows hazier as pollution rises. A low paper label shows the AQI number and, at larger sizes, a short rating.
 
 ## In the popup
 
-Compare PM2.5, PM10, ozone and nitrogen dioxide on the specimen shelf. Hover over the next 24 hours for city-local readings. The underlined pair has the lowest peak AQI, with ties settled by average, then earliest start. Even that window can have poor air.
+Compare PM2.5, PM10, ozone and nitrogen dioxide on a wooden specimen shelf. Hover over the 24-hour forecast card for readings in city time. The underlined pair has the lowest peak AQI, with ties settled by average, then earliest start. The handwritten card below shows that window and its peak AQI. Even that window can have poor air.
 
 ## Motion
 

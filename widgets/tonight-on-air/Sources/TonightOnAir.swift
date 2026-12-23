@@ -12,7 +12,7 @@ struct TonightOnAir: DockWidget {
     var previewStates: [PreviewState] { [.empty,.loading,.failed] }
     var previewExamples: [String] { ["Today","Search"] }
     var popupSizing: PopupSizing {
-        let size = CGSize(width:402,height:462)
+        let size = CGSize(width:402,height:500)
         return PopupSizing(preferred:size,min:size,max:size)
     }
     func tile(_ c: TileContext) -> some View { AirTile(c:c) }
@@ -40,6 +40,8 @@ func demo(_ state: PreviewState?, _ example: String?, _ now: Date) -> Guide {
 
 struct Cabinet<Content: View>: View {
     let size: CGSize
+    let channel: Int?
+    var selection: Int? = nil
     @ViewBuilder let content: Content
     var body: some View {
         let h = size.height
@@ -49,7 +51,8 @@ struct Cabinet<Content: View>: View {
         let dial = h*0.19
         HStack(spacing:trim) {
             content.frame(maxWidth:.infinity,maxHeight:.infinity)
-                .background(RadialGradient(colors:[Color(red:0.19,green:0.33,blue:0.29),Color(red:0.035,green:0.096,blue:0.095)],center:.center,startRadius:0,endRadius:size.width*0.48))
+                .background { CRTGlass() }
+                .modifier(ChannelChange(channel:channel,selection:selection))
                 .clipShape(RoundedRectangle(cornerRadius:h*0.25,style:.continuous))
                 .overlay(RoundedRectangle(cornerRadius:h*0.25,style:.continuous).strokeBorder(ink,lineWidth:max(1,h*0.038)))
                 .background(ink,in:RoundedRectangle(cornerRadius:r))
@@ -84,38 +87,80 @@ struct Cabinet<Content: View>: View {
     }
 }
 
-struct Snow: View {
+struct CRTGlass: View {
+    var body: some View {
+        Canvas { ctx, size in
+            let w = size.width, h = size.height
+            // Keep the scanlines beneath the opaque lettering.
+            for y in stride(from: CGFloat(0), to: h, by: 3) {
+                ctx.fill(Path(CGRect(x:0,y:y,width:w,height:0.7)),with:.color(.black.opacity(0.15)))
+            }
+            var arc = Path()
+            arc.move(to:CGPoint(x:w*0.08,y:h*0.22))
+            arc.addQuadCurve(to:CGPoint(x:w*0.18,y:h*0.10),control:CGPoint(x:w*0.09,y:h*0.12))
+            arc.addQuadCurve(to:CGPoint(x:w*0.81,y:h*0.11),control:CGPoint(x:w*0.48,y:h*0.025))
+            arc.addQuadCurve(to:CGPoint(x:w*0.08,y:h*0.22),control:CGPoint(x:w*0.20,y:h*0.09))
+            ctx.fill(arc,with:.linearGradient(Gradient(colors:[.white.opacity(0.38),.white.opacity(0.03)]),startPoint:.zero,endPoint:CGPoint(x:w*0.81,y:0)))
+        }
+        .background {
+            GeometryReader { geo in
+                let h = geo.size.height
+                RadialGradient(colors:[Color(red:0.21,green:0.39,blue:0.33),
+                                       Color(red:0.10,green:0.22,blue:0.20),
+                                       Color(red:0.012,green:0.041,blue:0.042)],
+                               center:.center,startRadius:0,endRadius:h*0.64)
+                    .frame(width:h,height:h)
+                    .scaleEffect(x:geo.size.width/max(1,h),y:1)
+                    .position(x:geo.size.width/2,y:h/2)
+            }
+        }
+    }
+}
+
+struct ChannelChange: ViewModifier {
     let channel: Int?
+    let selection: Int?
     @Environment(\.accessibilityReduceMotion) var reduce
-    @State private var previous: Int?
     @State private var started = false
     @State private var frame = 0
-    var body: some View {
-        ZStack {
-            if frame > 0 {
-                Canvas { ctx,s in
-                    var seed = UInt64(frame)
-                    for y in stride(from:0,to:Int(s.height),by:2) {
-                        for x in stride(from:0,to:Int(s.width),by:4) {
-                            seed = seed &* 6364136223846793005 &+ 1
-                            let v = Double(seed >> 56)/255
-                            ctx.fill(Path(CGRect(x:x,y:y,width:4,height:2)),with:.color(Color(white:v)))
+
+    func body(content: Content) -> some View {
+        let step = reduce ? 0 : frame
+        let scale: [CGFloat] = [1,0.55,0.035,0.035,0.28,0.76,1.04,1,1]
+        content
+            .overlay {
+                if step >= 4 {
+                    Canvas { ctx,s in
+                        var seed = UInt64(step)
+                        for y in stride(from:0,to:Int(s.height),by:2) {
+                            for x in stride(from:0,to:Int(s.width),by:4) {
+                                seed = seed &* 6364136223846793005 &+ 1
+                                let v = Double(seed >> 56)/255
+                                ctx.fill(Path(CGRect(x:x,y:y,width:4,height:2)),with:.color(Color(white:v)))
+                            }
                         }
-                    }
-                }.opacity(Double(frame)*0.16)
+                    }.opacity(Double(9-step)*0.15)
+                }
             }
-        }.allowsHitTesting(false).task(id:channel) {
-            frame = 0
-            let changed = started && previous != channel
-            previous = channel
-            started = true
-            guard changed && !reduce else { return }
-            for i in (1...5).reversed() {
-                frame = i
-                do { try await Task.sleep(for:.milliseconds(40)) } catch { return }
+            .scaleEffect(x:1,y:scale[step])
+            .brightness(step >= 4 ? Double(9-step)*0.065 : 0)
+            .overlay {
+                if (2...3).contains(step) {
+                    Capsule().fill(.white).frame(height:1.5).padding(.horizontal,5)
+                        .shadow(color:mint,radius:3)
+                }
             }
-            frame = 0
-        }
+            .background(Color.black)
+            .task(id:[channel,selection,reduce ? 1 : 0]) {
+                frame = 0
+                guard started, !reduce else { started = !reduce; return }
+                defer { frame = 0 }
+                for i in 1..<scale.count {
+                    guard !Task.isCancelled else { return }
+                    frame = i
+                    do { try await Task.sleep(for:.milliseconds(30)) } catch { return }
+                }
+            }
     }
 }
 
@@ -132,7 +177,7 @@ struct AirTile: View {
             let w = c.size.width-2, h = c.size.height-2
             let unit = days == 1 ? "day" : "days"
             let word = failed ? "Retry" : loading ? "Tuning" : ch == nil ? "Add show" : "No date"
-            Face(w:w,h:h,days:days,loading:loading,failed:failed,empty:ch == nil,channel:ch?.id)
+            Face(w:w,h:h,days:days,loading:loading,failed:failed,empty:ch == nil,channel:ch?.id,selection:model.selected,title:ch?.show.name)
             .overlay(RoundedRectangle(cornerRadius:h*0.15).strokeBorder(c.isPopupOpen ? gold : .clear,lineWidth:2))
             .brightness(c.isHovered ? 0.11 : 0).scaleEffect(c.isPressed ? 0.92 : 1)
             .tileValue(days.map { "\($0) " + unit } ?? word)
@@ -145,13 +190,30 @@ struct Face: View {
     let days: Int?
     let loading,failed,empty: Bool
     let channel: Int?
+    let selection: Int?
+    let title: String?
     var body: some View {
             let tiny = h < 34
             let wide = w >= h*1.68
             let word = failed ? "Retry" : loading ? "Tuning" : empty ? "Add" : "Wait"
             let value = days.map { $0 == 0 ? "Today" : "\($0)" } ?? word
             let unit = days == 1 ? "day" : "days"
-            Cabinet(size:CGSize(width:w,height:h)) {
+            Cabinet(size:CGSize(width:w,height:h),channel:channel,selection:selection) {
+                if wide, w >= 94, h >= 49, let days, let title {
+                    VStack(spacing:0) {
+                        HStack(alignment:.firstTextBaseline,spacing:3) {
+                            Text(value).font(.system(size:h*0.34,weight:.black,design:.rounded))
+                            if days > 0 {
+                                Text(unit).font(.system(size:max(10,h*0.20),weight:.bold))
+                            }
+                        }.minimumScaleFactor(0.7)
+                        ViewThatFits(in:.horizontal) {
+                            Text(title).fixedSize()
+                            Text(title.hasPrefix("The ") ? String(title.dropFirst(4)) : title)
+                        }.font(.system(size:max(10,h*0.155),weight:.semibold).width(.condensed))
+                            .minimumScaleFactor(min(1,10/(h*0.155))).truncationMode(.tail)
+                    }.lineLimit(1).padding(.horizontal,6).foregroundStyle(failed ? gold : mint)
+                } else {
                 Group {
                     if let days, days > 0 || (tiny && w < 43) {
                         if tiny && w < 43 {
@@ -184,7 +246,7 @@ struct Face: View {
                         }
                     }
                 }.lineLimit(1).foregroundStyle(failed ? gold : mint).padding(.horizontal,3)
-                .overlay { Snow(channel:channel) }
+                }
             }
     }
 }

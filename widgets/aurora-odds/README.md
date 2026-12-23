@@ -12,7 +12,7 @@ Follow the latest Kp estimate and get a notification when it rises across your c
 
 ## On the Dock
 
-Green and violet curtains brighten above the pines as activity climbs. The number is Kp on a scale of 0 to 9. An amber reading means the data may be old.
+A faint green glow grows into tall green curtains with violet and pink tips as activity climbs. The number is Kp on a scale of 0 to 9. An amber reading means the data may be old.
 
 ## In the popup
 

@@ -33,3 +33,23 @@ expect(frames.filter { $0.lift > 0.99 }.count > 0, "First throw")
 expect(Pose(0.64).lift > Pose(0.9).lift, "Bounces decay")
 expect(abs(Pose(1).lift) < 0.0001 && Pose(1).offset == 0, "Lands in center")
 expect(cos(Pose(1).pitch)*cos(Pose(1).yaw) > 0.88, "Winning face points forward")
+
+let app = WidgetsApp()
+expect(app.widgets.map { $0.id } == ["task-dice"], "App exposes Task Dice under its installed ID")
+expect(app.permissions.isEmpty, "No permissions required")
+expect(DiceModel.preview.ready && DiceModel.preview.round == Round(), "Preview starts without live storage")
+let emptySave = try! Round().encode()
+expect((try? Round.decode(emptySave)) == Round(), "First launch state round trip")
+for face in 0..<6 {
+    var single = Round()
+    single.edit(face, "Write")
+    single.pick = single.available.randomElement()
+    let restored = try! Round.decode(single.encode())
+    expect(restored.pick == face && restored.title == "Write", "Restore each possible die face")
+    single.edit(face, " ")
+    expect(single.pick == nil, "Removing the only task clears selection")
+}
+for field in ["\"pick\":-1", "\"pick\":0", "\"end\":1", "\"session\":\"Write\""] {
+    let raw = "{\"tasks\":[\"\",\"\",\"\",\"\",\"\",\"\"]," + field + "}"
+    expect((try? Round.decode(raw)) == nil, "Reject invalid selection or partial timer")
+}

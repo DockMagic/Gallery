@@ -1,0 +1,11 @@
+{
+ "slug": "chmod-breakers",
+ "name": "Permission Breakers",
+ "kind": "widget",
+ "category": "Software Dev",
+ "complexity": 1,
+ "summary": "Flip switches to see how a three-digit chmod mode translates into file permissions.",
+ "style": "grey steel breaker panel with stencilled labels and red warning tag",
+ "animation": "Each breaker snaps over with a short overshoot and its row digit rolls to the new value.",
+ "permissions": []
+}

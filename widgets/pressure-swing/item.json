@@ -1,0 +1,14 @@
+{
+ "slug": "pressure-swing",
+ "name": "Pressure Swing",
+ "kind": "widget",
+ "category": "Weather & Space",
+ "complexity": 2,
+ "summary": "Follow your town’s sea level pressure and pin observations to compare with the weather later.",
+ "style": "Glass storm tube with engraved boxwood scale",
+ "animation": "The liquid column glides to the new level and wobbles briefly.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:api.open-meteo.com"
+ ]
+}

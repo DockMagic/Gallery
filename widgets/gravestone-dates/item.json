@@ -1,0 +1,13 @@
+{
+ "slug": "gravestone-dates",
+ "name": "Epitaph Math",
+ "kind": "widget",
+ "category": "History & Culture",
+ "complexity": 2,
+ "summary": "Estimate an ancestor’s birth date from a headstone or narrow it to two possible years from a census.",
+ "style": "mossy slate and pencilled genealogy notebook",
+ "animation": "The date runs backwards from death to birth and settles.",
+ "permissions": [
+  "files.save"
+ ]
+}

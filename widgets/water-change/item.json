@@ -1,0 +1,13 @@
+{
+ "slug": "water-change",
+ "name": "Water Change",
+ "kind": "widget",
+ "category": "Pets",
+ "complexity": 2,
+ "summary": "Plan a freshwater tank change, estimate the nitrate level afterwards, and keep track of the next one.",
+ "style": "side view glass tank with plants and siphon",
+ "animation": "Water drains to the chosen line and refills.",
+ "permissions": [
+  "notifications"
+ ]
+}

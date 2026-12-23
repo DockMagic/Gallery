@@ -1,0 +1,11 @@
+{
+ "slug": "mod-pods",
+ "name": "Mod Pods",
+ "kind": "skin",
+ "category": "Retro Decades",
+ "complexity": 2,
+ "summary": "Glossy tangerine plastic, moulded white pods and one hot pink pinstripe give your Dock a little 1960s space-age flair.",
+ "style": "space-age injection moulding, bold flat gloss",
+ "animation": "The pod squishes and rebounds while the stripe wraps its lip.",
+ "permissions": []
+}

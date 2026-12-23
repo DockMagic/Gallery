@@ -1,0 +1,11 @@
+{
+ "slug": "element-cards",
+ "name": "Element Cards",
+ "kind": "skin",
+ "category": "Science & Medicine",
+ "complexity": 1,
+ "summary": "Turn your Dock into a strip of a periodic table wall chart, with glossy white enamel and colour-banded cells.",
+ "style": "crisp mid-century science chart, flat enamel colours",
+ "animation": "The colour band flows around the hovered cell and drains back.",
+ "permissions": []
+}

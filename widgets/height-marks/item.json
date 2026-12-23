@@ -1,0 +1,11 @@
+{
+ "slug": "height-marks",
+ "name": "Height Marks",
+ "kind": "widget",
+ "category": "Family & Kids",
+ "complexity": 2,
+ "summary": "Keep the pencil marks from your kitchen doorframe long after the next coat of paint.",
+ "style": "painted doorframe with pencil ticks",
+ "animation": "A new measurement is drawn as a pencil stroke from left to right.",
+ "permissions": []
+}

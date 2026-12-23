@@ -54,7 +54,7 @@ struct Run {
                 if let i = mill { spin[i] -= lever*impulse/760 }
                 if abs(v.x)<1 && abs(n.x)<0.001 { v.x = f.p.x<180 ? 9 : -9 }
             }
-            for p in Self.pegs { hit(p,13) }
+            for p in Self.pegs { hit(p,15) }
             for i in 0..<2 {
                 let hub = Self.hubs[i], r = f.p-hub
                 if abs(r.x)>54 || abs(r.y)>54 { continue }
@@ -67,7 +67,7 @@ struct Run {
                 }
             }
             if f.p.y>304 {
-                for i in 1...4 { hit(V(Double(i*72),max(320,f.p.y)),12) }
+                for i in 1...4 { hit(V(Double(i*72),max(321,f.p.y)),13) }
             }
             if f.p.x<9 { f.p.x = 9; v.x = abs(v.x)*0.68 }
             if f.p.x>351 { f.p.x = 351; v.x = -abs(v.x)*0.68 }
@@ -120,7 +120,24 @@ struct Round: Codable {
               (values+[0]).contains(r.last) else { throw CocoaError(.coderReadCorrupt) }
         return r
     }
-    var encoded:String { String(decoding:try! JSONEncoder().encode(self),as:UTF8.self) }
+    func encoded() throws -> String {
+        String(decoding: try JSONEncoder().encode(self), as: UTF8.self)
+    }
+}
+
+struct Celebration {
+    static let duration = 2.5
+    let start = Date()
+    let reduced: Bool
+    func brightness(_ index: Int, count: Int, tile: Bool, elapsed: Double) -> Double {
+        guard elapsed >= 0, elapsed < Self.duration else { return 0 }
+        if reduced { return 1 }
+        let phase = elapsed / Self.duration
+        if tile { return 0.5 + 0.5*cos(phase*8*Double.pi) }
+        let trail = phase*2 - Double(index)/Double(count)
+        let distance = trail - floor(trail)
+        return max(0, 1 - min(distance*4, (1-distance)*24))
+    }
 }
 
 final class Game: ObservableObject {
@@ -128,6 +145,15 @@ final class Game: ObservableObject {
     @Published var round = Round()
     @Published var ready = false; @Published var failed = false; @Published var unsaved = false
     @Published var flight: Run?
+    @Published var celebration: Celebration?
+    private func celebrate(reduced: Bool) {
+        let lights = Celebration(reduced: reduced)
+        celebration = lights
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(Celebration.duration))
+            if celebration?.start == lights.start { celebration = nil }
+        }
+    }
     var start = Date()
     private var write: Task<Void,Never>?
     private var bag = Set<AnyCancellable>()
@@ -145,11 +171,16 @@ final class Game: ObservableObject {
         } catch { failed = true }
     }
     func save() {
-        let previous = write, str = round.encoded
+        let previous = write, snapshot = round
         write = Task { @MainActor in
             await previous?.value
-            do { try await DM.storageSet("pegfall",str); unsaved = false }
-            catch { unsaved = true }
+            do {
+                let str = try snapshot.encoded()
+                try await DM.storageSet("pegfall", str)
+                unsaved = false
+            } catch {
+                unsaved = true
+            }
         }
     }
     func drop(reduced: Bool) {
@@ -164,7 +195,10 @@ final class Game: ObservableObject {
         start = Date()
         flight = run
         Task { @MainActor in
-            if !reduced { try? await Task.sleep(for:.seconds(run.duration)) }
+            // The last half second of frames lets the mills coast after impact.
+            if !reduced { try? await Task.sleep(for:.seconds(run.duration - 0.5)) }
+            if round.cups[run.slot] == 50 { celebrate(reduced: reduced) }
+            if !reduced { try? await Task.sleep(for:.seconds(0.5)) }
             round.angles = run.frames.last!.angles
             for i in 0..<2 { round.angles[i].formTruncatingRemainder(dividingBy:2*Double.pi) }
             round.land(run.slot)

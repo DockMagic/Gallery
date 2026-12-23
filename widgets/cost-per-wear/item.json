@@ -1,0 +1,11 @@
+{
+ "slug": "cost-per-wear",
+ "name": "Wear Worth",
+ "kind": "widget",
+ "category": "Money",
+ "complexity": 2,
+ "summary": "See what each wear costs after repairs and expected resale.",
+ "style": "boutique clothing rail with wooden hangers and swing tags",
+ "animation": "The hanger nudges and the tag's number rolls downward after each use.",
+ "permissions": []
+}

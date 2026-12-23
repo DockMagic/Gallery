@@ -1,0 +1,11 @@
+{
+ "slug": "snow-bricks",
+ "name": "Snow Blocks",
+ "kind": "skin",
+ "category": "Sea & Ice",
+ "complexity": 2,
+ "summary": "A low igloo wall gives each widget its own carved snow block, with warm light peeking through the joints.",
+ "style": "crisp sculpted snow, warm contrast",
+ "animation": "Joint glow rises warm and fades to blue.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "keep-touch",
+ "name": "Keep Close",
+ "kind": "widget",
+ "category": "Events & People",
+ "complexity": 2,
+ "summary": "A little hillside at dusk helps you remember who to reach out to and where your last conversation left off.",
+ "style": "hillside village with lit windows at dusk",
+ "animation": "A contacted friend's window warms to light and holds.",
+ "permissions": []
+}

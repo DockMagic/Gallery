@@ -8,19 +8,21 @@ A little wooden mannequin slumps at its desk to remind you when it’s time to s
 
 ## What it does
 
-Choose a reminder interval from 5 to 120 minutes. It starts at 30 minutes and waits for your tap after each nudge.
+Choose a reminder interval from 5 to 120 minutes. The default is 30 minutes. Changing the interval keeps the time already elapsed.
 
 ## On the Dock
 
-Watch the pose change against warm sketch paper. When the tile turns amber, tap it to sit the mannequin upright, restart the timer and open the popup.
+Watch the pose change against warm sketch paper. Amber means it’s time to sit tall. Tap the amber tile and the mannequin sits up and stretches as the timer restarts. Opening the popup before the reminder leaves the timer running.
 
 ## In the popup
+
+Choose **I’m sitting tall** to reset early or if the reminder arrives while the popup is open.
 
 Pick an overhead reach, shoulder roll, neck nod, chest opener or leg extension. Keep the popup open for the full 20 seconds to add one stretch to this week’s tally.
 
 ## Motion
 
-The mannequin slowly folds forward, stretches up when tapped and moves joint by joint during each demonstration.
+The mannequin slowly folds forward, reaches up when you reset and moves joint by joint during each demonstration.
 
 ## Data and permissions
 

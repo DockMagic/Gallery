@@ -1,0 +1,11 @@
+{
+ "slug": "stamp-layers",
+ "name": "Stamp Layers",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 2,
+ "summary": "Recreate a daily print by working out which coloured rubber stamp went down first.",
+ "style": "Post office counter with wooden stamps and ink pads",
+ "animation": "A stamp thumps down and lifts to leave its ink.",
+ "permissions": []
+}

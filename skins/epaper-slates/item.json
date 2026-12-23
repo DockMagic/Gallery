@@ -1,0 +1,11 @@
+{
+ "slug": "epaper-slates",
+ "name": "Paper Slates",
+ "kind": "skin",
+ "category": "Sci-Fi Interfaces",
+ "complexity": 3,
+ "summary": "Paper Slates turns your Dock into a field notebook with recessed electronic paper tiles and two rows of checkerboard pixels.",
+ "style": "matte monochrome e-paper, ordered dithering, one orange accent",
+ "animation": "The hovered border refreshes line by line.",
+ "permissions": []
+}

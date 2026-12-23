@@ -1,0 +1,11 @@
+{
+ "slug": "plug-types",
+ "name": "Plug Types",
+ "kind": "widget",
+ "category": "Travel & Commute",
+ "complexity": 1,
+ "summary": "Compare your plug with a destination socket before you pack.",
+ "style": "realistic wall sockets on glazed tiles",
+ "animation": "The home plug slides in and either seats or bounces off.",
+ "permissions": []
+}

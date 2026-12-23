@@ -1,0 +1,11 @@
+{
+ "slug": "shoe-miles",
+ "name": "Shoe Miles",
+ "kind": "widget",
+ "category": "Fitness & Sport",
+ "complexity": 2,
+ "summary": "Keep track of how far each pair has taken you and when it might be time to retire it.",
+ "style": "cobbler's shop rack with paper swing tags",
+ "animation": "The paper tag swings while its number rolls up.",
+ "permissions": []
+}

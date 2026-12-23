@@ -1,0 +1,11 @@
+{
+ "slug": "wicker-hamper",
+ "name": "Wicker Hamper",
+ "kind": "skin",
+ "category": "Maps & Travel",
+ "complexity": 3,
+ "summary": "Turn your Dock into a travelling picnic hamper with honey-coloured wicker, cream lids and a peek of red gingham.",
+ "style": "crisp basket weave, tan leather, cheerful check",
+ "animation": "Straps unbuckle and the lid lifts on hover.",
+ "permissions": []
+}

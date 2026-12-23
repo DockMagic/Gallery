@@ -1,0 +1,11 @@
+{
+ "slug": "rain-tally",
+ "name": "Rain Tally",
+ "kind": "widget",
+ "category": "Gardening",
+ "complexity": 2,
+ "summary": "Keep a seven-day tally of rain and watering and see how many litres your garden bed still needs.",
+ "style": "etched glass rain gauge against a misty fence",
+ "animation": "The water level rises, sloshes once and rests.",
+ "permissions": []
+}

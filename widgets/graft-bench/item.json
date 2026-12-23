@@ -1,0 +1,11 @@
+{
+ "slug": "graft-bench",
+ "name": "Graft Bench",
+ "kind": "widget",
+ "category": "Gardening",
+ "complexity": 3,
+ "summary": "Keep a zinc label for each fruit-tree graft and see which combinations take.",
+ "style": "nursery bench with zinc labels and twine",
+ "animation": "A new zinc label slides in and its twine knots once, then stays still.",
+ "permissions": []
+}

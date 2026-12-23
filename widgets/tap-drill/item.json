@@ -1,0 +1,11 @@
+{
+ "slug": "tap-drill",
+ "name": "Tap Drill",
+ "kind": "widget",
+ "category": "Home & Repairs",
+ "complexity": 1,
+ "summary": "Choose a metric coarse screw and see which bit to use before tapping the hole.",
+ "style": "machinist's steel drill index with bits",
+ "animation": "The matching bit rises out of the stand and turns once.",
+ "permissions": []
+}

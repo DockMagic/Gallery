@@ -1,0 +1,13 @@
+{
+ "slug": "vendor-stubs",
+ "name": "Vendor Stubs",
+ "kind": "widget",
+ "category": "Events & People",
+ "complexity": 2,
+ "summary": "Keep track of wedding deposits, instalments and your next payment on a florist’s ticket spike.",
+ "style": "perforated ticket stubs on a counter spike",
+ "animation": "A paid stub tears along its perforation and drops onto the spike.",
+ "permissions": [
+  "notifications"
+ ]
+}

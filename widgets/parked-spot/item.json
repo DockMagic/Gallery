@@ -1,0 +1,13 @@
+{
+ "slug": "parked-spot",
+ "name": "Parked Spot",
+ "kind": "widget",
+ "category": "Travel & Commute",
+ "complexity": 2,
+ "summary": "Remember where you parked and how much paid time you have left.",
+ "style": "concrete garage pillar with stencilled paint",
+ "animation": "A meter flag flips up once when time expires.",
+ "permissions": [
+  "notifications"
+ ]
+}

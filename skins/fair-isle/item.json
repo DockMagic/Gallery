@@ -1,0 +1,11 @@
+{
+ "slug": "fair-isle",
+ "name": "Island Colourwork",
+ "kind": "skin",
+ "category": "World Textiles",
+ "complexity": 3,
+ "summary": "A Shetland-inspired Fair Isle cuff wraps the Dock in oatmeal wool with spruce, rust and sea-blue stitches.",
+ "style": "visible knit stitches and heritage colourwork",
+ "animation": "Colour changes step stitch by stitch around the hovered band.",
+ "permissions": []
+}

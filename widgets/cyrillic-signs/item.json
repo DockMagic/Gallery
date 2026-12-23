@@ -1,0 +1,11 @@
+{
+ "slug": "cyrillic-signs",
+ "name": "Cyrillic Signs",
+ "kind": "widget",
+ "category": "Languages",
+ "complexity": 2,
+ "summary": "Learn the Russian alphabet by reading 23 signs you might spot around town.",
+ "style": "street signs in enamel, neon and hand paint",
+ "animation": "A solved sign lights up and stays lit.",
+ "permissions": []
+}

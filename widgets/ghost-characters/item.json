@@ -1,0 +1,11 @@
+{
+ "slug": "ghost-characters",
+ "name": "Ghost Characters",
+ "kind": "widget",
+ "category": "Software Dev",
+ "complexity": 4,
+ "summary": "Paste a config value to spot invisible characters and lookalike letters, then choose what to fix before you copy it.",
+ "style": "blacklight forensics with deep violet and fluorescent chalk",
+ "animation": "A UV beam sweeps once across the text and the ghosts fade into view.",
+ "permissions": []
+}

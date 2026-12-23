@@ -1,0 +1,13 @@
+{
+ "slug": "travel-papers",
+ "name": "Travel Papers",
+ "kind": "widget",
+ "category": "Travel & Commute",
+ "complexity": 1,
+ "summary": "See which document expires first and whether everyone’s papers last long enough for the trip home.",
+ "style": "leather document wallet with rubber date stamps",
+ "animation": "A stamp presses down once on each checked trip.",
+ "permissions": [
+  "notifications"
+ ]
+}

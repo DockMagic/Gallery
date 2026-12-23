@@ -136,18 +136,22 @@ struct Pixels: View {
 
 struct StudioTile: View {
     let c: TileContext
-    @ObservedObject var model = Studio.shared
+    @ObservedObject private var model: Studio
+    init(c: TileContext) {
+        self.c = c
+        _model = ObservedObject(wrappedValue: c.isPreview ? Studio(preview: true) : Studio.shared)
+    }
     var body: some View {
         let d = min(c.size.width, c.size.height)
-        let width = min(c.size.width - 3, d * 1.18)
-        let height = min(c.size.height - 3, d * 1.16)
+        let width = max(0, min(c.size.width - 3, d * 1.18))
+        let height = max(0, min(c.size.height - 3, d * 1.16))
         let edge = min(width,height)
         let side = floor(edge * (d < 36 ? 0.83 : 0.79))
         let rim = c.isPressed ? orange : c.isPopupOpen ? mint : c.isHovered ? Color(rgb: 0xFFCA5C) : cream
         let sample = c.isPreview && c.previewState != .empty && c.previewState != .loading && c.previewState != .failed
         let sheet = c.isPreview ? (sample ? Sheet.kitten : Sheet()) : model.album.active
         let isEmpty = sheet.empty
-        let paused = c.isPreview || !sheet.animated
+        let paused = c.isPreview || !c.dockVisible || !sheet.animated
         ZStack {
             RoundedRectangle(cornerRadius: edge*0.23)
                 .fill(LinearGradient(colors: [rim,rim, rim.opacity(0.76)], startPoint: .top, endPoint: .bottom))
@@ -179,6 +183,6 @@ struct StudioTile: View {
         .scaleEffect(c.isPressed ? 0.93 : 1)
         .frame(width: c.size.width, height: c.size.height)
         .tileValue(isEmpty ? "Open to draw" : sheet.name)
-        .task { if !c.isPreview { await model.load() } }
+        .onAppear { model.start() }
     }
 }

@@ -1,0 +1,11 @@
+{
+ "slug": "queen-calendar",
+ "name": "Queen Calendar",
+ "kind": "widget",
+ "category": "Hobbies & Makers",
+ "complexity": 3,
+ "summary": "Turn a dated hive observation into a honeycomb calendar of queen development and upcoming checks.",
+ "style": "Warm beeswax honeycomb with hand-inked labels",
+ "animation": "Honeycomb cells cap one by one up to today.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "neon-bender",
+ "name": "Neon Bender",
+ "kind": "skin",
+ "category": "Glass & Light",
+ "complexity": 3,
+ "summary": "A single bent glass tube frames each tile against a wall of dark plum painted brick.",
+ "style": "workshop neon craft",
+ "animation": "The tube stutters twice, then glows steadily.",
+ "permissions": []
+}

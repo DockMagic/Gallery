@@ -1,0 +1,13 @@
+{
+ "slug": "want-freezer",
+ "name": "Want Freezer",
+ "kind": "widget",
+ "category": "Money",
+ "complexity": 1,
+ "summary": "Give an impulse purchase time to cool off and see how much you decide to keep.",
+ "style": "open chest freezer with frosted ice cubes and magnet labels",
+ "animation": "A ready cube beads with drips and cracks once, then waits for an answer.",
+ "permissions": [
+  "notifications"
+ ]
+}

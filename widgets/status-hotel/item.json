@@ -1,0 +1,11 @@
+{
+ "slug": "status-hotel",
+ "name": "Status Hotel",
+ "kind": "widget",
+ "category": "Software Dev",
+ "complexity": 1,
+ "summary": "Look up HTTP responses on a hotel key rack and keep the last code you opened on your Dock.",
+ "style": "walnut hotel reception with brass keys and ivory guest cards",
+ "animation": "The chosen key lifts off its hook, swings twice and settles beside the guest card.",
+ "permissions": []
+}

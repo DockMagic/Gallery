@@ -11,9 +11,18 @@ struct SitTall: DockWidget {
         return PopupSizing(preferred:s,min:s,max:s)
     }
     var previewStates: [PreviewState] { [.empty,.loading] }
-    var previewExamples: [String] { ["Due","Stretch"] }
+    var previewExamples: [String] { ["Due","Stretch","Quarter","Half","Shoulder rolls","Neck nods"] }
     func tile(_ c: TileContext) -> some View { PostureTile(c:c) }
     func popup(_ c: PopupContext) -> some View { Sheet(c:c) }
+}
+
+func previewFraction(_ example:String?) -> Double {
+    switch example {
+    case "Due": return 1
+    case "Quarter": return 0.25
+    case "Half": return 0.5
+    default: return 0
+    }
 }
 
 struct Record: Codable, Equatable {
@@ -29,11 +38,22 @@ struct Record: Codable, Equatable {
     func count(_ now: Date, _ calendar: Calendar = .current) -> Int {
         calendar.isDate(week,equalTo:now,toGranularity:.weekOfYear) ? total : 0
     }
+    mutating func restart(at now:Date, onlyIfDue:Bool) -> Double? {
+        guard !onlyIfDue || now >= end else { return nil }
+        let bend = fraction(now)
+        start = now
+        return bend
+    }
+    mutating func adjustInterval(_ delta:Int) {
+        minutes = min(120,max(5,minutes+delta))
+    }
     mutating func finish(_ now: Date) {
         total = count(now)+1
         week = now
     }
-    var encoded: String { String(decoding:try! JSONEncoder().encode(self),as:UTF8.self) }
+    func encoded() throws -> String {
+        String(decoding: try JSONEncoder().encode(self), as: UTF8.self)
+    }
     static func read(_ raw:String, now:Date) -> Record {
         guard var r = try? JSONDecoder().decode(Self.self,from:Data(raw.utf8)),
               (5...120).contains(r.minutes), (0...100000).contains(r.total) else { return Record(start:now) }
@@ -67,7 +87,11 @@ struct Record: Codable, Equatable {
         let previous = saving, value = r
         saving = Task {
             await previous?.value
-            do { try await DM.storageSet("studio",value.encoded); saveError = false }
+            do {
+                let json = try value.encoded()
+                try await DM.storageSet("studio", json)
+                saveError = false
+            }
             catch { saveError = true }
             guard schedule else { return }
             try? await Task.sleep(for:.milliseconds(350))
@@ -81,10 +105,15 @@ struct Record: Codable, Equatable {
             } catch { denied = true }
         }
     }
-    func reset() {
-        initialBend = r.fraction(.now)
-        lift = .now
-        r.start = .now
+    func reset(at now:Date = .now, onlyIfDue:Bool = false) {
+        guard ready, let bend = r.restart(at:now, onlyIfDue:onlyIfDue) else { return }
+        initialBend = bend
+        let animationStart = Date()
+        lift = animationStart
+        Task {
+            try? await Task.sleep(for:.seconds(2.4))
+            if lift == animationStart { lift = nil }
+        }
         save()
     }
 }
@@ -100,7 +129,7 @@ struct PostureTile: View {
     @ObservedObject var m = Studio.shared
     var body: some View {
         TimelineView(.periodic(from:.now,by:2)) { t in
-            let f = c.isPreview ? (c.previewExample == "Due" ? 1.0 : c.previewState == .empty || c.previewState == .loading ? 0 : 0.42) : m.r.fraction(t.date)
+            let f = c.isPreview ? (previewFraction(c.previewExample)) : m.r.fraction(t.date)
             let shape = RoundedRectangle(cornerRadius:min(c.size.width,c.size.height)*0.21)
             ZStack {
                 shape.fill(f >= 1 ? Color(red:1,green:0.73,blue:0.45) : c.isHovered ? .white : paper)
@@ -115,11 +144,5 @@ struct PostureTile: View {
             .tileValue(f >= 1 ? "Time to sit tall" : "Posture timer")
         }
         .task { if !c.isPreview { await m.load() } }
-        .task(id:m.lift) {
-            if m.lift != nil {
-                try? await Task.sleep(for:.seconds(2.4))
-                if !Task.isCancelled { m.lift = nil }
-            }
-        }
     }
 }

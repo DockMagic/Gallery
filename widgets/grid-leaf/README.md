@@ -12,11 +12,11 @@ Grid Leaf compares three-hour washes over the next 24 hours and picks the lowest
 
 ## On the Dock
 
-A fuller, greener leaf means cleaner electricity. As intensity rises, the leaf empties and turns towards red. Larger tiles add a word such as Low or High.
+A fuller, greener leaf means cleaner electricity. As intensity rises, the leaf empties and turns towards red. Larger tiles show Lowest, Low, Mid, High or Peak.
 
 ## In the popup
 
-Pick your region and see the current estimate in grams of CO₂ per kilowatt-hour. Each branch shows one electricity source. The shaded strip on the forecast marks the best wash window in UK time.
+Pick your region and see the current estimate in grams of CO₂ per kilowatt-hour. Follow the dotted lines from each source to its branch. Bigger shares grow longer branches and larger leaves. A bare bud means 0%. The shaded strip on the forecast marks the best wash window in UK time.
 
 Set a reminder for the start or cancel it here. It stays at the chosen time even if the forecast changes.
 

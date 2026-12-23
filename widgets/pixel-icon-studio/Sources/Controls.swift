@@ -14,16 +14,29 @@ struct KeyStyle: ButtonStyle {
     @Environment(\.isEnabled) var enabled
     func makeBody(configuration: Configuration) -> some View {
         let sunk = configuration.isPressed || down
-        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         configuration.label
             .foregroundStyle(ink)
-            .background(shape.fill(tint))
-            .overlay(shape.strokeBorder(LinearGradient(colors: [.white.opacity(0.78), .white.opacity(0.07)], startPoint: .top, endPoint: .bottom), lineWidth: 2))
-            .overlay(shape.strokeBorder(ink.opacity(down ? 0.93 : 0.55), lineWidth: down ? 1.6 : 1))
             .offset(y: sunk ? 1.3 : -1.3)
-            .background(shape.fill(tint).overlay(shape.fill(ink.opacity(0.33)))
-                .overlay(shape.strokeBorder(ink.opacity(0.65),lineWidth: 1)).offset(y: 1.7))
-            .shadow(color: ink.opacity(0.18), radius: 1, y: 1)
+            .background {
+                // Draw the raised edge and bevel in one pass per button.
+                Canvas { context, size in
+                    let bounds = CGRect(origin: .zero, size: size).insetBy(dx: 0, dy: 2)
+                    let top = bounds.offsetBy(dx: 0, dy: sunk ? 1.3 : -1.3)
+                    let base = bounds.offsetBy(dx: 0, dy: 1.7)
+                    func cap(_ rect: CGRect, inset: CGFloat = 0) -> Path {
+                        Path(roundedRect: rect.insetBy(dx: inset, dy: inset),
+                             cornerRadius: radius - inset, style: .continuous)
+                    }
+                    context.fill(cap(base), with: .color(ink.opacity(0.78)))
+                    context.fill(cap(base, inset: 1), with: .color(tint.opacity(0.6)))
+                    context.fill(cap(top), with: .color(tint))
+                    let bevel = Gradient(colors: [.white.opacity(0.75), .white.opacity(0.05)])
+                    context.stroke(cap(top, inset: 1.5), with: .linearGradient(bevel,
+                        startPoint: CGPoint(x: 0, y: top.minY), endPoint: CGPoint(x: 0, y: top.maxY)), lineWidth: 1.5)
+                    let border: CGFloat = down ? 1.6 : 1
+                    context.stroke(cap(top, inset: border / 2), with: .color(ink.opacity(down ? 0.93 : 0.55)), lineWidth: border)
+                }.padding(.vertical, -2)
+            }
             .contentShape(Rectangle())
             .opacity(enabled ? 1 : 0.49)
     }
@@ -79,9 +92,16 @@ struct ColorEditor: View {
         _hex = State(initialValue: String(format:"%06X",color))
         self.apply = apply
     }
+    // A stepped macOS slider lays out 256 tick marks for each channel.
+    // Keep the track continuous and quantize only the stored byte.
+    static func replacingChannel(in color: Int, shift: Int, value: Double) -> Int {
+        guard value.isFinite else { return color }
+        let byte = Int(min(255, max(0, value)).rounded())
+        return (color & ~(255 << shift)) | (byte << shift)
+    }
     func channel(_ title: String, _ shift: Int, _ tint: Color) -> some View {
         let value = Binding<Double>(get: { Double(rgb >> shift & 255) }, set: { n in
-            rgb = (rgb & ~(255 << shift)) | (Int(n) << shift)
+            rgb = Self.replacingChannel(in: rgb, shift: shift, value: n)
             hex = String(format:"%06X",rgb)
         })
         return VStack(spacing: 1) {
@@ -90,7 +110,8 @@ struct ColorEditor: View {
                 Spacer()
                 Text("\(Int(value.wrappedValue))").monospacedDigit()
             }
-            Slider(value: value, in: 0...255, step: 1).tint(tint).accessibilityLabel(title)
+            Slider(value: value, in: 0...255).tint(tint).accessibilityLabel(title)
+                .accessibilityValue(String(Int(value.wrappedValue)))
         }
     }
     var body: some View {

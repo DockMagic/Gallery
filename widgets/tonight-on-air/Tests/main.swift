@@ -1,9 +1,38 @@
 import Foundation
-let shows = try JSONDecoder().decode([Match].self,from:sample("search.json"))
-expectEqual(shows.first?.show.id,139)
-let list = try JSONDecoder().decode([Episode].self,from:sample("episodes.json"))
-expectEqual(list.first?.label,"Season 1 · Episode 1")
-expectEqual(list.first?.airdate,"2012-04-15")
+
+// Trimmed TVmaze responses from /search/shows?q=girls and /shows/1/episodes.
+let searchJSON = """
+[
+  {"show":{"id":139,"name":"Girls","genres":["Drama","Romance"],"premiered":"2012-04-15"}},
+  {"show":{"id":41734,"name":"GIRLS","genres":["Comedy"]}}
+]
+"""
+let episodesJSON = """
+[
+  {"id":1,"name":"Pilot","season":1,"number":1,"airdate":"2013-06-24"},
+  {"id":2,"name":"The Fire","season":1,"number":2,"airdate":"2013-07-01"}
+]
+"""
+let decoder = JSONDecoder()
+let shows = try decoder.decode([Match].self, from: Data(searchJSON.utf8))
+expectEqual(shows.map { $0.show.id }, [139, 41734])
+expectEqual(shows.first?.show.name, "Girls")
+expectEqual(shows.first?.show.premiered, "2012-04-15")
+expectEqual(shows.last?.show.genres, ["Comedy"])
+let list = try decoder.decode([Episode].self, from: Data(episodesJSON.utf8))
+expectEqual(list.map(\.label), ["Season 1 · Episode 1", "Season 1 · Episode 2"])
+expectEqual(list.map(\.airdate), ["2013-06-24", "2013-07-01"])
+
+let empty = Data("[]".utf8)
+let noMatches = try decoder.decode([Match].self, from: empty)
+let noEpisodes = try decoder.decode([Episode].self, from: empty)
+expect(noMatches.isEmpty, "Empty search is valid")
+expect(noEpisodes.isEmpty, "Empty schedule is valid")
+let broken = Data(#"[{"show":"#.utf8)
+expect((try? decoder.decode([Match].self, from: broken)) == nil, "Reject truncated search JSON")
+let invalidEpisode = Data(#"[{"season":"one","number":1}]"#.utf8)
+expect((try? decoder.decode([Episode].self, from: invalidEpisode)) == nil, "Reject nonnumeric season")
+
 expect(Guide.searchURL("A & B+").hasSuffix("A%20%26%20B%2B"),"query escapes punctuation")
 func episode(_ day:String?,_ n:Int? = 1) -> Episode { Episode(season:1,number:n,airdate:day) }
 let now = Guide.morning("2028-02-28")!

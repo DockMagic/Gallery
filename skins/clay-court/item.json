@@ -1,0 +1,11 @@
+{
+ "slug": "clay-court",
+ "name": "Clay Court",
+ "kind": "skin",
+ "category": "Sport & Play",
+ "complexity": 1,
+ "summary": "Turn your Dock into a brick-red tennis court with fresh brush marks and a deep green mesh windscreen.",
+ "style": "sunlit sports surface",
+ "animation": "A brush pass and a chalk puff on hover.",
+ "permissions": []
+}

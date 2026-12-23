@@ -20,24 +20,20 @@ struct Lobby: View {
         let count = list.filter(\.unseen).count
         VStack(spacing:12) {
             HStack(spacing:10) {
-                CounterBell(wave:count > 0 ? 1 : 0).frame(width:45)
-                VStack(alignment:.leading,spacing:2) {
-                    Text("Release Bell").font(.system(size:25,weight:.semibold,design:.serif))
-                    Text("PUBLIC PROJECTS   ◆   \(list.count) / 30").tracking(1.4).font(.system(size:10,weight:.bold)).foregroundStyle(gold)
-                }
-                Spacer()
-                VStack(spacing:0) {
-                    Text(String(count)).font(.system(size:27,weight:.bold,design:.serif))
-                    Text("unseen").font(.system(size:11))
-                }.foregroundStyle(gold)
-            }.frame(height:52)
+                DecoFan()
+                VStack(spacing:2) {
+                    Text("Release Bell").font(.system(size:24,weight:.bold,design:.serif))
+                    Text("PUBLIC PROJECTS   ◆   \(list.count) / 30").tracking(1.2).font(.system(size:10,weight:.bold))
+                }.foregroundStyle(ink).frame(maxWidth:.infinity,maxHeight:.infinity).background(BrassPlate())
+                DecoFan()
+            }.padding(.horizontal,6).frame(height:56).background(ink,in:RoundedRectangle(cornerRadius:9))
             HStack {
                 TextField("owner/repository",text:Binding(get:{desk.book.draft},set:{desk.book.draft = String($0.prefix(140)); desk.message = ""; desk.save()}))
                     .textFieldStyle(.plain).font(.system(size:14)).padding(.leading,12).onSubmit { desk.add() }
                 Button("Watch") { desk.add() }.buttonStyle(.plain).font(.system(size:13,weight:.bold)).padding(.horizontal,16).frame(height:32).background(gold,in:RoundedRectangle(cornerRadius:6)).foregroundStyle(ink)
             }.padding(4).background(Color(white:0.14),in:RoundedRectangle(cornerRadius:9)).disabled(loading)
-            if !desk.message.isEmpty { Text(desk.message).foregroundStyle(gold).font(.system(size:12)) }
-            if desk.book.muted { Text("Notifications off. Check notification permissions.").font(.system(size:12)) }
+            if !desk.message.isEmpty { Text(desk.message).foregroundStyle(gold).font(.system(size:12)).padding(5).background(ink) }
+            if desk.book.muted { Text("Notifications off. Check notification permissions.").font(.system(size:12)).padding(5).background(ink) }
             if list.isEmpty {
                 VStack(spacing:10) {
                     CounterBell(wave:loading ? 1 : 0).frame(width:98,height:80)
@@ -45,7 +41,9 @@ struct Lobby: View {
                         .font(.system(size:20,weight:.medium,design:.serif))
                     Text(loading ? "Your saved projects will appear here." : "Enter the owner and repository above.\nThe bell rings for versions published after your first check.")
                         .font(.system(size:13)).foregroundStyle(ivory.opacity(0.78)).multilineTextAlignment(.center).frame(maxWidth:285)
-                }.frame(maxWidth:.infinity,maxHeight:.infinity)
+                }.padding(18).background(ink,in:RoundedRectangle(cornerRadius:12))
+                .overlay(RoundedRectangle(cornerRadius:12).strokeBorder(gold.opacity(0.5)))
+                .frame(maxWidth:.infinity,maxHeight:.infinity)
             } else {
                 ScrollView {
                     VStack(spacing:9) {
@@ -55,20 +53,27 @@ struct Lobby: View {
             }
             HStack {
                 Image(systemName:"clock")
-                Text("Hourly checks · Includes pre-releases")
+                Text("Hourly · Includes pre-releases")
                 Spacer()
-                Image(systemName:"diamond.fill")
-            }.font(.system(size:12,weight:.medium)).foregroundStyle(gold)
+                Text("\(count) unseen")
+                if count > 1 {
+                    Button("Mark all seen") { desk.markAllSeen() }
+                        .buttonStyle(.plain).padding(.horizontal,10).frame(height:26)
+                        .foregroundStyle(ink).background(BrassPlate())
+                }
+            }.font(.system(size:11,weight:.medium)).foregroundStyle(gold)
+                .padding(.horizontal,9).frame(height:34).background(ink,in:RoundedRectangle(cornerRadius:7))
         }
-        .padding(18).background(ink)
+        .padding(18)
         .overlay(RoundedRectangle(cornerRadius:13).strokeBorder(gold.opacity(0.68)).padding(6))
         .padding(4).background(Marble()).foregroundStyle(ivory)
         .environment(\.locale,Locale(identifier:"en_US"))
     }
     func card(_ p:Project) -> some View {
-        VStack(alignment:.leading,spacing:5) {
+        VStack(alignment:.leading,spacing:3) {
             HStack {
                 Text(p.name).font(.system(size:14,weight:.semibold)).lineLimit(1).truncationMode(.middle).help(p.name)
+                    .padding(.horizontal,12).frame(height:26).foregroundStyle(ink).background(BrassPlate())
                 if p.unseen { Text("NEW").tracking(1).font(.system(size:10,weight:.bold)).foregroundStyle(gold) }
                 Spacer()
                 if removing == p.id {
@@ -80,7 +85,7 @@ struct Lobby: View {
             }
             if let item = p.latest {
                 Button { Task { await desk.open(p) } } label: {
-                    VStack(alignment:.leading,spacing:5) {
+                    VStack(alignment:.leading,spacing:3) {
                         HStack {
                             Text(item.tag_name).font(.system(size:18,weight:.semibold,design:.serif)).lineLimit(1).help(item.tag_name)
                             Spacer()
@@ -94,10 +99,19 @@ struct Lobby: View {
                 Text(p.checked == nil ? "Checking releases…" : "No published releases yet.")
             }
             if let error = p.error { Text(error).foregroundStyle(gold) }
-            if let checked = p.checked {
+            HStack {
+                if let checked = p.checked {
                 Text((p.error == nil ? "Checked " : "Last success ") + Edition.date(checked,time:true)).font(.system(size:11)).foregroundStyle(ivory.opacity(0.68))
+                }
+                Spacer()
+                if p.unseen {
+                    Button("Mark seen") { desk.markSeen(p) }
+                        .font(.system(size:12,weight:.semibold)).foregroundStyle(gold)
+                        .padding(.horizontal,8).frame(height:23)
+                        .overlay(RoundedRectangle(cornerRadius:5).strokeBorder(gold.opacity(0.65)))
+                }
             }
-        }.font(.system(size:13)).buttonStyle(.plain).padding(11)
+        }.font(.system(size:13)).buttonStyle(.plain).padding(.horizontal,11).padding(.vertical,8)
         .background(Color(white:0.115),in:RoundedRectangle(cornerRadius:8))
         .overlay(RoundedRectangle(cornerRadius:8).strokeBorder(gold.opacity(p.unseen ? 0.48 : 0.13)))
     }

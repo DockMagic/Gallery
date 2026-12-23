@@ -1,0 +1,11 @@
+{
+ "slug": "android-shell",
+ "name": "Android Shell",
+ "kind": "skin",
+ "category": "Sci-Fi Interfaces",
+ "complexity": 3,
+ "summary": "A satin-white ceramic Dock with fitted plates that lift to reveal a soft cyan glow.",
+ "style": "minimal robotic industrial design, satin gloss, precise seams",
+ "animation": "Seams breathe faintly and the hovered plate unlatches and lifts.",
+ "permissions": []
+}

@@ -67,6 +67,10 @@ struct Ledger: Codable {
     var selected: UUID?
     var amount = "", interest = ""
     var total: Int { debts.reduce(0){$0+$1.left} }
+    var fraction: Double {
+        let base = debts.reduce(0){$0+$1.original}
+        return base == 0 ? 1 : Double(total)/Double(base)
+    }
     var melted: Int {
         let base = debts.reduce(0){$0+$1.original}
         return base == 0 ? 0 : (base-total)*100/base
@@ -140,7 +144,29 @@ struct Ledger: Codable {
     func encoded() throws -> String { String(decoding:try JSONEncoder().encode(self),as:UTF8.self) }
     static func decode(_ s:String) throws -> Ledger { try JSONDecoder().decode(Self.self,from:Data(s.utf8)) }
 }
+struct Melt {
+    let id: UUID
+    let rowStart: Double
+    let tileStart: Double
+    let start = Date()
+    func progress(at date: Date) -> Double {
+        min(1,max(0,date.timeIntervalSince(start)/1.1))
+    }
+}
+
 @MainActor final class Store: ObservableObject {
+    @Published var melt: Melt?
+    func recordPayment() -> Bool {
+        guard let debt = book.debts.first(where:{$0.id == book.selected}) else { return false }
+        let event = Melt(id:debt.id,rowStart:debt.fraction,tileStart:book.fraction)
+        guard book.pay() else { return false }
+        melt = event
+        Task {
+            try? await Task.sleep(for:.milliseconds(1200))
+            if melt?.start == event.start { melt = nil }
+        }
+        return true
+    }
     static let shared = Store()
     @Published var ready = false
     @Published var failed = false

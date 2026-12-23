@@ -1,0 +1,14 @@
+{
+ "slug": "decision-seals",
+ "name": "Decision Register",
+ "kind": "widget",
+ "category": "Office & Meetings",
+ "complexity": 2,
+ "summary": "Keep a numbered record of what your team decided, why it chose that path, and when to look again.",
+ "style": "bound ledger of charters with crimson wax seals and serif type",
+ "animation": "A seal presses onto the page when a decision is recorded.",
+ "permissions": [
+  "notifications",
+  "files.save"
+ ]
+}

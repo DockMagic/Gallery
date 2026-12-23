@@ -1,0 +1,11 @@
+{
+ "slug": "speckled-enamel",
+ "name": "Speckled Enamel",
+ "kind": "skin",
+ "category": "Drinks & Kitchen",
+ "complexity": 1,
+ "summary": "Glossy white enamel, fine blue-grey speckles and a rounded navy rim give the Dock the familiar look of old kitchenware.",
+ "style": "honest utilitarian enamel, crisp rim, soft gloss",
+ "animation": "A single highlight travels round the hovered rim.",
+ "permissions": []
+}

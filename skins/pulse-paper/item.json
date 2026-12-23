@@ -1,0 +1,11 @@
+{
+ "slug": "pulse-paper",
+ "name": "Pulse Paper",
+ "kind": "skin",
+ "category": "Science & Medicine",
+ "complexity": 2,
+ "summary": "Turn your Dock into a roll of rose-pink chart paper with a heartbeat that follows your pointer.",
+ "style": "medical chart print, fine grid, single pen line",
+ "animation": "Grid feeds slowly and a pulse line draws around the hovered slip.",
+ "permissions": []
+}

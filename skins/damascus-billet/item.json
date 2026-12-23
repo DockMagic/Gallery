@@ -1,0 +1,11 @@
+{
+ "slug": "damascus-billet",
+ "name": "Damascus Billet",
+ "kind": "skin",
+ "category": "Metal & Machines",
+ "complexity": 3,
+ "summary": "Broad, irregular layers of light steel and gunmetal glow with forge heat around the tile under your pointer.",
+ "style": "blacksmith forged steel",
+ "animation": "Orange heat creeps along the layer lines and cools.",
+ "permissions": []
+}

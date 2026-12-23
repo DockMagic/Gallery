@@ -1,0 +1,11 @@
+{
+ "slug": "finish-by",
+ "name": "Finish Line",
+ "kind": "widget",
+ "category": "Reading & Writing",
+ "complexity": 2,
+ "summary": "Turn a book deadline into a daily page target that adjusts as you read.",
+ "style": "side view of a clothbound book with silk ribbon",
+ "animation": "The ribbon marker slides deeper into the pages after each update.",
+ "permissions": []
+}

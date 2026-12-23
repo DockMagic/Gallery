@@ -1,0 +1,11 @@
+{
+ "slug": "capiz-parol",
+ "name": "Capiz Panes",
+ "kind": "skin",
+ "category": "Festivals & Folklore",
+ "complexity": 3,
+ "summary": "A softly lit capiz shell Dock inspired by the coloured panes of a Filipino Christmas parol.",
+ "style": "luminous shell craft",
+ "animation": "Lantern light chases slowly around the ring.",
+ "permissions": []
+}

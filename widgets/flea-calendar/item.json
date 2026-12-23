@@ -1,0 +1,13 @@
+{
+ "slug": "flea-calendar",
+ "name": "Flea Calendar",
+ "kind": "widget",
+ "category": "Pets",
+ "complexity": 2,
+ "summary": "Keep your pets’ treatment dates together in a little paw-print booklet.",
+ "style": "vet vaccination booklet with round stickers",
+ "animation": "A sticker lands on the date and presses flat.",
+ "permissions": [
+  "notifications"
+ ]
+}

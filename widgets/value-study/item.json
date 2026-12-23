@@ -1,0 +1,14 @@
+{
+ "slug": "value-study",
+ "name": "Value Squint",
+ "kind": "widget",
+ "category": "Art & Photo",
+ "complexity": 4,
+ "summary": "Turn a reference photo into two to five flat greys to plan the lights and darks of a painting.",
+ "style": "charcoal study clipped to a paint-stained easel board",
+ "animation": "The image dissolves between value counts.",
+ "permissions": [
+  "files.read",
+  "files.save"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "croc-emboss",
+ "name": "Croc Emboss",
+ "kind": "skin",
+ "category": "Animal Patterns",
+ "complexity": 2,
+ "summary": "Bottle-green leather wraps the Dock in a pressed crocodile pattern with polished brass corners.",
+ "style": "luxury accessory leather, deep gloss",
+ "animation": "A buffing shine sweeps the hovered panel.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "herringbone-parquet",
+ "name": "Herringbone Parquet",
+ "kind": "skin",
+ "category": "Wood & Stone",
+ "complexity": 3,
+ "summary": "Pale oak planks turn the Dock into a well-kept parquet floor with a freshly waxed glow under the pointer.",
+ "style": "warm architectural woodwork",
+ "animation": "A slow polish sheen crosses the hovered panel once.",
+ "permissions": []
+}

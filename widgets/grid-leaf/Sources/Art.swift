@@ -27,43 +27,98 @@ struct Paper:View {
     }
 }
 
-func blade(_ context:GraphicsContext,_ origin:CGPoint,_ angle:Double,_ length:Double,_ color:Color,_ fraction:Double = 1,_ broad:Bool = false) {
-    var g = context
-    g.translateBy(x:origin.x,y:origin.y)
-    g.rotate(by:.radians(angle))
-    g.scaleBy(x:length,y:length*(broad ? 1.42 : 1))
-    func pt(_ x:Double,_ y:Double)->CGPoint { CGPoint(x:x,y:y) }
-    var leaf = Path()
-    leaf.move(to:.zero)
-    leaf.addCurve(to:pt(1,0),control1:pt(0.18,-0.46),control2:pt(0.72,-0.21))
-    leaf.addCurve(to:.zero,control1:pt(0.75,0.25),control2:pt(0.28,0.38))
-    g.fill(leaf,with:.color(paper))
-    var fill = g
-    fill.clip(to:leaf)
-    fill.fill(Path(CGRect(x:0,y:-0.5,width:fraction,height:1)),with:.color(color))
-    g.stroke(leaf,with:.color(ink),lineWidth:broad ? 0.039 : 0.027)
-    var veins = Path()
-    veins.move(to:pt(-0.13,0.016))
-    veins.addQuadCurve(to:pt(0.91,0),control:pt(0.4,-0.065))
-    for i in 1...(broad ? 3 : 2) {
-        let x = Double(i)*0.19
-        for sign in [-1.0,1.0] {
-            veins.move(to:pt(x,-0.02))
-            veins.addQuadCurve(to:pt(x+0.14,sign*(0.21-x*0.11)),control:pt(x+0.1,sign*0.06))
-        }
-    }
-    g.stroke(veins,with:.color(ink.opacity(0.86)),lineWidth:broad ? 0.028 : 0.021)
+let bands = ["Very Low","Low","Moderate","High","Very High"]
+func fillLevel(_ band:String) -> Double {
+    guard let index = bands.firstIndex(of:band) else { return 0 }
+    return [1,0.69,0.5,0.32,0.17][index]
 }
+
 struct Sprig:View {
     let band:String
     var body:some View {
         Canvas { g,s in
             let d = min(s.width,s.height)
-            let levels = ["Very Low","Low","Moderate","High","Very High"]
-            let i = levels.firstIndex(of:band)
-            let colors = [Color.mint,moss,Color.orange,clay,Color.red]
-            blade(g,CGPoint(x:s.width/2-d*0.29,y:s.height/2+d*0.3),-0.77,d*0.96,i.map{ colors[$0] } ?? fern,i.map { 1-Double($0)*0.20 } ?? 0,true)
+            g.translateBy(x:s.width/2,y:s.height/2)
+            g.scaleBy(x:d,y:d)
+            var leaf = Path()
+            leaf.move(to:CGPoint(x:-0.29,y:0.3))
+            leaf.addCurve(to:CGPoint(x:0.39,y:-0.4),control1:CGPoint(x:-0.52,y:-0.24),control2:CGPoint(x:0.04,y:-0.4))
+            leaf.addCurve(to:CGPoint(x:-0.29,y:0.3),control1:CGPoint(x:0.39,y:0.12),control2:CGPoint(x:0.15,y:0.49))
+            g.fill(leaf,with:.color(paper))
+            if let i = bands.firstIndex(of:band) {
+                let colors = [Color.mint,moss,Color.orange,clay,Color.red]
+                var fill = g
+                fill.clip(to:leaf)
+                let y = 0.35-0.76*fillLevel(band)
+                fill.fill(Path(CGRect(x:-0.5,y:y,width:1,height:1)),with:.color(colors[i]))
+                if i > 0 {
+                    fill.fill(Path(CGRect(x:-0.5,y:y,width:1,height:0.029)),with:.color(ink.opacity(0.7)))
+                }
+            }
+            g.stroke(leaf,with:.color(ink),lineWidth:0.043)
+            var veins = Path()
+            veins.move(to:CGPoint(x:-0.38,y:0.4))
+            veins.addQuadCurve(to:CGPoint(x:0.32,y:-0.33),control:CGPoint(x:-0.1,y:0))
+            for x in [-0.2,-0.04,0.11] {
+                veins.move(to:CGPoint(x:x,y:-x-0.038))
+                veins.addQuadCurve(to:CGPoint(x:x-0.05,y:-x-0.22),control:CGPoint(x:x,y:-x-0.13))
+                veins.move(to:CGPoint(x:x,y:-x-0.038))
+                veins.addQuadCurve(to:CGPoint(x:x+0.19,y:-x+0.02),control:CGPoint(x:x+0.1,y:-x-0.03))
+            }
+            g.stroke(veins,with:.color(ink),lineWidth:0.029)
         }
+    }
+}
+
+// Draw in local coordinates with the midrib along the x axis.
+func specimen(_ context:GraphicsContext, at base:CGPoint, sign:Double, angle:Double,
+              length:Double, fuel:String) {
+    let variety = ["wind","gas","nuclear","solar","imports","biomass","hydro","other","coal"].firstIndex(of:fuel) ?? 0
+    let teeth = 10-variety%5
+    let breadth = [0.21,0.26,0.19,0.29,0.22,0.27,0.18,0.24,0.2][variety]
+    var g = context
+    g.translateBy(x:base.x,y:base.y)
+    g.scaleBy(x:sign,y:1)
+    g.rotate(by:.radians(angle))
+    func point(_ x:Double,_ y:Double) -> CGPoint { CGPoint(x:length*x,y:length*y) }
+    func edge(_ x:Double) -> Double { breadth*pow(max(0,sin(.pi*x)),0.78)*(1.2-0.45*x) }
+    var leaf = Path()
+    leaf.move(to:.zero)
+    for n in 1...teeth {
+        let x = Double(n)/Double(teeth), notch = x-0.32/Double(teeth)
+        leaf.addLine(to:point(notch,-edge(notch)*0.85))
+        leaf.addLine(to:point(x,-edge(x)))
+    }
+    for n in (1...teeth).reversed() {
+        let x = Double(n)/Double(teeth), notch = x-0.32/Double(teeth)
+        leaf.addLine(to:point(x,edge(x)))
+        leaf.addLine(to:point(notch,edge(notch)*0.85))
+    }
+    leaf.closeSubpath()
+    g.fill(leaf,with:.color(variety%2 == 0 ? moss : Color(red:0.39,green:0.64,blue:0.45)))
+    g.stroke(leaf,with:.color(ink),style:StrokeStyle(lineWidth:0.9,lineJoin:.round))
+    g.clip(to:leaf)
+    var hatch = Path()
+    for n in 1..<teeth {
+        let x = Double(n)/Double(teeth)
+        for side in [-1.0,1.0] {
+            hatch.move(to:point(x-0.14,0))
+            hatch.addQuadCurve(to:point(x,side*edge(x)),control:point(x-0.04,side*edge(x)*0.5))
+        }
+        hatch.move(to:point(x-0.10,0))
+        hatch.addLine(to:point(x+0.04,edge(x)))
+    }
+    g.stroke(hatch,with:.color(ink.opacity(0.8)),lineWidth:0.52)
+    g.fill(Path(CGRect(x:0,y:-0.52,width:length,height:1.04)),with:.color(ink))
+}
+
+struct Branch {
+    let reach:Double
+    let leaf:Double
+    init(share:Double,largest:Double) {
+        let ratio = min(1,max(0,share/max(1,largest)))
+        reach = 7+76*ratio
+        leaf = share > 0 ? 8+48*ratio : 0
     }
 }
 
@@ -74,51 +129,65 @@ struct Plant:View {
     @State private var opened = Date()
     var body:some View {
         let sources = mix.sorted { $0.perc > $1.perc }
+        let rows = Double(max(5,(sources.count+1)/2))
         ZStack {
             DMAnimation(c,fps:12) { seconds in
                 Canvas { g,s in
-                    let mid = s.width/2, h = s.height
-                    let gap = h/Double(max(5,(sources.count+1)/2))
-                    let elapsed = c.isPreview || reduced ? 5 : Date().timeIntervalSince(opened)
+                    let mid = s.width/2, ground = s.height-9
+                    let gap = ground/rows
+                    let still = c.isPreview || reduced
+                    let elapsed = still ? 5 : Date().timeIntervalSince(opened)
                     var stem = Path()
-                    stem.move(to:CGPoint(x:mid,y:h-2))
-                    stem.addCurve(to:CGPoint(x:mid,y:16),control1:CGPoint(x:mid,y:h*0.7),control2:CGPoint(x:mid,y:h*0.45))
-                    g.stroke(stem,with:.color(ink),lineWidth:2)
-                    blade(g,CGPoint(x:mid,y:17),-1.42+sin(seconds*1.7)*0.09,15,moss)
+                    stem.move(to:CGPoint(x:mid,y:ground))
+                    stem.addLine(to:CGPoint(x:mid,y:gap*0.5))
+                    g.stroke(stem,with:.color(ink),lineWidth:2.2)
+                    var soil = Path()
+                    soil.move(to:CGPoint(x:mid-48,y:ground+1))
+                    soil.addQuadCurve(to:CGPoint(x:mid+48,y:ground+1),control:CGPoint(x:mid,y:ground-3))
+                    for n in -9...9 {
+                        let x = mid+Double(n)*4
+                        soil.move(to:CGPoint(x:x,y:ground+2))
+                        soil.addLine(to:CGPoint(x:x-3,y:ground+Double(6-abs(n)%3)))
+                    }
+                    g.stroke(soil,with:.color(ink),lineWidth:0.85)
                     for (i,f) in sources.enumerated() {
                         let sign:Double = i%2 == 0 ? -1 : 1
-                        let y = h-gap*(Double(i/2)+0.5)
+                        let y = ground-gap*(Double(i/2)+0.5)
                         let t = min(1,max(0,elapsed*0.85-Double(i)*0.045))
                         let growth = 1-pow(1-t,3)
-                        let reach = min(mid-150, (mid-150)*f.perc/max(1,sources.first?.perc ?? 1))
-                        let width = (11+reach)*growth
-                        let tip = CGPoint(x:mid+sign*width,y:y)
+                        let b = Branch(share:f.perc,largest:sources.first?.perc ?? 1)
+                        let width = b.reach*growth, size = b.leaf*growth
+                        let tip = CGPoint(x:mid+sign*width,y:y+size*0.13)
                         var branch = Path()
-                        branch.move(to:CGPoint(x:mid,y:y+gap*0.42))
-                        branch.addQuadCurve(to:tip,control:CGPoint(x:mid+sign*width*0.34,y:y-2))
+                        branch.move(to:CGPoint(x:mid,y:y+gap*0.39))
+                        branch.addQuadCurve(to:tip,control:CGPoint(x:mid+sign*width*0.36,y:tip.y))
                         g.stroke(branch,with:.color(ink),lineWidth:1.45)
-                        if f.perc > 0 && growth > 0.02 {
-                            let sway = 0.10*sin(seconds*1.9+Double(i)*1.6)+0.045*sin(seconds*3.1+Double(i))
-                            let angle = sign > 0 ? -0.32 : Double.pi+0.32
-                            let size = (12+min(23,reach*0.42))*growth
-                            blade(g,tip,angle+sway,size,i%3 == 0 ? moss : Color(red:0.32,green:0.59,blue:0.38))
-                            if f.perc > 6 {
-                                blade(g,CGPoint(x:tip.x-sign*size*0.35,y:y+1),angle+sign*0.98+sway,size*0.65,moss)
-                            }
+                        let sway = still ? 0 : 0.067*sin(seconds*1.9+Double(i)*1.6)+0.03*sin(seconds*3.1+Double(i))
+                        if size > 0.5 {
+                            specimen(g,at:tip,sign:sign,angle:-0.13+sway,length:size,fuel:f.fuel)
+                        } else if b.leaf == 0 {
+                            let bud = Path(ellipseIn:CGRect(x:tip.x-2.5,y:y-2.5,width:5,height:5))
+                            g.fill(bud,with:.color(paper))
+                            g.stroke(bud,with:.color(ink),lineWidth:1.2)
                         }
+                        let anchor = mid+sign*(mid-94)
+                        var leader = Path()
+                        leader.move(to:CGPoint(x:anchor,y:y))
+                        leader.addLine(to:CGPoint(x:mid+sign*(width+size+4),y:y))
+                        g.stroke(leader,with:.color(fern.opacity(0.78)),style:StrokeStyle(lineWidth:0.8,dash:[2,2]))
+                        g.fill(Path(ellipseIn:CGRect(x:anchor-1.5,y:y-1.5,width:3,height:3)),with:.color(fern))
                     }
                 }
             }
             ForEach(sources.indices,id:\.self) { i in
                 let f = sources[i]
                 GeometryReader { geo in
-                    let rows = Double(max(5,(sources.count+1)/2))
-                    HStack(spacing:3) {
+                    HStack(spacing:2) {
                         Text(f.fuel.capitalized)
                         Spacer(minLength:0)
                         Text(String(format:"%g%%",f.perc)).monospacedDigit().bold()
-                    }.font(.system(size:12)).frame(width:98)
-                    .position(x:i%2 == 0 ? 49 : geo.size.width-49,y:geo.size.height*(1-(Double(i/2)+0.5)/rows))
+                    }.font(.system(size:12)).lineLimit(1).minimumScaleFactor(0.85).frame(width:88)
+                    .position(x:i%2 == 0 ? 44 : geo.size.width-44,y:(geo.size.height-9)*(1-(Double(i/2)+0.5)/rows))
                 }
             }
         }.onAppear { opened = Date() }

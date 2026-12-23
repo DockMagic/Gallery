@@ -1,0 +1,13 @@
+{
+ "slug": "metar-strip",
+ "name": "Metar Strip",
+ "kind": "widget",
+ "category": "Weather & Space",
+ "complexity": 4,
+ "summary": "Study a real airport weather report one group at a time on a printed strip in a cockpit-style holder.",
+ "style": "Air traffic flight strips in a slotted rack",
+ "animation": "A new report slides into the strip holder like a freshly printed strip.",
+ "permissions": [
+  "network:aviationweather.gov"
+ ]
+}

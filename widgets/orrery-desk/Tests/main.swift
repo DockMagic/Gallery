@@ -24,9 +24,33 @@ expectEqual(SkyBook.read(nil), book)
 for day in [SkyDate.range.lowerBound, -1, 0, 59, SkyDate.range.upperBound] { book.toggle(day) }
 book.toggle(-10000000)
 expectEqual(book.days,[SkyDate.range.upperBound,59,0,-1,SkyDate.range.lowerBound])
-expectEqual(SkyBook.read(book.encoded),book)
-book.toggle(0)
-expectEqual(SkyBook.read(book.encoded)?.days.contains(0),false)
+do {
+    let saved = try book.encoded()
+    expectEqual(SkyBook.read(saved),book)
+    book.toggle(0)
+    let updated = try book.encoded()
+    expectEqual(SkyBook.read(updated)?.days.contains(0),false)
+    let empty = try SkyBook().encoded()
+    expectEqual(SkyBook.read(empty),SkyBook())
+    expectEqual(SkyBook.read(#"{"days":[59,0,-1]}"#)?.days,[59,0,-1])
+} catch {
+    expect(false, "Saved skies should encode successfully")
+}
+
+final class FailingEncoder: JSONEncoder, @unchecked Sendable {
+    enum Failure: Error { case simulated }
+    override func encode<T: Encodable>(_ value: T) throws -> Data {
+        throw Failure.simulated
+    }
+}
+do {
+    _ = try book.encoded(using: FailingEncoder())
+    expect(false, "An encoding failure must not produce a replacement payload")
+} catch FailingEncoder.Failure.simulated {
+    expect(true, "The save handler can catch the encoding failure")
+} catch {
+    expect(false, "Unexpected encoding error")
+}
 for malformed in ["{}","broken","{\"days\":[70000000]}","{\"days\":[1,1]}"] {
     expect(SkyBook.read(malformed) == nil,"handle bad storage")
 }

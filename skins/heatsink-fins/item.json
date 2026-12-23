@@ -1,0 +1,11 @@
+{
+ "slug": "heatsink-fins",
+ "name": "Heatsink Fins",
+ "kind": "skin",
+ "category": "Metal & Machines",
+ "complexity": 3,
+ "summary": "A deep-blue anodised aluminium heatsink carries matte black plates that glow at the edges as heat spreads through the fins.",
+ "style": "precision cooling hardware",
+ "animation": "A heat gradient spreads along the fins and recedes.",
+ "permissions": []
+}

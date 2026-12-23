@@ -26,7 +26,7 @@ struct AirPopup: View {
         let sampleSearch = c.previewExample == "Search"
         let matches = sampleSearch ? [Series(id:11,name:"Moon Harbor",premiered:"2025",genres:["Drama"]),Series(id:12,name:"Moon Patrol",premiered:"2021",genres:["Comedy"])] : m.results
         let problem = list.contains(where: \.failed)
-        return VStack(spacing:10) {
+        return VStack(spacing:8) {
             HStack {
                 Text("Tonight On Air").font(.system(size:23,weight:.black,design:.serif)).italic()
                 Spacer()
@@ -34,7 +34,7 @@ struct AirPopup: View {
                     Label(m.busy ? "Updating" : "Refresh",systemImage:"arrow.clockwise").font(.system(size:12,weight:.semibold)).frame(height:24)
                 }.disabled(m.busy)
             }
-            Cabinet(size:CGSize(width:370,height:106)) {
+            Cabinet(size:CGSize(width:370,height:106),channel:current?.id) {
                 VStack(spacing:4) {
                     Text(current == nil ? "PROGRAM GUIDE" : current?.id == list.first?.id ? "UP NEXT" : "ON YOUR LIST")
                         .tracking(2).font(.system(size:10,weight:.bold))
@@ -43,7 +43,6 @@ struct AirPopup: View {
                     Text(next.map { $0.label + "  ·  " + dateText($0) } ?? (loading || m.busy && current?.updated == nil ? "Checking the schedule" : current == nil ? "Search by title below" : current?.failed == true ? "Schedule unavailable" : "No date announced"))
                         .font(.system(size:12,weight:.medium)).lineLimit(1).minimumScaleFactor(0.87)
                 }.padding(.horizontal,12).foregroundStyle(mint)
-                .overlay { Snow(channel:current?.id) }
             }
             HStack(spacing:8) {
                 Image(systemName:"magnifyingglass")
@@ -78,7 +77,13 @@ struct AirPopup: View {
                                         }
                                         Spacer()
                                         if list.contains(where:{ $0.id == s.id }) { Text("Added") }
-                                        else { Button("Add") { m.add(s) }.disabled(m.busy).frame(width:50,height:26).background(gold,in:Capsule()).foregroundStyle(ink) }
+                                        else {
+                                            Button { m.add(s) } label: {
+                                                Text("Add").fontWeight(.bold).frame(width:54,height:28)
+                                                    .foregroundStyle(ink).background(gold,in:Capsule())
+                                                    .contentShape(Capsule())
+                                            }.disabled(m.busy)
+                                        }
                                     }.padding(10).background(cream.opacity(0.07),in:RoundedRectangle(cornerRadius:9))
                                 }
                             }
@@ -121,9 +126,11 @@ struct AirPopup: View {
                         .font(.system(size:13,weight:.bold,design:.rounded)).foregroundStyle(selected ? ink : gold)
                         .frame(width:66,height:32).background(selected ? gold : gold.opacity(0.08),in:RoundedRectangle(cornerRadius:7))
                     VStack(alignment:.leading,spacing:2) {
-                        Text(ch.show.name).font(.system(size:14,weight:.bold)).lineLimit(2)
+                        HStack {
+                            Text(ch.show.name).font(.system(size:14,weight:.bold)).lineLimit(2)
+                            if ch.failed, let stamp = ch.updated { Text("Saved \(max(0,Int(now.timeIntervalSince(stamp)/60))) min ago").font(.system(size:11)).foregroundStyle(gold).fixedSize() }
+                        }
                         Text(e.map { $0.label + " · " + dateText($0) } ?? (ch.failed ? "Schedule unavailable" : ch.updated == nil ? "Checking schedule" : "No date announced")).font(.system(size:11))
-                        if ch.failed, let stamp = ch.updated { Text("Saved \(max(0,Int(now.timeIntervalSince(stamp)/60))) min ago").font(.system(size:11)).foregroundStyle(gold) }
                     }
                     Spacer(minLength:0)
                 }.contentShape(Rectangle())
@@ -131,6 +138,6 @@ struct AirPopup: View {
             Button { m.remove(ch.id) } label: {
                 Image(systemName:"minus.circle").frame(width:24,height:30)
             }.accessibilityLabel("Remove " + ch.show.name)
-        }.padding(.horizontal,8).padding(.vertical,8).background(cream.opacity(selected ? 0.13 : 0.06),in:RoundedRectangle(cornerRadius:10))
+        }.padding(.horizontal,8).padding(.vertical,6).background(cream.opacity(selected ? 0.13 : 0.06),in:RoundedRectangle(cornerRadius:10))
     }
 }

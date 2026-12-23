@@ -1,0 +1,11 @@
+{
+ "slug": "syrup-waffle",
+ "name": "Syrup Waffle",
+ "kind": "skin",
+ "category": "Sweets & Bakery",
+ "complexity": 3,
+ "summary": "One long golden waffle gives every tile a slab of pale butter and a ring of crisp square pockets.",
+ "style": "appetising bakery realism with glossy syrup",
+ "animation": "Syrup fills pockets in sequence around the hovered tile and drains after.",
+ "permissions": []
+}

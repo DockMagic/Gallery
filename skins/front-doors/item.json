@@ -1,0 +1,11 @@
+{
+ "slug": "front-doors",
+ "name": "Front Doors",
+ "kind": "skin",
+ "category": "Architecture & Interiors",
+ "complexity": 3,
+ "summary": "Turn your Dock into a street of glossy navy doors with brass fittings and a glimpse of warm hall light.",
+ "style": "townhouse streetscape",
+ "animation": "The letterbox flap lifts to show warm light and closes gently.",
+ "permissions": []
+}

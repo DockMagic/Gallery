@@ -1,0 +1,11 @@
+{
+ "slug": "hoop-leather",
+ "name": "Pebbled Leather",
+ "kind": "skin",
+ "category": "Sport & Play",
+ "complexity": 2,
+ "summary": "Warm orange grain and curved black rubber seams give your Dock the look of a basketball.",
+ "style": "bold tactile sports goods",
+ "animation": "Panel squashes and rebounds once.",
+ "permissions": []
+}

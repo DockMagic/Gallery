@@ -1,0 +1,13 @@
+{
+ "slug": "leftover-tags",
+ "name": "Leftover Tags",
+ "kind": "widget",
+ "category": "Cooking",
+ "complexity": 2,
+ "summary": "See which dish to reach for first on a fridge shelf of glass boxes with handwritten tape labels.",
+ "style": "glass containers with masking tape marker labels",
+ "animation": "An eaten container slides out and the rest shuffle forward.",
+ "permissions": [
+  "notifications"
+ ]
+}

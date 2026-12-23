@@ -1,0 +1,11 @@
+{
+ "slug": "double-drum",
+ "name": "Double Drum",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 3,
+ "summary": "Train your ear by tapping Space when two steady drum patterns meet.",
+ "style": "Indigo and ochre block-printed textile",
+ "animation": "Each drum skin ripples on its beat and both rings merge on a hit.",
+ "permissions": []
+}

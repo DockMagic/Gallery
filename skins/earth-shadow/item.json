@@ -1,0 +1,11 @@
+{
+ "slug": "earth-shadow",
+ "name": "Twilight Bands",
+ "kind": "skin",
+ "category": "Sky & Weather",
+ "complexity": 1,
+ "summary": "A slim Dock in the colours of the sky opposite a sunset, with dark glass panes and a rising rose glow.",
+ "style": "quiet gradient, minimal",
+ "animation": "Rose light climbs the rim and fades.",
+ "permissions": []
+}

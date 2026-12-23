@@ -142,6 +142,10 @@ struct Album: Codable, Equatable {
             else { items[selected] = newValue }
         }
     }
+    mutating func select(_ index: Int) {
+        guard items.indices.contains(index) else { return }
+        selected = index
+    }
     mutating func add(kitten: Bool) {
         guard items.count < Self.limit else { return }
         items.append(kitten ? Sheet.kitten : Sheet(name: "Drawing \(serial)"))
@@ -162,6 +166,7 @@ struct Album: Codable, Equatable {
     }
 }
 
+@MainActor
 final class Studio: ObservableObject {
     static let shared = Studio()
     enum Phase { case loading, ready, failed }
@@ -172,36 +177,57 @@ final class Studio: ObservableObject {
     private(set) var future = [Sheet]()
     private var saving = false
     private var dirty = false
-    private var loading = false
+    private var started = false
     private let preview: Bool
-    private let key = "studio-v1.json"
+    private static let key = "studio-v1.json"
+    private let read: () async throws -> Data?
 
-    init(preview: Bool = false) { self.preview = preview }
+    init(preview: Bool = false, read: (() async throws -> Data?)? = nil) {
+        self.preview = preview
+        self.read = read ?? { try await DM.dataGet(Studio.key) }
+    }
     static func display(_ c: PopupContext) -> Studio {
         if !c.isPreview { return shared }
         let s = Studio(preview: true)
         s.phase = .ready
         if c.previewState == .loading { s.phase = .loading }
         else if c.previewState == .failed { s.phase = .failed }
-        else if c.previewState != .empty { s.album.add(kitten: true) }
+        else if c.previewState != .empty {
+            s.album.add(kitten: true)
+            // Show a long strip and the previous pose in the frames example.
+            if c.previewExample == "Frames" {
+                s.album.active.current = 6
+                s.album.active.frames += [Sheet.blank, Sheet.blank, Sheet.blank]
+            }
+        }
         return s
     }
-    @MainActor func load() async {
-        guard !preview, phase != .ready, !loading else { return }
-        loading = true
-        phase = .loading
-        defer { loading = false }
-        do {
-            if let bytes = try await DM.dataGet(key) { album = try Album.read(bytes) }
-            phase = .ready
-        } catch { phase = .failed }
+    // The Dock can replace the tile while a read is pending. The model owns
+    // the task so neither a view disappearing nor another copy restarts it.
+    @discardableResult
+    func start(retry: Bool = false) -> Task<Void, Never>? {
+        guard !preview, !started || (retry && phase == .failed) else { return nil }
+        started = true
+        if phase == .failed { phase = .loading }
+        return Task {
+            do {
+                if let bytes = try await read() {
+                    album = try await Task.detached(priority: .userInitiated) {
+                        try Album.read(bytes)
+                    }.value
+                }
+                phase = .ready
+            } catch {
+                phase = .failed
+            }
+        }
     }
     func change(_ edit: (inout Sheet) -> Void, record: Bool = true) {
         guard phase == .ready else { return }
         let original = album.active
         var result = original
         edit(&result)
-        guard result != original else { return }
+        guard result.frames.indices.contains(result.current), result != original else { return }
         if record {
             if past.count >= 80 { past.removeFirst() }
             past.append(original)
@@ -226,7 +252,10 @@ final class Studio: ObservableObject {
         guard phase == .ready else { return }
         past.removeAll()
         future.removeAll()
-        edit(&album)
+        var updated = album
+        edit(&updated)
+        guard updated.items.isEmpty ? updated.selected == 0 : updated.items.indices.contains(updated.selected) else { return }
+        album = updated
         save()
     }
     // Serialize writes and fold changes made during a write into the next snapshot.
@@ -240,10 +269,15 @@ final class Studio: ObservableObject {
             while dirty {
                 dirty = false
                 do {
-                    let bytes = try JSONEncoder().encode(album)
-                    try await DM.dataSet(key, bytes)
-                    saveError = false
-                } catch { saveError = true; break }
+                    let snapshot = album
+                    let bytes = try await Task.detached(priority: .utility) {
+                        try JSONEncoder().encode(snapshot)
+                    }.value
+                    try await DM.dataSet(Self.key, bytes)
+                    if saveError { saveError = false }
+                } catch {
+                    if !saveError { saveError = true }
+                }
             }
         }
     }

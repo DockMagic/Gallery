@@ -1,0 +1,11 @@
+{
+ "slug": "drum-shell",
+ "name": "Drum Heads",
+ "kind": "skin",
+ "category": "Stage & Music",
+ "complexity": 3,
+ "summary": "A champagne sparkle shell turns your Dock into a row of cream drumheads with polished chrome hoops.",
+ "style": "percussion hardware, glitter and chrome",
+ "animation": "A tap ripple spreads across the head.",
+ "permissions": []
+}

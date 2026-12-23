@@ -1,0 +1,11 @@
+{
+ "slug": "drone-tuner",
+ "name": "Drone Box",
+ "kind": "widget",
+ "category": "Music Practice",
+ "complexity": 3,
+ "summary": "Practise scales by ear against a warm, sustained note from a little woven-grille amplifier.",
+ "style": "tweed tube amplifier with cream chicken-head dial",
+ "animation": "The valve glow and grille ripple slowly while the drone sounds.",
+ "permissions": []
+}

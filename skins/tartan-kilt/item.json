@@ -1,0 +1,11 @@
+{
+ "slug": "tartan-kilt",
+ "name": "Kilt Pleats",
+ "kind": "skin",
+ "category": "World Textiles",
+ "complexity": 2,
+ "summary": "Green and navy tartan wraps the Dock, with a buckled kilt apron for each tile.",
+ "style": "woven wool with accurate crossing stripes and leather",
+ "animation": "Straps cinch and the crossing lines light outward from the pointer.",
+ "permissions": []
+}

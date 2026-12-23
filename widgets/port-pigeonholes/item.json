@@ -1,0 +1,11 @@
+{
+ "slug": "port-pigeonholes",
+ "name": "Port Pigeonholes",
+ "kind": "widget",
+ "category": "IT & Networks",
+ "complexity": 1,
+ "summary": "Look up a network port by number or service in a little offline mailroom.",
+ "style": "old post office sorting wall in painted green wood",
+ "animation": "An envelope drops into the matching pigeonhole and comes to rest.",
+ "permissions": []
+}

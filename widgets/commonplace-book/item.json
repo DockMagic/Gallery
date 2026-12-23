@@ -1,0 +1,13 @@
+{
+ "slug": "commonplace-book",
+ "name": "Commonplace",
+ "kind": "widget",
+ "category": "Reading & Writing",
+ "complexity": 2,
+ "summary": "Keep the lines you underline and revisit one each day in a little wine-red book.",
+ "style": "wine-bound commonplace book with drop capitals",
+ "animation": "A page lifts and turns to reveal the next quote.",
+ "permissions": [
+  "files.save"
+ ]
+}

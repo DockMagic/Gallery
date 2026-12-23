@@ -1,0 +1,11 @@
+{
+ "slug": "hard-light",
+ "name": "Hard Light",
+ "kind": "skin",
+ "category": "Sci-Fi Interfaces",
+ "complexity": 3,
+ "summary": "Each widget rests on a translucent slab of pale cyan light held between two chrome emitters.",
+ "style": "bright clinical future",
+ "animation": "Two sheets of light sweep from the emitters and meet in the middle.",
+ "permissions": []
+}

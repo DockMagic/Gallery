@@ -22,7 +22,7 @@ Open **Sets** to save up to 40 combinations with names like “Attack.” **Hist
 
 ## Motion
 
-Dice tumble, bounce off the walls, and knock into each other before settling. Animation stops between throws. Reduce Motion shows results immediately.
+Dice tumble, bounce off the walls, and knock into each other before settling with room to read each result. Locked dice stay put during rerolls. Animation stops between throws. Reduce Motion shows results immediately.
 
 ## Data and permissions
 

@@ -24,13 +24,81 @@ let honey = Color(red:1,green:0.72,blue:0.16)
 let lagoon = Color(red:0.04,green:0.42,blue:0.45)
 func heavy(_ s:Double) -> Font { .system(size:s,weight:.heavy,design:.rounded) }
 
+struct Bulbs: View {
+    let rail: Double
+    let tile: Bool
+    let lights: Celebration?
+    var body: some View {
+        Canvas { ctx, size in
+            let inset = rail/2
+            let w = size.width-rail, h = size.height-rail
+            let across = max(3,Int((w/(rail*1.65)).rounded()))
+            let down = max(2,Int((h/(rail*1.65)).rounded()))
+            let count = 2*(across+down)
+            let elapsed = lights.map { Date().timeIntervalSince($0.start) } ?? 0
+            for i in 0..<count {
+                let j = i % (across+down)
+                let x = w * Double(min(j,across))/Double(across)
+                let y = h * Double(max(0,j-across))/Double(down)
+                let reverse = i >= across+down
+                let cx = inset + (reverse ? w-x : x)
+                let cy = inset + (reverse ? h-y : y)
+                func disc(_ radius: Double, _ color: Color, _ dy: Double = 0) {
+                    let r = CGRect(x:cx-radius,y:cy-radius+dy,width:2*radius,height:2*radius)
+                    ctx.fill(Path(ellipseIn:r),with:.color(color))
+                }
+                let power = lights?.brightness(i,count:count,tile:tile,elapsed:elapsed) ?? 0
+                disc(rail*0.32,ink.opacity(0.55),rail*0.06)
+                if power>0 { disc(rail*0.49,honey.opacity(power*0.85)) }
+                disc(rail*0.265,honey)
+                disc(rail*0.265,.white.opacity(power))
+                disc(rail*0.14,cream,-rail*0.08)
+            }
+        }.allowsHitTesting(false)
+    }
+}
+
+struct PaintedTile: View {
+    let rail: Double
+    var body: some View {
+        Canvas { ctx,size in
+            let rect = CGRect(origin:.zero,size:size)
+            func layer(_ inset:Double,_ color:Color) {
+                let r = rect.insetBy(dx:inset,dy:inset)
+                ctx.fill(Path(roundedRect:r,cornerRadius:max(2,rail*1.2-inset)),with:.color(color))
+            }
+            layer(0,honey)
+            layer(max(0.6,rail*0.1),ruby)
+            layer(rail*0.88,ink)
+            layer(rail,Color(red:0.025,green:0.34,blue:0.37))
+            let face = rect.insetBy(dx:rail,dy:rail)
+            ctx.clip(to:Path(roundedRect:face,cornerRadius:2))
+            let plank = Double(face.width)/5
+            for j in 0..<5 {
+                let x = rail+Double(j)*plank
+                let board = CGRect(x:x,y:rail,width:plank-0.7,height:face.height)
+                ctx.fill(Path(board),with:.color(lagoon.opacity(j%2==0 ? 0.8 : 0.35)))
+                for k in 1...4 {
+                    let a = x+plank*Double(k)/5
+                    var grain = Path()
+                    grain.move(to:CGPoint(x:a,y:rail))
+                    grain.addCurve(to:CGPoint(x:a,y:face.maxY),control1:CGPoint(x:a+plank*0.16,y:size.height*0.36),control2:CGPoint(x:a-plank*0.2,y:size.height*0.54))
+                    ctx.stroke(grain,with:.color(.white.opacity(0.085)),lineWidth:0.7)
+                }
+            }
+        }
+    }
+}
+
 struct Marble: View {
     let d:Double
     var body: some View {
         Circle().fill(RadialGradient(colors:[.white,.cyan,.blue,Color.indigo,ink],center:UnitPoint(x:0.32,y:0.22),startRadius:0,endRadius:d*0.85))
             .overlay {
-                Capsule().fill(.white.opacity(0.62)).frame(width:d*0.87,height:d*0.16).rotationEffect(.degrees(-37))
-                Circle().fill(.white).frame(width:d*0.23).offset(x:-d*0.16,y:-d*0.25)
+                Circle().trim(from:0.56,to:0.73)
+                    .stroke(.white,lineWidth:d*0.095).frame(width:d*0.6,height:d*0.6)
+                Circle().fill(.cyan.opacity(0.8)).frame(width:d*0.12,height:d*0.12)
+                    .offset(x:d*0.18,y:d*0.28)
             }
             .overlay(Circle().strokeBorder(.white.opacity(0.74),lineWidth:1))
             .frame(width:d,height:d).shadow(color:.black.opacity(0.45),radius:1,y:2)
@@ -42,29 +110,42 @@ struct Face: View {
     var body: some View {
         let h = Double(c.size.height), w = Double(c.size.width)
         let tiny = w<43
+        let rail = min(13,max(3.7,min(w*0.10,h*0.133)))
         let full = h>=52
+        let lights = c.isPreview ? nil : g.celebration
         let loading = c.isPreview ? c.previewState == .loading || c.previewState == .failed : !g.ready
         let failed = c.isPreview ? c.previewState == .failed : g.failed
         let value = c.isPreview ? (c.previewState == .empty ? 0 : 325) : g.round.best
         let label = failed ? "Retry" : loading ? "Loading" : w<120 ? "Best" : "Today’s best"
-        HStack(spacing:w<70 ? 2 : 5) {
-            if !tiny || loading { Marble(d:tiny ? 14 : min(h*0.61,w*0.265)) }
-            if !loading || w>=62 {
+        HStack(spacing:w<85 ? 2 : 5) {
+            if !tiny || loading { Marble(d:tiny ? 14 : min(h*0.56,w*0.245)) }
+            if !loading || w>=80 {
                 VStack(spacing:0) {
-                    if (full && w>=74) || (loading && w>100) {
-                        Text(label).font(heavy(max(10,min(13,h*0.22)))).foregroundStyle(honey)
+                    if (full && w>=78) || (loading && w>100) {
+                        Text(label).font(heavy(max(10,min(13,h*0.20)))).foregroundStyle(honey)
                     }
                     if !loading {
-                        Text(String(value)).font(heavy(min(h*0.51, tiny ? 11.5 : w<70 ? 13 : w*0.245))).monospacedDigit()
+                        Text(String(value)).font(heavy(min(h*(full ? 0.44 : 0.49), tiny ? 11.5 : w<70 ? 12.5 : w*0.218))).monospacedDigit()
                     } else if w<=100 && !tiny {
                         Text(failed ? "Retry" : "Wait").font(heavy(11))
                     }
                 }
+                .background(Color(red:0.025,green:0.35,blue:0.38)
+                    .mask(LinearGradient(colors:[.clear,.black,.black,.clear],startPoint:.leading,endPoint:.trailing))
+                    .padding(.horizontal,-5))
             }
         }
-        .foregroundStyle(cream).frame(width:w,height:h)
-        .background(RoundedRectangle(cornerRadius:9).fill(c.isPressed ? ruby : c.isPopupOpen ? lagoon : ink)
-            .overlay(RoundedRectangle(cornerRadius:9).strokeBorder(c.isHovered ? cream : honey,lineWidth:c.isHovered ? 3 : 1.5)))
+        .foregroundStyle(cream).shadow(color:ink,radius:1,y:1)
+        .frame(width:w,height:h)
+        .background(PaintedTile(rail:rail))
+        .overlay {
+            if let lights, !lights.reduced {
+                DMAnimation(c,fps:16) { _ in Bulbs(rail:rail,tile:true,lights:lights) }
+            } else {
+                Bulbs(rail:rail,tile:true,lights:lights)
+            }
+        }
+        .saturation(c.isPopupOpen ? 1.35 : 1)
         .brightness(c.isHovered ? 0.09 : 0).scaleEffect(c.isPressed ? 0.88 : 0.96)
         .tileValue(loading ? label : "Today’s best \(value)")
     }
@@ -91,7 +172,6 @@ struct Mill: View {
 }
 
 struct Cabinet: View {
-    let lit:Bool
     var body: some View {
         Canvas { ctx,_ in
             func rect(_ x:Double,_ y:Double,_ w:Double,_ h:Double,_ r:Double,_ color:Color) {
@@ -112,23 +192,28 @@ struct Cabinet: View {
                     ctx.stroke(grain,with:.color(.white.opacity(0.07)),lineWidth:Double(i%3)*0.55+0.45)
                 }
             }
-            func bulb(_ x:Double,_ y:Double) {
-                if lit { rect(x-8,y-8,16,16,8,honey.opacity(0.65)) }
-                rect(x-5,y-4,10,10,5,ink.opacity(0.52))
-                rect(x-4.5,y-4.5,9,9,4.5,lit ? .white : honey)
-                rect(x-2.7,y-3,4,4,2,cream)
-            }
-            for i in 0...14 {
-                for y in [9.0,425] { bulb(11+27*Double(i),y) }
-                for x in [9.0,391] { bulb(x,35+26*Double(i)) }
-            }
             for peg in Run.pegs {
                 let x = peg.x+20,y = peg.y+20
-                rect(x-5,y-3,10,11,5,ink.opacity(0.6))
-                rect(x-4,y-4,8,8,4,honey)
-                rect(x-3,y-4,6,5,3,cream)
+                rect(x-6.5,y-4,13,14,6.5,ink.opacity(0.65))
+                rect(x-6,y-6,12,13,6,Color.brown)
+                rect(x-6,y-6,12,11,5.5,honey)
+                rect(x-5,y-6,10,9,4.5,cream)
+                rect(x-3,y-5,5,3,1.5,.white)
             }
-            for i in 1...4 { rect(17+Double(i*72),337,6,41,3,cream) }
+            for i in 0..<5 {
+                let x = 20+Double(i*72)
+                rect(x+2,338,68,43,7,Color(red:0.51,green:0.23,blue:0.09))
+                rect(x+3,338,66,41,7,Color(red:0.83,green:0.48,blue:0.16))
+                rect(x+5,340,62,39,6,ink)
+                rect(x+7,342,58,37,5,.black.opacity(0.32))
+                rect(x+9,347,54,28,5,lagoon.opacity(0.22))
+            }
+            for i in 1...4 {
+                let x = 20+Double(i*72)
+                rect(x-4,337,8,42,4,Color.brown)
+                rect(x-4,337,7,40,3.5,honey)
+                rect(x-3,338,3,36,1.5,cream)
+            }
         }.frame(width:400,height:434)
     }
 }
@@ -153,7 +238,15 @@ struct Booth: View {
     }
     func board(_ r:Round, _ active:Bool) -> some View {
         ZStack {
-            Cabinet(lit:r.last==50 && g.flight==nil)
+            Cabinet().overlay {
+                if c.isPreview && c.previewExample=="Top cup" {
+                    Bulbs(rail:17,tile:false,lights:Celebration(reduced:true))
+                } else if let lights = g.celebration, !lights.reduced {
+                    DMAnimation(c,fps:24) { _ in Bulbs(rail:17,tile:false,lights:lights) }
+                } else {
+                    Bulbs(rail:17,tile:false,lights:g.celebration)
+                }
+            }
             ZStack(alignment:.topLeading) {
                 if let run = g.flight {
                     DMAnimation(c,fps:30) { _ in
@@ -167,12 +260,14 @@ struct Booth: View {
                 HStack(spacing:0) {
                     ForEach(-2..<5,id: \.self) { index in
                         let points = r.cups[(index+5)%5]
+                        let paint = points==50 ? honey : ruby
                         VStack(spacing:0) {
-                            Capsule().fill(cream).frame(width:68,height:5)
+                            Capsule().fill(cream.gradient).frame(width:70,height:6)
                             Text(String(points)).font(heavy(21)).foregroundStyle(points==50 ? ink : cream)
-                                .frame(width:60,height:31)
-                                .background(RoundedRectangle(cornerRadius:7).fill(points==50 ? honey : ruby))
-                        }.frame(width:72)
+                                .frame(width:62,height:27)
+                                .background(RoundedRectangle(cornerRadius:6).fill(paint.gradient))
+                                .shadow(color:ink.opacity(0.5),radius:1,y:2)
+                        }.frame(width:72,height:36,alignment:.top)
                     }
                 }
                 .offset(x:slide)

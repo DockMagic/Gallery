@@ -1,15 +1,44 @@
 import Foundation
-let cities = try City.parse(sample("city.json"))
-expectEqual(cities.count,3)
+
+// Trimmed Open-Meteo responses for Paris and a search with no matches.
+let cityJSON = """
+{"results":[
+  {"id":2988507,"name":"Paris","latitude":48.85341,"longitude":2.3488,
+   "timezone":"Europe/Paris","country":"France","admin1":"Île-de-France Region"},
+  {"id":4717560,"name":"Paris","latitude":33.66094,"longitude":-95.55551,
+   "timezone":"America/Chicago","country":"United States","admin1":"Texas"}
+]}
+"""
+let noMatchesJSON = #"{"generationtime_ms":0.489373}"#
+let cities = try City.parse(Data(cityJSON.utf8))
+expectEqual(cities.count,2)
 expectEqual(cities[0].name,"Paris")
 expectEqual(cities[1].admin1,"Texas")
+expectEqual(try City.parse(Data(noMatchesJSON.utf8)).count,0)
 expectEqual(try City.parse(Data("{}".utf8)).count,0)
 expect(City.query(" A&B + ").contains("A%26B%20%2B&"),"encoded query")
-let date = Date(timeIntervalSince1970:1797951600)
-let f = try Forecast.parse(sample("rain.json"),now:date)
+// Keep twelve interval ends, the minimum for a complete forecast.
+let rainJSON = """
+{"hourly":{
+  "time":[1798027200,1798030800,1798034400,1798038000,1798041600,1798045200,
+          1798048800,1798052400,1798056000,1798059600,1798063200,1798066800],
+  "precipitation_probability":[3,0,0,0,0,0,0,0,0,0,0,0]
+}}
+"""
+let date = Date(timeIntervalSince1970:1798023600)
+let f = try Forecast.parse(Data(rainJSON.utf8),now:date)
 expectEqual(f.start,date)
-expectEqual(f.values.count,12)
-expectEqual(cities[0].time(f.hour(9)),"01:00")
+expectEqual(f.values,[3,0,0,0,0,0,0,0,0,0,0,0])
+expectEqual(cities[0].time(f.hour(9)),"21:00")
+expectEqual(cities[0].time(f.hour(12)),"00:00")
+
+for body in ["{", ""] {
+    let data = Data(body.utf8)
+    expect((try? City.parse(data)) == nil,"reject invalid city response")
+    expect((try? Forecast.parse(data,now:date)) == nil,"reject invalid forecast response")
+}
+let emptyHours = #"{"hourly":{"time":[],"precipitation_probability":[]}}"#
+expect((try? Forecast.parse(Data(emptyHours.utf8),now:date)) == nil,"reject empty hours")
 let saved = Saved(city:cities[0],forecast:f,draft:"München")
 let restored = Saved.read(saved.encoded)
 expectEqual(restored.draft,saved.draft)
@@ -58,3 +87,7 @@ for (u,hit) in Opening.impacts {
     expect(Opening(phase:0).drop(u,hit:hit) == nil,"quiet before")
     expect(Opening(phase:1).drop(u,hit:hit) == nil,"quiet after")
 }
+
+expectEqual(InkDrop.height(0),19)
+expectEqual(InkDrop.height(100),48)
+expect((1...100).allSatisfy { InkDrop.height($0) > InkDrop.height($0-1) },"larger drops for higher odds")

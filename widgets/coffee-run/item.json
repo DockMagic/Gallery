@@ -1,0 +1,11 @@
+{
+ "slug": "coffee-run",
+ "name": "Coffee Run",
+ "kind": "widget",
+ "category": "Office & Meetings",
+ "complexity": 1,
+ "summary": "Keep everyone’s usual coffee handy, build a café ticket and see whose turn it is to fetch.",
+ "style": "diner guest-check pad with green lines and ballpoint scrawl",
+ "animation": "Each order writes itself in handwriting and the check tears off when done.",
+ "permissions": []
+}

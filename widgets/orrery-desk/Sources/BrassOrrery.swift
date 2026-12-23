@@ -50,7 +50,8 @@ final class Library: ObservableObject {
         Task {
             defer { busy = false }
             do {
-                try await DM.storageSet(Self.key,next.encoded)
+                let payload = try next.encoded()
+                try await DM.storageSet(Self.key,payload)
                 book = next
                 error = false
             } catch { self.error = true }

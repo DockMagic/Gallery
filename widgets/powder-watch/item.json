@@ -1,0 +1,14 @@
+{
+ "slug": "powder-watch",
+ "name": "Powder Watch",
+ "kind": "widget",
+ "category": "Fitness & Sport",
+ "complexity": 2,
+ "summary": "Find the snowiest day below your wind limit with a painted snow stake in the blue mountains.",
+ "style": "vintage alpine travel poster with a painted snow stake",
+ "animation": "Flakes fall and pile to the forecast height, then stop.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:api.open-meteo.com"
+ ]
+}

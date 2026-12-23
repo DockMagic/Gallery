@@ -1,0 +1,11 @@
+{
+ "slug": "noon-shadows",
+ "name": "Noon Shadows",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 3,
+ "summary": "Steer a little lizard across a sunlit tiled courtyard, gathering figs between trips into the shade.",
+ "style": "Sun-bleached Mediterranean patio seen from above",
+ "animation": "Shadows sweep like sundial hands and the lizard reddens in the sun.",
+ "permissions": []
+}

@@ -42,7 +42,16 @@ enum Flavor: String, Codable, CaseIterable {
     }
 }
 
-struct Batch: Codable, Equatable {
+private let surnames = [
+    "Briarwick", "Vellmere", "Quillford", "Fennlow", "Tallowby",
+    "Dappleton", "Elmsway", "Brindlewell", "Larkvale", "Thistlemar",
+    "Wrenfell", "Mallowden", "Pindlebrook", "Asterly", "Hushcroft",
+    "Willowick", "Cloverby", "Finchmoor", "Orlenwood", "Sorrelwyn"
+]
+private let streetEnds = ["haven", "wick", "crest", "mere", "grove", "ford", "brook"]
+private let streetTypes = ["Lane", "Street", "Road", "Avenue", "Way", "Drive", "Court", "Place"]
+
+struct Batch: Codable, Hashable {
     var kind: Kind = .paragraphs
     var flavor: Flavor = .latin
     var count = 2
@@ -52,7 +61,9 @@ struct Batch: Codable, Equatable {
               (1...20).contains(b.count), (0..<1000000).contains(b.seed) else { return Batch() }
         return b
     }
-    var saved: String { String(decoding: try! JSONEncoder().encode(self), as: UTF8.self) }
+    func saved() throws -> String {
+        String(decoding: try JSONEncoder().encode(self), as: UTF8.self)
+    }
     var items: [String] {
         let p = flavor.parts, roots = flavor.roots
         func sentence(_ i: Int) -> String {
@@ -62,7 +73,7 @@ struct Batch: Codable, Equatable {
         return (0..<count).map { index in
             let i = seed + index
             let first = roots[i%10] + ["li","sy","kin","lo","bee"][(i/10)%5]
-            let last = roots[(i+3)%10]+"fiction"
+            let last = surnames[(i*7 + i/50) % surnames.count]
             switch kind {
             case .paragraphs: return (0..<3).map { sentence(i*3+$0) }.joined(separator: " ")
             case .sentences: return sentence(i)
@@ -74,7 +85,7 @@ struct Batch: Codable, Equatable {
                 }
             case .names: return first+" "+last
             case .emails: return (first+"."+last+"@example.invalid").lowercased()
-            case .addresses: return "\(i%999+1) \(roots[i%10])paper Lane, Mockville, Nowhereland 00000"
+            case .addresses: return "\(i%999+1) \(roots[i%10])\(streetEnds[(i*3)%streetEnds.count]) \(streetTypes[i%streetTypes.count]), Mockville, Nowhereland 00000"
             }
         }
     }
@@ -86,6 +97,18 @@ final class PressModel: ObservableObject {
     @Published var batch = Batch()
     @Published var ready = false
     @Published var copied = false
+    @Published private(set) var cutStart: Date?
+    private var finishCut: Task<Void,Never>?
+    private(set) var runNumber = 0
+    private func snip() {
+        runNumber &+= 1
+        finishCut?.cancel()
+        cutStart = Date()
+        finishCut = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1.1))
+            if !Task.isCancelled { cutStart = nil }
+        }
+    }
     private var subscription: AnyCancellable?
     private var saving: Task<Void,Never>?
     private var feedback: Task<Void,Never>?
@@ -99,14 +122,17 @@ final class PressModel: ObservableObject {
     }
     func change(_ edit: (inout Batch)->Void) {
         guard ready else { return }
+        feedback?.cancel()
         copied = false
         var next = batch
         edit(&next)
         batch = next
+        snip()
         let previous = saving
         saving = Task { [next] in
             await previous?.value
-            try? await DM.storageSet("press", next.saved)
+            guard let value = try? next.saved() else { return }
+            try? await DM.storageSet("press", value)
         }
     }
     func regenerate() {
@@ -114,7 +140,7 @@ final class PressModel: ObservableObject {
     }
     func copy(fresh: Bool) {
         guard ready else { return }
-        if fresh { regenerate() }
+        if fresh { regenerate() } else { snip() }
         let output = batch.output
         feedback?.cancel()
         feedback = Task { @MainActor in

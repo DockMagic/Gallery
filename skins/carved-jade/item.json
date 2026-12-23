@@ -1,0 +1,11 @@
+{
+ "slug": "carved-jade",
+ "name": "Jade Ring",
+ "kind": "skin",
+ "category": "Gems & Jewellery",
+ "complexity": 2,
+ "summary": "One long piece of polished jade fades from creamy white to apple green, with soft patches of russet at each tip.",
+ "style": "waxy polished translucent stone",
+ "animation": "A translucent glow spreads through the hovered rim.",
+ "permissions": []
+}

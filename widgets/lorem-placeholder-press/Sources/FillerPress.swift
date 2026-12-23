@@ -15,7 +15,7 @@ struct FillerPress: DockWidget {
     var tileChrome: TileChrome { .fullBleed }
     var handlesGlyphTier: Bool { true }
     var previewStates: [PreviewState] { [.empty,.loading] }
-    var previewExamples: [String] { ["Addresses"] }
+    var previewExamples: [String] { ["Addresses","Snipping"] }
     var popupSizing: PopupSizing {
         let size = CGSize(width:460,height:520)
         return PopupSizing(preferred:size,min:size,max:size)
@@ -25,55 +25,114 @@ struct FillerPress: DockWidget {
 }
 
 private struct CuttingMat: View {
+    var tile = false
     var body: some View {
         Canvas { context, size in
             var grid = Path()
-            for x in stride(from:0.0,to:size.width,by:16) {
+            for x in stride(from:0.0,to:size.width,by:tile ? 9:16) {
                 grid.move(to:CGPoint(x:x,y:0))
                 grid.addLine(to:CGPoint(x:x,y:size.height))
             }
-            for y in stride(from:0.0,to:size.height,by:16) {
+            for y in stride(from:0.0,to:size.height,by:tile ? 9:16) {
                 grid.move(to:CGPoint(x:0,y:y))
                 grid.addLine(to:CGPoint(x:size.width,y:y))
             }
-            context.stroke(grid,with:.color(.white.opacity(0.105)),lineWidth:0.6)
+            context.stroke(grid,with:.color(.white.opacity(tile ? 0.26:0.105)),lineWidth:0.6)
         }.background(mat)
+    }
+}
+
+struct CutPhase {
+    let time: Double
+    var progress: Double { min(1,max(0,time/0.56)) }
+    func landing(_ index:Int) -> Double {
+        let t = min(1,max(0,(time-0.56-Double(min(index,4))*0.05)/0.32))
+        return t*t*(3-2*t)
+    }
+}
+
+// Two hinged halves close five times as the cut advances.
+private struct Snip: View {
+    let phase: CutPhase
+    let diameter: CGFloat
+    var body: some View {
+        GeometryReader { geo in
+            let d = diameter
+            let x = d/2 + (geo.size.width-d)*phase.progress
+            Rectangle().fill(paper).frame(height:d*0.18)
+                .position(x:geo.size.width/2,y:d*0.41)
+            Rectangle().fill(mat).frame(width:x,height:max(1,d*0.07))
+                .position(x:x/2,y:d/2)
+            ForEach([-1,1],id:\.self) { sign in
+                ZStack {
+                    Capsule().fill(Color.white).frame(width:d*0.75,height:d*0.09).offset(x:d*0.07)
+                    Circle().strokeBorder(coral,lineWidth:d*0.08).frame(width:d*0.31,height:d*0.31)
+                        .offset(x:-d*0.32,y:CGFloat(sign)*d*0.11)
+                }.frame(width:d,height:d)
+                .rotationEffect(.degrees(-Double(sign)*(3+23*abs(sin(phase.progress*5*Double.pi)))))
+                .position(x:x,y:d/2)
+            }
+            Circle().fill(ink).frame(width:d*0.12,height:d*0.12).position(x:x,y:d/2)
+        }.frame(height:diameter).shadow(color:.black.opacity(0.65),radius:1,y:1)
+        .allowsHitTesting(false)
     }
 }
 
 private struct PressTile: View {
     let c: TileContext
     @ObservedObject var model = PressModel.shared
+    @Environment(\.accessibilityReduceMotion) var reduced
     var body: some View {
+        if !reduced, !c.isPreview, let start = model.cutStart {
+            DMAnimation(c, fps: 24) { _ in face(CutPhase(time: -start.timeIntervalSinceNow)) }
+        } else { face(CutPhase(time:c.isPreview && c.previewExample == "Snipping" ? 0.28 : 2)) }
+    }
+    func face(_ phase: CutPhase) -> some View {
         let h = c.size.height, w = c.size.width
-        let glyph = c.tier == .glyph
         let kind = c.isPreview ? (c.previewExample == "Addresses" ? Kind.addresses : .paragraphs) : model.batch.kind
         let loading = c.isPreview ? c.previewState == .loading : !model.ready
         let copied = !c.isPreview && model.copied
-        let narrow = w < 75
-        let label = loading ? "Press" : copied ? "Copied" : narrow ? kind.short : kind.rawValue
+        let label = copied ? "Copied" : w < 75 ? kind.short : kind.rawValue
         let tiny = w < 44
-        let top = tiny ? 0 : h*0.42
-        VStack(spacing:0) {
-            if !tiny { HStack(spacing:5) {
-                Image(systemName:"scissors").font(.system(size:min(top*0.72,26),weight:.bold))
-                    .rotationEffect(.degrees(c.isHovered ? -14 : -5)).foregroundStyle(coral)
-                if w > 105 && !glyph {
-                    Text("Filler Press").font(.system(size:min(14,h*0.26),weight:.bold,design:.serif)).foregroundStyle(paper)
+        let top = tiny ? 4 : h*0.41
+        let land = phase.landing(0)
+        let blade = min(30,h*0.5)
+        let lift = tiny ? 1 : h*0.11
+        let tab = min(10,h*0.15)
+        return VStack(spacing:0) {
+            HStack(spacing:5) {
+                if !tiny {
+                    Image(systemName:"scissors").font(.system(size:min(top*0.65,26),weight:.bold))
+                        .rotationEffect(.degrees(c.isHovered ? -14 : -5)).foregroundStyle(coral)
+                    if w > 105 && c.tier != .glyph {
+                        Text("Filler Press").font(.system(size:min(14,h*0.26),weight:.bold,design:.serif)).foregroundStyle(paper).background(mat)
+                    }
                 }
-            }.frame(height:top) }
-            Text(label).font(w < 112 ? .custom("AvenirNextCondensed-Bold",size:tiny ? 11 : min(h*0.40, w*0.24)) : .system(size:h*0.36,weight:.bold,design:.serif))
-                .lineLimit(1).minimumScaleFactor(0.72)
+            }.frame(height:top).opacity(phase.progress < 1 ? 0 : 1)
+            Text(label)
+                .font(w < 112 ? .custom("AvenirNextCondensed-Bold",size:tiny ? 11 : min(h*0.40,w*0.24)) : .system(size:h*0.35,weight:.bold,design:.serif))
+                .lineLimit(1).minimumScaleFactor(0.72).foregroundStyle(ink).opacity(loading ? 0:min(1,land*3))
                 .padding(.horizontal,2).frame(maxWidth:.infinity,maxHeight:.infinity)
-                .foregroundStyle(ink).background(copied || c.isHovered ? tape : paper)
+                .background((copied || c.isHovered ? tape : paper).shadow(color:.black.opacity(0.46),radius:1.6,y:2))
+                .overlay(alignment:.top) {
+                    Rectangle().fill(tape.opacity(0.92)).frame(width:w*0.24,height:tab)
+                        .rotationEffect(.degrees(7)).offset(x:-w*0.26,y:-tab*0.65).opacity(land)
+                }
+                .overlay(alignment:.top) {
+                    if phase.progress < 1 {
+                        Snip(phase:phase,diameter:blade).offset(y:tiny ? -2 : -blade*0.48)
+                    }
+                }
+                .rotationEffect(.degrees(-1.65*land))
+                .offset(y:-lift*(1-land)).opacity(loading ? 0.62:1)
                 .tileAction("copy",label:"Copy new "+kind.rawValue.lowercased())
-                .padding(.horizontal,tiny ? 2:4).padding(.bottom,tiny ? 3:4).padding(.top,tiny ? 3:0)
+                .padding(.horizontal,tiny ? 2:max(4,w*0.045)).padding(.bottom,max(3,h*0.105))
         }
         .frame(width:w,height:h)
-        .background(mat).clipShape(RoundedRectangle(cornerRadius:7))
+        .background(CuttingMat(tile:true)).clipShape(RoundedRectangle(cornerRadius:7))
         .overlay(RoundedRectangle(cornerRadius:7).strokeBorder(c.isPopupOpen ? coral : tape.opacity(c.isHovered ? 1:0.25),lineWidth:c.isPopupOpen ? 2:1))
         .opacity(c.isPressed ? 0.65:1)
-        .tileValue(label)
+        .tileValue(loading ? "Loading" : label)
     }
 }
 
@@ -124,12 +183,10 @@ private struct Board: View {
                 }
             }.frame(maxWidth:.infinity).background(mat)
             ScrollView {
-                VStack(spacing:14) {
-                    ForEach(Array(batch.items.enumerated()),id:\.offset) { n, line in
-                        strip(line,n)
-                    }
-                }.padding(.horizontal,9).padding(.vertical,12)
-            }.id(batch.saved)
+                if !reduced, !c.isPreview, let start = model.cutStart {
+                    DMAnimation(c, fps:24) { _ in strips(CutPhase(time:-start.timeIntervalSinceNow)) }
+                } else { strips(CutPhase(time:c.isPreview && c.previewExample == "Snipping" ? 0.28 : 2)) }
+            }.id(model.runNumber)
             HStack(spacing:12) {
                 Button { model.regenerate() } label: {
                     Label("New batch",systemImage:"shuffle").frame(maxWidth:.infinity).frame(height:40)
@@ -149,8 +206,12 @@ private struct Board: View {
             Image(systemName:delta>0 ? "plus":"minus").font(.system(size:14,weight:.bold)).frame(width:32,height:32)
         }.disabled(!(1...20).contains(batch.count+delta)).accessibilityLabel(delta>0 ? "Increase quantity":"Decrease quantity")
     }
-    func strip(_ line:String,_ index:Int) -> some View {
-        Strip(line:line,index:index,headline:batch.kind == .headlines,animate:!reduced && !c.isPreview)
+    func strips(_ phase:CutPhase) -> some View {
+        VStack(spacing:14) {
+            ForEach(Array(batch.items.enumerated()),id:\.offset) { n, line in
+                Strip(line:line,index:n,headline:batch.kind == .headlines,phase:phase)
+            }
+        }.padding(.horizontal,9).padding(.vertical,22)
     }
 }
 
@@ -158,24 +219,23 @@ private struct Strip: View {
     let line:String
     let index:Int
     let headline:Bool
-    let animate:Bool
-    @State private var landed = false
+    let phase:CutPhase
     var body: some View {
+        let land = phase.landing(index)
         Text(line).font(.custom(headline ? "Georgia-Bold":"Georgia",size:headline ? 18:15))
             .lineSpacing(3).foregroundStyle(ink).fixedSize(horizontal:false,vertical:true)
             .padding(.horizontal,16).padding(.vertical,13).frame(maxWidth:.infinity,alignment:.leading)
-            .background(paper)
+            .background(paper.shadow(color:.black.opacity(0.32),radius:2,y:3))
             .overlay(alignment:.top) {
                 Rectangle().fill(tape.opacity(0.88)).frame(width:52,height:13)
-                    .rotationEffect(.degrees(index%2 == 0 ? -7:5)).offset(x:index%2 == 0 ? -110:110,y:-7)
-            }.shadow(color:.black.opacity(0.32),radius:2,y:3)
-            .rotationEffect(.degrees(index%2 == 0 ? -0.7:0.8))
-            .offset(y:animate && !landed ? -14:0)
-            .opacity(animate && !landed ? 0:1)
-            .onAppear {
-                if animate {
-                    withAnimation(.spring(duration:0.42,bounce:0.16).delay(Double(min(index,4))*0.055)) { landed = true }
+                    .rotationEffect(.degrees(index%2 == 0 ? -7:5)).offset(x:index%2 == 0 ? -110:110,y:-7).opacity(land)
+            }
+            .overlay(alignment:.top) {
+                if index == 0 && phase.progress < 1 {
+                    Snip(phase:phase,diameter:28).offset(y:-13)
                 }
             }
+            .rotationEffect(.degrees((index%2 == 0 ? -0.7:0.8)*land))
+            .offset(y:-9*(1-land))
     }
 }

@@ -1,0 +1,14 @@
+{
+ "slug": "pipe-frost",
+ "name": "Pipe Frost",
+ "kind": "widget",
+ "category": "Home & Repairs",
+ "complexity": 2,
+ "summary": "See the coldest of the next seven nights at your cottage and keep a checklist ready for each cold spell.",
+ "style": "frosted cottage window with outdoor thermometer",
+ "animation": "Frost crystals creep over the pane in proportion to the cold.",
+ "permissions": [
+  "network:api.open-meteo.com",
+  "network:geocoding-api.open-meteo.com"
+ ]
+}

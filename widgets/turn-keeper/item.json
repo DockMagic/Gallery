@@ -1,0 +1,11 @@
+{
+ "slug": "turn-keeper",
+ "name": "Turn Keeper",
+ "kind": "widget",
+ "category": "Family & Kids",
+ "complexity": 1,
+ "summary": "See who gets the front seat, picks the film or takes the next turn at any shared privilege.",
+ "style": "painted wooden coat-hook rail with enamel pins",
+ "animation": "The used pin slides to the back of its row and swings to a stop.",
+ "permissions": []
+}

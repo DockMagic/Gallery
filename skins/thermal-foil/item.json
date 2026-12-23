@@ -1,0 +1,11 @@
+{
+ "slug": "thermal-foil",
+ "name": "Thermal Blanket",
+ "kind": "skin",
+ "category": "Space & Physics",
+ "complexity": 3,
+ "summary": "Wrap your Dock in crinkled satellite gold with a soft champagne foil cushion under each tile.",
+ "style": "glossy crumpled foil, tactile quilting, warm highlights",
+ "animation": "Reflections drift slowly and the hovered cushion inflates.",
+ "permissions": []
+}

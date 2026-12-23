@@ -5,7 +5,7 @@ for x in 10...350 {
     let run = Run(Double(x),a)
     let f = run.frames.last!
     stalls += run.nudges
-    expect(f.p.y==344 && f.p.x>=9 && f.p.x<=351 && (1...4).allSatisfy { abs(f.p.x-Double($0*72))>=11.99 },"landing \(x)")
+    expect(f.p.y==344 && f.p.x>=9 && f.p.x<=351 && (1...4).allSatisfy { abs(f.p.x-Double($0*72))>=12.99 },"landing \(x)")
     slots.insert(run.slot)
     for i in 0...1 where abs(f.angles[i]-a[i])>0.01 { spins[i]+=1 }
 }
@@ -20,11 +20,20 @@ for i in 1...10 {
 }
 r.land(0)
 expectEqual(r.score,500,"ten only")
-let restored = try! Round.parse(r.encoded)
-expect(restored.left==0 && restored.best==500 && restored.cups==r.cups,"save")
+do {
+    let restored = try Round.parse(r.encoded())
+    expect(restored.left==0 && restored.best==500 && restored.cups==r.cups,"save")
+} catch {
+    expect(false,"Save round trip failed: \(error)")
+}
+var invalid = r
+invalid.aim = .nan
+expect((try? invalid.encoded()) == nil, "Nonfinite aim fails encoding safely")
+invalid.aim = 180
+expect((try? invalid.encoded()) != nil, "Corrected aim can be saved again")
 expect((try? Round.parse("bad"))==nil,"bad JSON")
 r.left = -1
-expect((try? Round.parse(r.encoded))==nil,"invalid count")
+expect((try? Round.parse(r.encoded()))==nil,"invalid count")
 var cal = Calendar(identifier:.gregorian)
 cal.timeZone = TimeZone(secondsFromGMT:7*3600)!
 r.day = Date(timeIntervalSince1970:61198)
@@ -39,4 +48,17 @@ for i in 0...1 {
     tilted[i] += .pi/12
     let changed = Run(x,tilted)
     expect(initial.frames.map{$0.p} != changed.frames.map{$0.p},"mill changes path")
+}
+
+let chase = Celebration(reduced:false)
+let still = Celebration(reduced:true)
+for i in 0..<60 {
+    let t = Double(i)/60 * Celebration.duration/2
+    expect(chase.brightness(i,count:60,tile:false,elapsed:t)>0.999,"chase reaches bulb")
+    expect(still.brightness(i,count:60,tile:false,elapsed:t)==1,"static lights")
+}
+for tile in [true,false] {
+    expect(chase.brightness(0,count:60,tile:tile,elapsed:0)==1,"lights start on impact")
+    expect(chase.brightness(0,count:60,tile:tile,elapsed:0.3125)==0,"lights dim")
+    expect(chase.brightness(0,count:60,tile:tile,elapsed:2.5)==0,"lights settle")
 }

@@ -1,0 +1,13 @@
+{
+ "slug": "school-bag-check",
+ "name": "Bag Check",
+ "kind": "widget",
+ "category": "Family & Kids",
+ "complexity": 2,
+ "summary": "See how many things still need packing for the next school day.",
+ "style": "open canvas satchels with stitched item patches",
+ "animation": "A ticked patch drops into its bag and the flap buckles when all are in.",
+ "permissions": [
+  "notifications"
+ ]
+}

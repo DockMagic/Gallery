@@ -1,9 +1,48 @@
 import Foundation
-let live = Reading.parse(sample("now.json"))
-let history = Reading.parse(sample("noaa-planetary-k-index.json"))
-let forecast = Reading.parse(sample("noaa-planetary-k-index-forecast.json"),forecast:true)
-print(live.count,history.count,forecast.count,live.last as Any,forecast.first as Any)
-expect(!live.isEmpty && history.count >= 24 && !forecast.isEmpty,"real feeds")
+
+// Short excerpts from the three NOAA feeds used by SkyModel.load.
+// json/planetary_k_index_1m.json
+let liveJSON = """
+[
+    {"time_tag":"2026-12-23T06:31:00","kp_index":0,"estimated_kp":0.00,"kp":"0Z"},
+    {"time_tag":"2026-12-23T06:32:00","kp_index":0,"estimated_kp":0.33,"kp":"0P"}
+]
+"""
+// products/noaa-planetary-k-index.json
+let historyJSON = """
+[
+    {"time_tag":"2026-12-16T00:00:00","Kp":1.67,"a_running":6,"station_count":8},
+    {"time_tag":"2026-12-16T03:00:00","Kp":2.33,"a_running":9,"station_count":8}
+]
+"""
+// products/noaa-planetary-k-index-forecast.json
+let forecastJSON = """
+[
+    {"time_tag":"2026-12-16T00:00:00","kp":1.67,"observed":"observed","noaa_scale":null},
+    {"time_tag":"2026-12-23T21:00:00","kp":2.33,"observed":"estimated","noaa_scale":null},
+    {"time_tag":"2026-12-24T00:00:00","kp":4.33,"observed":"predicted","noaa_scale":null}
+]
+"""
+let live = Reading.parse(Data(liveJSON.utf8))
+let history = Reading.parse(Data(historyJSON.utf8))
+let forecast = Reading.parse(Data(forecastJSON.utf8), forecast: true)
+let utc = ISO8601DateFormatter()
+expectEqual(live, [
+    Reading(date: utc.date(from: "2026-12-23T06:31:00Z")!, kp: 0),
+    Reading(date: utc.date(from: "2026-12-23T06:32:00Z")!, kp: 0.33)
+])
+expectEqual(history, [
+    Reading(date: utc.date(from: "2026-12-16T00:00:00Z")!, kp: 1.67),
+    Reading(date: utc.date(from: "2026-12-16T03:00:00Z")!, kp: 2.33)
+])
+expectEqual(forecast, [
+    Reading(date: utc.date(from: "2026-12-23T21:00:00Z")!, kp: 2.33),
+    Reading(date: utc.date(from: "2026-12-24T00:00:00Z")!, kp: 4.33)
+])
+let brokenJSON = #"[{"time_tag":"2026-12-23T06:32:00","estimated_kp":"#
+expectEqual(Reading.parse(Data(brokenJSON.utf8)), [])
+expectEqual(Reading.parse(Data("[]".utf8)), [])
+
 let testData = Data("""
 [{"time_tag":"2024-02-29 23:59:00","Kp":"4.33"},{"time_tag":"2024-02-29T23:59:00Z","Kp":5},{"time_tag":"bad","kp":4},{"time_tag":"2024-02-29T21:00:00","kp":10},{"time_tag":"2024-02-29T18:00:00","kp":-1}]
 """.utf8)
@@ -41,6 +80,13 @@ let demo = SkyState.demo(date)
 expectEqual(demo.bars(date,future:false).compactMap{$0}.count,24)
 expectEqual(demo.bars(date,future:true).first!,demo.forecast.first)
 expectEqual(demo.bars(date.addingTimeInterval(10800),future:false).last!,nil)
-if let now = live.last?.date {
-    print("Available bars",state.bars(now,future:false).compactMap{$0}.count,state.bars(now,future:true).compactMap{$0}.count)
-}
+let emptySlots = [Reading?](repeating:nil,count:24)
+expectEqual(SkyState().bars(date,future:false),emptySlots)
+expectEqual(SkyState().bars(date,future:true),emptySlots)
+expectEqual(SkyState(forecast:[point]).bars(date,future:true),emptySlots)
+expectEqual(SkyState(forecast:[Reading(date:date,kp:1)]).bars(date,future:true).count,1)
+expectEqual(CurtainLight(kp:1).strength,0)
+expectEqual(CurtainLight(kp:5).strength,1)
+expect(CurtainLight(kp:0).opacity < CurtainLight(kp:1).opacity,"Quiet when unavailable")
+expect(CurtainLight(kp:5.3).opacity > 4*CurtainLight(kp:1).opacity,"Bright active curtains")
+expectEqual(CurtainLight(kp:9).opacity,1)

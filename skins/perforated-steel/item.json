@@ -1,0 +1,11 @@
+{
+ "slug": "perforated-steel",
+ "name": "Punched Mesh",
+ "kind": "skin",
+ "category": "Geometry & Minimal",
+ "complexity": 2,
+ "summary": "A single sheet of matte white powder-coated steel wraps the Dock, with warm amber light shining through staggered rows of round holes.",
+ "style": "precise industrial minimalism",
+ "animation": "Light spreads ring by ring through the holes around the hovered plate.",
+ "permissions": []
+}

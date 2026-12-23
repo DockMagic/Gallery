@@ -1,0 +1,60 @@
+import Foundation
+var cal = Calendar(identifier:.gregorian)
+cal.timeZone = TimeZone.current
+let start = cal.date(from:DateComponents(year:2024,month:2,day:28,hour:23,minute:59)) ?? Date()
+expect(Trial.make("  ","10","3") == nil,"blank name")
+expect(Trial.make("Bean","0","3") == nil,"zero tested")
+expect(Trial.make("Bean","1.1","3") == nil,"fraction")
+expect(Trial.make("Bean","3","-2") == nil,"negative wait")
+expect(Trial.make("Bean","3","36501") == nil,"too long")
+expect(Trial.make("Bean",String(repeating:"9",count:600),"3") == nil,"overflow")
+expect(Trial.make("Bean","999999999","36500") != nil,"upper limits")
+if let t = Trial.make(" Bean ","12","2",now:start,calendar:cal) {
+    expectEqual(t.name,"Bean")
+    expectEqual(t.left(start,cal),2)
+    expectEqual(t.left(start.addingTimeInterval(60),cal),1)
+    expectEqual(cal.component(.month,from:t.due),3)
+    expectEqual(cal.component(.day,from:t.due),1)
+    var j = Journal(trials:[t])
+    expect(!j.finish(t.id,"3",now:start),"too early")
+    expect(!j.finish(t.id,"13",now:t.due),"too many")
+    expect(!j.finish(t.id,"-1",now:t.due),"negative sprouts")
+    expect(j.finish(t.id,"8",now:t.due),"ready")
+    expect(!j.finish(t.id,"5",now:t.due),"no double entry")
+    expectEqual(j.trials.first?.result,"66.67% · Sow 1.5× thicker")
+    var zero = t
+    zero.sprouts = 0
+    expectEqual(zero.result,"0% · No sprouts")
+    zero.sprouts = 12
+    expect(zero.result.contains("100%"),"all")
+    j.days = "8"
+    j.alerts = false
+    do {
+        let saved = try Journal.read(j.encoded())
+        expectEqual(saved.history["bean"]?.first?.sprouts,8)
+        expectEqual(saved.days,"8")
+        expectEqual(saved.alerts,false)
+        expect(saved.active.isEmpty,"finished removed from queue")
+        let old = try Journal.read(String(decoding:JSONEncoder().encode([t]),as:UTF8.self))
+        expectEqual(old.active.first?.name,"Bean")
+    } catch {expect(false,"round trip")}
+} else {expect(false,"valid test")}
+expect((try? Journal.read("{bad")) == nil,"damaged journal")
+expect(Journal().active.isEmpty,"empty")
+let bean = Trial(name:"Bean",tested:17,due:Date(),sprouts:11)
+let layout = SeedGrid(bean,limit:60,aspect:4.6)
+expectEqual(layout.count,17)
+expectEqual((0..<17).filter{layout.hasRoot($0)}.count,11)
+expect(layout.columns*layout.rows >= 17,"grid fits")
+let huge = Trial(name:"Pea",tested:999999999,due:Date(),sprouts:1)
+expectEqual(SeedGrid(huge,limit:60,aspect:4.6).rooted,1)
+expectEqual(SeedGrid(huge,limit:6,aspect:2.4).count,6)
+let one = Trial(name:"Dill",tested:1,due:Date(),sprouts:1)
+expectEqual(SeedGrid(one,limit:6,aspect:2.4).rooted,1)
+let pending = Trial(name:"Mint",tested:5,due:start)
+let later = Trial(name:"Basil",tested:12,due:start.addingTimeInterval(86400))
+let mixed = Journal(trials:[bean,pending,later])
+expectEqual(mixed.readyCount(start),1)
+expectEqual(mixed.readyCount(later.due),2)
+expectEqual(mixed.latest?.id,bean.id)
+expectEqual(mixed.active.first?.id,pending.id)

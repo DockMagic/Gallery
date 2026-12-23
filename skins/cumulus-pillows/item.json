@@ -1,0 +1,11 @@
+{
+ "slug": "cumulus-pillows",
+ "name": "Cumulus Pillows",
+ "kind": "skin",
+ "category": "Sky & Weather",
+ "complexity": 2,
+ "summary": "Each widget rides a white cloud in a clear cornflower blue sky.",
+ "style": "soft volumetric clouds, friendly",
+ "animation": "Puffs billow out and settle.",
+ "permissions": []
+}

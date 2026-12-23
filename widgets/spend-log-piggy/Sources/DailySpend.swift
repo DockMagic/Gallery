@@ -26,12 +26,12 @@ let gold = Color(red:1,green:0.68,blue:0.12)
 func roundFont(_ s:CGFloat,_ w:Font.Weight = .bold)->Font { .system(size:s,weight:w,design:.rounded) }
 
 struct Pig: View {
-    let thin:Bool
+    let fullness:CGFloat
     let pulse:Int
     @Environment(\.accessibilityReduceMotion) var reduce
     var body:some View {
         GeometryReader { geo in
-            let s = min(geo.size.width,geo.size.height)
+            let s = min(geo.size.width,geo.size.height * 0.81)
             ZStack {
                 Ellipse().fill(berry.opacity(0.22)).frame(width:s*0.76,height:s*0.12).offset(y:s*0.423)
                 ForEach([-1.0,1.0],id:\.self) { d in
@@ -54,16 +54,57 @@ struct Pig: View {
                     Capsule().fill(ink).frame(width:s*0.054,height:s*0.095).offset(x:d*s*0.077,y:s*0.125)
                 }
             }.frame(width:s,height:s)
-            .scaleEffect(x:thin ? 0.66 : 1,y:1)
-            .keyframeAnimator(initialValue:CGFloat(1),trigger:reduce ? 0 : pulse) { v,k in
-                v.scaleEffect(x:2-k,y:k,anchor:.bottom)
+            .scaleEffect(x:fullness,y:1)
+            .animation(reduce ? nil : .easeInOut(duration:0.32),value:fullness)
+            .keyframeAnimator(initialValue:CGFloat(1),trigger:reduce ? 0 : pulse) { pig,t in
+                let motion = Deposit(reduce ? 1 : t)
+                pig.scaleEffect(x:1 + motion.squash * 0.38,y:1 - motion.squash,anchor:.bottom)
+                    .offset(x:s * motion.shake)
+                    .overlay {
+                        if motion.coin > 0 {
+                            Circle().fill(gold.gradient)
+                                .overlay(Circle().strokeBorder(.yellow,lineWidth:s*0.021))
+                                .overlay {
+                                    if s > 32 {
+                                        Image(systemName:"star.fill").foregroundStyle(.white).font(.system(size:s*0.14))
+                                    }
+                                }
+                                .frame(width:s*0.29,height:s*0.29)
+                                .scaleEffect(motion.coin)
+                                .offset(y:s * motion.y)
+                        }
+                    }
             } keyframes: { _ in
-                LinearKeyframe(1,duration:0.23)
-                CubicKeyframe(0.84,duration:0.13)
-                CubicKeyframe(1.04,duration:0.18)
-                CubicKeyframe(1,duration:0.22)
+                MoveKeyframe(0)
+                LinearKeyframe(1,duration:0.78)
             }
+            .position(x:geo.size.width/2,y:geo.size.height*0.59)
         }
+    }
+}
+
+// Time runs from zero to one per purchase. One is also the resting pose.
+struct Deposit {
+    let coin, y, squash, shake: CGFloat
+    init(_ t: CGFloat) {
+        let fall = min(1,t/0.4)
+        y = -0.56 + 0.26 * fall * fall
+        coin = min(1, (1-fall)*2.5)
+        let bounce = max(0,(t-0.4)/0.6)
+        let decay = max(0,1-bounce)
+        squash = 0.19 * sin(2 * .pi * bounce) * decay
+        shake = 0.035 * sin(4 * .pi * bounce) * decay
+    }
+}
+
+struct RestingPig: View {
+    let failed: Bool
+    let size: CGFloat
+    var body: some View {
+        VStack(spacing:0) {
+            Pig(fullness:1,pulse:0).frame(width:size,height:size).opacity(0.55)
+            Text(failed ? "Storage unavailable" : "Loading").font(roundFont(15)).foregroundStyle(ink.opacity(0.75))
+        }.frame(maxWidth:.infinity,maxHeight:.infinity).background(paper)
     }
 }
 
@@ -74,26 +115,49 @@ struct DailySpendTile:View {
         let b = ledger.face(c.isPreview,c.previewState,c.previewExample)
         let w = c.size.width, h = c.size.height
         let tiny = h < 30
-        let stacked = h >= 56 && w < h*1.56
-        let showPig = w >= h*1.56 && w >= 60
-        let s = min(h*0.81,w*0.37)
+        let stacked = h >= 50 && w < h*1.56
+        let compact = !tiny && !stacked && w < 56
         let setup = b.allowance == 0
         let loading = c.previewState == .loading || (!c.isPreview && !ledger.ready)
-        let value = loading ? (tiny ? "Wait" : "Please") : setup ? "Set" : short(b.left,limit:w > 98 ? 6 : (w >= 47 ? 5 : 3))
-        let label = loading ? "Wait" : setup ? "Limit" : b.word
-        HStack(spacing:0) {
-            if showPig { Pig(thin:b.left < 0,pulse:ledger.pulse).frame(width:s,height:s) }
-            VStack(spacing:-1) {
-                if stacked { Pig(thin:b.left < 0,pulse:ledger.pulse).frame(width:h*0.41,height:h*0.41) }
-                Text(value).font(roundFont(stacked ? h*0.29 : max(11,min(h*0.39,w*0.31)),.heavy)).monospacedDigit().minimumScaleFactor(0.62)
-                if !tiny { Text(label).font(roundFont(max(10,h*(stacked ? 0.16 : 0.20)))).foregroundStyle(berry).minimumScaleFactor(0.9) }
-            }.frame(maxWidth:.infinity)
-        }.lineLimit(1).foregroundStyle(ink).padding(.horizontal,3)
+        let status = ledger.failed && !c.isPreview ? "Error" : "Loading"
+        let value = setup ? "Set" : short(b.left,limit:tiny ? 2 : compact ? 4 : w > 98 ? 6 : 5)
+        let pig = Pig(fullness:b.pigWidth,pulse:ledger.pulse)
+        let number = Text(value).font(roundFont(stacked ? h*0.29 : max(11,min(h*0.39,w*0.31)),.heavy)).monospacedDigit().minimumScaleFactor(0.65)
+        let label = Text(setup ? "Limit" : b.word).font(roundFont(max(10,h*(stacked ? 0.16 : 0.20)))).foregroundStyle(berry)
+        HStack(spacing:1) {
+            if loading {
+                let side = min(h*0.76,w*0.38)
+                VStack(spacing:0) {
+                    pig.frame(width:tiny ? 18 : side,height:tiny ? 18 : min(side,h-20)).opacity(0.55)
+                    if w >= 46 && !tiny {
+                        Text(status).font(roundFont(max(10,h*0.14))).foregroundStyle(ink.opacity(0.75))
+                    }
+                }
+            } else if tiny {
+                pig.frame(width:11,height:15)
+                number
+            } else if compact {
+                VStack(spacing:-1) {
+                    HStack(spacing:1) {
+                        pig.frame(width:14,height:15)
+                        number
+                    }
+                    label
+                }
+            } else {
+                if !stacked { pig.frame(width:w*0.36,height:h*0.91) }
+                VStack(spacing:-1) {
+                    if stacked { pig.frame(width:h*0.42,height:h*0.42) }
+                    number
+                    label
+                }.frame(maxWidth:.infinity)
+            }
+        }.lineLimit(1).foregroundStyle(ink).padding(.horizontal,tiny || compact ? 1 : 3)
         .frame(width:w-2,height:h-3)
         .background(LinearGradient(colors:[.white,blush,c.isHovered ? pink : Color(red:1,green:0.72,blue:0.77)],startPoint:.topLeading,endPoint:.bottomTrailing),in:RoundedRectangle(cornerRadius:h*0.29))
         .overlay(RoundedRectangle(cornerRadius:h*0.29).strokeBorder(c.isPopupOpen ? berry : .white.opacity(0.8),lineWidth:c.isPopupOpen ? 2 : 1))
         .scaleEffect(c.isPressed ? 0.92 : 1)
-        .tileValue(setup ? "Set daily allowance" : money(b.left) + " left today")
+        .tileValue(loading ? status : setup ? "Set daily allowance" : money(b.left) + " left today")
         .onAppear { if !c.isPreview { ledger.sync() } }
         .onReceive(NotificationCenter.default.publisher(for:.NSCalendarDayChanged)) { _ in if !c.isPreview { ledger.sync() } }
     }

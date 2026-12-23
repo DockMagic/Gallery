@@ -1,0 +1,11 @@
+{
+ "slug": "flash-to-thunder",
+ "name": "Flash Count",
+ "kind": "widget",
+ "category": "Science & Math",
+ "complexity": 1,
+ "summary": "Time the gap between lightning and thunder from indoors to estimate how far away a strike was.",
+ "style": "ink weather-station logbook with storm-violet watercolor",
+ "animation": "A sound ring expands from the flash mark until you tap for thunder.",
+ "permissions": []
+}

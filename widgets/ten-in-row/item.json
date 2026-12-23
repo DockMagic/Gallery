@@ -1,0 +1,11 @@
+{
+ "slug": "ten-in-row",
+ "name": "Ten Clean",
+ "kind": "widget",
+ "category": "Music Practice",
+ "complexity": 1,
+ "summary": "Practice a tricky passage until you can play it cleanly several times in a row.",
+ "style": "lacquered bead rail in vermilion and black",
+ "animation": "One bead slides over on success; all sweep back on a miss.",
+ "permissions": []
+}

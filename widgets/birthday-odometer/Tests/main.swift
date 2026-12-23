@@ -41,3 +41,34 @@ for record in [Record(birthday:"2000-02-29"),Record(birthday:"2000-02-29",draft:
     expectEqual(loaded,record)
 }
 expect((try? Record.decode("{")) == nil,"corrupt storage")
+
+// The Dock computes calendar days independently of popup milestone dates.
+let beforeMidnight = now.addingTimeInterval(-52369)
+expectEqual(LifeTime.dayCount(leap, beforeMidnight, cal:cal) + 1, LifeTime.dayCount(leap, now, cal:cal))
+expectEqual(LifeTime.dayCount(now, leap, cal:cal), 0)
+let restored = try! Record.decode(Record(birthday:"1999-10-01",draft:"2026-").encoded())
+expectEqual(LifeTime.dayCount(parseDay(restored.birthday)!, now, cal:cal), sampleAge.days)
+expectEqual(try! Record.decode("{\"birthday\":\"2000-02-29\"}"), Record(birthday:"2000-02-29"))
+
+expectEqual(Wheel.digit(0,row:-1),9)
+expectEqual(Wheel.digit(9,row:1),0)
+expectEqual(Wheel.phase(at:now.addingTimeInterval(0.375),from:now),0.375)
+expectEqual(Wheel.phase(at:now.addingTimeInterval(2),from:now),1)
+expectEqual(Wheel.phase(at:now.addingTimeInterval(-1),from:now),0)
+for row in -1...1 {
+    let end = Wheel.projection(row:row+1,phase:1)
+    let start = Wheel.projection(row:row,phase:0)
+    expectEqual(end.offset,start.offset)
+    expectEqual(end.scale,start.scale)
+    expectEqual(Wheel.digit(9,row:row+1),Wheel.digit(0,row:row))
+}
+let upper = Wheel.projection(row:0,phase:0.5)
+let lower = Wheel.projection(row:1,phase:0.5)
+expectEqual(upper.offset,-lower.offset)
+expect(upper.scale < 1 && upper.scale > Wheel.projection(row:1,phase:0).scale,"foreshorten at edges")
+for date in ["2024-03-11","2024-11-04","2025-01-01"] {
+    let midnight = parseDay(date)!
+    expectEqual(Wheel.dayRoll(at:midnight.addingTimeInterval(-0.5),cal:cal),midnight.addingTimeInterval(-1))
+    expect(Wheel.dayRoll(at:midnight,cal:cal) == nil,"rest after midnight")
+    expect(Wheel.dayRoll(at:midnight.addingTimeInterval(-2),cal:cal) == nil,"rest before final second")
+}

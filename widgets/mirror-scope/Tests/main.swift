@@ -1,0 +1,40 @@
+import Foundation
+import AppKit
+var p = Pattern()
+expect(p.colors.isEmpty,"no custom colours")
+expectEqual(p.mirrors,6)
+p.add(-1)
+p.add(Int.max)
+expect(p.colors.isEmpty,"invalid colour range")
+p.add(0)
+p.add(0)
+expectEqual(p.colors.count,1)
+for i in 1...20 {p.add(i)}
+expectEqual(p.colors.count,8)
+expectEqual((0..<12).compactMap{p.slot($0)},Array(0..<8))
+expect(Pattern().slot(0) == nil,"empty palette")
+expectEqual(Pattern.step(.zero),0.0)
+expectEqual(Pattern.step(CGSize(width:0,height:CGFloat.greatestFiniteMagnitude)),0.38)
+expectEqual(Pattern.step(CGSize(width:-2,height:0)),-0.17)
+expectEqual(Pattern.step(CGSize(width:0,height:CGFloat.infinity)),0.0)
+p.filling = .petals
+p.angle = -0.42
+p.mirrors = 8
+p.draft = [0.1,0.2,0.3]
+let stored = try p.encoded()
+let restored = try Pattern.read(stored)
+expectEqual(restored,p)
+let old = try Pattern.read(#"{"mirrors":8}"#)
+expectEqual(old.mirrors,8)
+expectEqual(old.filling,Filling.glass)
+let odd = try Pattern.read(#"{"mirrors":-5,"draft":[7],"angle":1e250,"colors":[-2,42,42]}"#)
+expectEqual(odd.mirrors,6)
+expectEqual(odd.colors,[42])
+expectEqual(odd.draft,Pattern().draft)
+expect(abs(odd.angle)<7,"bounded rotation")
+expect((try? Pattern.read("broken")) == nil,"protect unreadable storage")
+expect((try? Pattern.read("{}")) == nil,"unknown schema")
+let png = Workshop.png(restored,lift:0) ?? Data()
+expectEqual(NSBitmapImageRep(data:png)?.pixelsWide,1650)
+expect(png.count > 100000,"detailed image")
+print(png.count)

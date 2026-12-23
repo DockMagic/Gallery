@@ -1,0 +1,11 @@
+{
+ "slug": "macaron-shells",
+ "name": "Macaron Shells",
+ "kind": "skin",
+ "category": "Sweets & Bakery",
+ "complexity": 2,
+ "summary": "Turn your Dock into a row of pastel macarons on pinstriped pastry paper.",
+ "style": "soft pastel patisserie",
+ "animation": "The top shell lifts and settles with a gentle squash.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "tin-ceiling",
+ "name": "Tin Ceiling",
+ "kind": "skin",
+ "category": "Metal & Machines",
+ "complexity": 2,
+ "summary": "Soft cream paint wears through to grey metal on the raised details of this pressed-tin Dock.",
+ "style": "vintage pressed metal",
+ "animation": "Highlights travel bead by bead around the hovered rim.",
+ "permissions": []
+}

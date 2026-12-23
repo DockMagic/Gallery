@@ -1,0 +1,13 @@
+{
+ "slug": "tide-ledger",
+ "name": "Tide Ledger",
+ "kind": "widget",
+ "category": "Weather & Space",
+ "complexity": 3,
+ "summary": "Plan a tidepool walk or clamming trip with a pocket-sized week of coastal tide predictions.",
+ "style": "Printed harbour tide booklet, navy ink on buff",
+ "animation": "The tile's water line eases to the current height and ripples once.",
+ "permissions": [
+  "network:api.tidesandcurrents.noaa.gov"
+ ]
+}

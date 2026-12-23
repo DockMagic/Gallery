@@ -1,0 +1,11 @@
+{
+ "slug": "guilloche-rosette",
+ "name": "Engraved Rosettes",
+ "kind": "skin",
+ "category": "Geometry & Minimal",
+ "complexity": 4,
+ "summary": "Pale sea-green waves and cream cartouches give your Dock the fine engraved detail of an old certificate.",
+ "style": "hairline engraving geometry",
+ "animation": "Phased line waves make the hovered braid and rosettes turn slowly.",
+ "permissions": []
+}

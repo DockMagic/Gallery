@@ -1,0 +1,11 @@
+{
+ "slug": "herringbone-tweed",
+ "name": "Herringbone Tweed",
+ "kind": "skin",
+ "category": "World Textiles",
+ "complexity": 1,
+ "summary": "Heathery brown wool wraps the Dock in a row of tailored pockets with a glimpse of mustard silk.",
+ "style": "country tailoring with flecked wool texture",
+ "animation": "The hovered pocket flap lifts softly to reveal its lining.",
+ "permissions": []
+}

@@ -63,7 +63,9 @@ struct Club: Codable {
     func mood(_ value:Double)->String {
         value < Double(nice) ? "Brr" : value < Double(lovely) ? "Nice" : "Lovely"
     }
-    var json:String { String(decoding:try! JSONEncoder().encode(self),as:UTF8.self) }
+    func json() throws -> String {
+        String(decoding: try JSONEncoder().encode(self), as: UTF8.self)
+    }
     static func read(_ s:String)->Club {
         guard let v = try? JSONDecoder().decode(Club.self,from:Data(s.utf8)),
               v.nice >= 0,v.nice < v.lovely,v.lovely <= 35 else {return Club()}
@@ -80,17 +82,23 @@ enum DipError:Error { case unavailable, inland }
     @Published var stale = false
     @Published var message = ""
     private var writing = false
+    private var pendingSave = false
     private func save() {
-        guard ready,!writing else {return}
+        guard ready else {return}
+        pendingSave = true
+        guard !writing else {return}
         writing = true
         Task {
-            var sent:String
-            repeat {
-                sent = club.json
-                do { try await DM.storageSet("club",sent) }
-                catch { message = "Couldn’t save changes." }
-            } while sent != club.json
-            writing = false
+            defer { writing = false }
+            while pendingSave {
+                pendingSave = false
+                do {
+                    let snapshot = try club.json()
+                    try await DM.storageSet("club", snapshot)
+                } catch {
+                    message = "Couldn’t save changes."
+                }
+            }
         }
     }
     func get<T:Decodable>(_ url:String) async throws -> T {

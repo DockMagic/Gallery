@@ -12,7 +12,7 @@ Enter up to six tasks. Each filled row has an equal chance of winning, even if y
 
 ## On the Dock
 
-Tap the die to roll again or the felt to open the table. Compact tiles show the first word with an ellipsis if the rest is omitted. If the word won’t fit, the die takes center stage. At the smallest size, the die opens the popup.
+Tap the felt to add tasks, then tap the die to roll again. Compact bottom tiles show your pick beside the die. Full side tiles show it underneath. Names can span two lines, with an ellipsis if they still don’t fit. Narrow compact side tiles may show just the die. At the smallest size, tapping anywhere opens the popup.
 
 ## In the popup
 
@@ -24,7 +24,7 @@ The 3D die tumbles across green felt, bounces twice and settles in under a secon
 
 ## Data and permissions
 
-No permissions needed. Tasks, the latest pick and the timer stay on your device.
+No permissions needed. Tasks, the latest pick and the timer stay on your device. The countdown uses a saved finish time, so it continues while the popup is closed.
 
 ## Make it yours
 

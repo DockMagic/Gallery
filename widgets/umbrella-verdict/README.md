@@ -12,11 +12,11 @@ You get a YES if any hour reaches a 40% chance of precipitation, starting with t
 
 ## On the Dock
 
-A coral umbrella opens for YES. A teal one folds for NO. Tiny tiles show just the umbrella.
+A coral umbrella opens for YES. A teal one folds for NO. Tiny tiles skip the lettering. An old forecast dims the tile’s verdict and adds a clock badge at every size.
 
 ## In the popup
 
-Search for your city and pick it once. Twelve drops show hourly chances in city time. Bigger drops mean higher odds. The first hour at 40% or above gives you an estimated start time.
+Search for your city and pick it once. A large umbrella sits beside the answer. Twelve drops show hourly chances in city time. Bigger drops mean higher odds, and coral marks 40% or more. The first hour at 40% or above gives you an estimated start time.
 
 ## Motion
 

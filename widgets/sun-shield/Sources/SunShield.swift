@@ -9,7 +9,7 @@ struct SunShield: DockWidget {
     var tileChrome: TileChrome { .fullBleed }
     var refreshInterval: TimeInterval? { 1800 }
     var previewStates: [PreviewState] { [.empty,.loading,.failed] }
-    var previewExamples: [String] { ["Extreme","Night","Drawing"] }
+    var previewExamples: [String] { ["Extreme","Night","Drawing","Before application"] }
     var popupSizing: PopupSizing {
         let s=CGSize(width:368,height:516)
         return PopupSizing(preferred:s,min:s,max:s)

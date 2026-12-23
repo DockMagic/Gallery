@@ -1,0 +1,11 @@
+{
+ "slug": "shell-inlay",
+ "name": "Nacre Inlay",
+ "kind": "skin",
+ "category": "Gems & Jewellery",
+ "complexity": 4,
+ "summary": "Glossy black lacquer, slim brass lines and hand-cut mother-of-pearl give the Dock the look of a fine inlaid box.",
+ "style": "hand-laid iridescent inlay on mirror lacquer",
+ "animation": "Iridescence follows the pointer and circles the hovered band.",
+ "permissions": []
+}

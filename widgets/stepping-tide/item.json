@@ -1,0 +1,11 @@
+{
+ "slug": "stepping-tide",
+ "name": "Stepping Tide",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 3,
+ "summary": "Guide a walker across a Venetian mosaic lagoon in as few actions as possible.",
+ "style": "Glass mosaic lagoon in teal and gold",
+ "animation": "Water tiles rise or fall and rafts ride up with them.",
+ "permissions": []
+}

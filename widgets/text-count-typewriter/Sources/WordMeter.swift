@@ -11,7 +11,7 @@ struct WordMeter: DockWidget {
     var handlesGlyphTier: Bool { true }
     var previewStates: [PreviewState] { [.empty,.loading,.failed] }
     var popupSizing: PopupSizing {
-        PopupSizing(preferred: CGSize(width: 470,height: 540), min: CGSize(width: 410,height: 480), max: CGSize(width: 660,height: 680))
+        PopupSizing(preferred: CGSize(width: 470,height: 590), min: CGSize(width: 410,height: 510), max: CGSize(width: 660,height: 680))
     }
     func tile(_ c: TileContext) -> some View {
         MeterTile(c:c)
@@ -19,20 +19,48 @@ struct WordMeter: DockWidget {
     func popup(_ c: PopupContext) -> some View { Panel(c:c) }
 }
 
-struct Stats {
+struct Stats: Sendable {
+    var pending = false
     var count = 0, words = 0, sentences = 0
+    var breaks = 0
+    func paperFeed(_ goal:Int) -> CGFloat {
+        min(1, max(CGFloat(breaks)/5, CGFloat(count)/CGFloat(goal)))
+    }
     var repeated: [(String,Int)] = []
-    static let token = try! NSRegularExpression(pattern: #"\p{N}+(?:[.,]\p{N}+)+|[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’\-][\p{L}\p{N}\p{M}]+)*"#)
-    init(_ text:String = "") {
+    private static let token = try? NSRegularExpression(pattern: #"\p{N}+(?:[.,]\p{N}+)+|[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’\-][\p{L}\p{N}\p{M}]+)*"#)
+    // The Dock needs only character and line counts, even for a restored draft.
+    init(summary text: String) {
         count = text.count
+        breaks = text.lazy.filter { $0.isNewline }.prefix(5).count
+        pending = !text.isEmpty
+    }
+
+    init(_ text:String = "") {
+        self.init(summary:text)
+        guard pending else { return }
+        analyze(text)
+    }
+
+    mutating func analyze(_ text: String) {
         var hits = [String:Int]()
-        let src = text as NSString
-        Self.token.enumerateMatches(in:text,range:NSRange(location:0,length:src.length)) { result,_,_ in
-            if let range = result?.range {
-                let word = src.substring(with:range).lowercased().replacingOccurrences(of:"’",with:"'")
-                hits[word,default:0] += 1
+        func record(_ raw: String) {
+            let lower = raw.lowercased()
+            let word = lower.contains("’") ? lower.replacingOccurrences(of:"’",with:"'") : lower
+            hits[word,default:0] += 1
+        }
+        // Stream matches so a long paste never retains every match at once.
+        if let token = Self.token {
+            let source = text as NSString
+            token.enumerateMatches(in:text, range:NSRange(location:0,length:source.length)) { match,_,stop in
+                if Task.isCancelled { stop.pointee = true; return }
+                if let match { record(source.substring(with:match.range)) }
+            }
+        } else {
+            text.enumerateSubstrings(in:text.startIndex..<text.endIndex,options:.byWords) { word,_,_,_ in
+                if let word { record(word) }
             }
         }
+        guard !Task.isCancelled else { return }
         words = hits.values.reduce(0,+)
         repeated = hits.filter { $0.value > 1 }.sorted {
             $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value
@@ -42,6 +70,7 @@ struct Stats {
             if part?.contains(where: { $0.isLetter || $0.isNumber }) == true { total += 1 }
         }
         sentences = total
+        pending = false
     }
     func duration(_ rate:Int) -> String {
         let s = (words*60+rate-1)/rate
@@ -67,6 +96,15 @@ struct Draft: Codable, Equatable {
     }
     func encoded() throws -> String { String(decoding:try JSONEncoder().encode(self),as:UTF8.self) }
 }
+private actor DraftAnalyzer {
+    func details(_ text: String, summary: Stats) -> Stats {
+        var result = summary
+        if !Task.isCancelled { result.analyze(text) }
+        return result
+    }
+}
+
+@MainActor
 final class Meter: ObservableObject {
     static let shared = Meter()
     @Published var draft = Draft()
@@ -75,24 +113,46 @@ final class Meter: ObservableObject {
     @Published var failed = false
     @Published var unsaved = false
     @Published var strike = 0
+    @Published var pulse = 0
     private var saving = false
     private let key = "word-meter.draft"
     private lazy var chime = NSSound(named:"Glass")
-    init() { Task { await load() } }
+    private let analyzer = DraftAnalyzer()
+    private var loading = false
+
+    func start() {
+        guard !loading, !ready, !failed else { return }
+        Task { await load() }
+    }
+
+    func updateDetails() async {
+        guard ready, stats.pending else { return }
+        let revision = strike
+        let details = await analyzer.details(draft.text, summary:stats)
+        guard !Task.isCancelled, revision == strike else { return }
+        stats = details
+    }
+
     @MainActor func load() async {
+        guard !loading, !ready else { return }
+        loading = true
+        defer { loading = false }
         failed = false
         do {
             draft = try Draft.decode(try await DM.storageGet(key))
-            stats = Stats(draft.text)
+            stats = Stats(summary:draft.text)
             ready = true
         } catch { failed = true }
     }
     func edit(_ value:String) {
         guard ready, value != draft.text else { return }
-        let next = Stats(value)
-        if draft.bell && next.rings(from:stats.count,goal:draft.goal) {
-            chime?.volume = 0.26
-            chime?.play()
+        let next = Stats(summary:value)
+        if next.rings(from:stats.count,goal:draft.goal) {
+            pulse += 1
+            if draft.bell {
+                chime?.volume = 0.26
+                chime?.play()
+            }
         }
         stats = next
         draft.text = value
@@ -124,76 +184,76 @@ let enamel = Color(red:0.82,green:0.12,blue:0.1)
 
 struct Machine: View {
     let count:Int, goal:Int, strike:Int
+    let pulse:Int, advance:CGFloat
     var waiting:String? = nil
     @Environment(\.accessibilityReduceMotion) var reduce
     @State private var pressed = false
     var body: some View {
         GeometryReader { g in
-            let w = g.size.width, h = g.size.height
-            let tiny = h < 33
-            let rows = h >= 50 ? 2 : 1
-            let deck = h * (tiny ? 0.26 : 0.36)
-            let feed = min(1,CGFloat(count)/CGFloat(goal))
-            let rise = (1-feed) * h * 0.105
+            let w = g.size.width.isFinite ? max(0,g.size.width) : 0
+            let h = g.size.height.isFinite ? max(0,g.size.height) : 0
             let width = min(w,h*2.25)
-            let sheet = width * (width < 48 ? 0.98 : 0.86)
-            let key = min(deck / CGFloat(rows+1) * 0.84,width/9)
-            let columns = max(4,Int(width*0.73/key))
-            let digits = String(count)
+            let deck = h*0.32
+            let roller = h*0.115
+            let sheet = width*0.69
+            let room = h-deck-roller
+            let rise = max(0,room-13)*0.52*(1-advance)
+            let rows = h >= 50 ? 2 : 1
+            let key = min(deck / CGFloat(rows+1)*0.85,width/10)
+            let columns = max(4,Int(width*0.64/max(0.5,key)))
+            let feed = min(1,CGFloat(count)/CGFloat(goal))
+            let strip = max(1.25,h*0.043)
             let small = h < 20
-            let label = waiting ?? (w < 34 && count >= 1000 ? String(count/1000) + "k" : digits)
-            if small {
-                VStack(spacing:0) {
-                    if waiting != nil {
-                        Image(systemName:waiting == "Retry" ? "arrow.clockwise" : "hourglass")
-                            .font(.system(size:10,weight:.bold))
-                    } else {
-                        Text(label).font(.system(size:11,weight:.bold,design:.rounded))
-                            .minimumScaleFactor(0.85)
-                    }
-                    Capsule().fill(ink.opacity(0.2)).frame(height:2)
-                        .overlay(alignment:.leading) { Capsule().fill(enamel).frame(width:(w-4)*feed) }
-                        .padding(.horizontal,2)
-                }.foregroundStyle(ink).frame(width:w,height:h).background(paper,in:RoundedRectangle(cornerRadius:3))
-            } else {
+            let label = count >= 1000 && width < 43 ? String(count/1000)+"k" : String(count)
+            let fontSize = min(h*0.365,max(10.5,room-rise-strip-1))
+            let bar = small ? max(0,w-4) : sheet*0.88
             ZStack(alignment:.bottom) {
-                RoundedRectangle(cornerRadius:2).fill(ink)
-                    .frame(width:width,height:deck+3)
                 VStack(spacing:0) {
-                    Text(label)
-                        .font(.system(size:max(12,h*0.39),weight:.heavy,design:.rounded))
-                        .monospacedDigit().minimumScaleFactor(0.5)
-                        .foregroundStyle(count > goal ? enamel : ink)
-                        .frame(width:sheet-2,height:h-deck-rise-4)
-                    Capsule().fill(ink.opacity(0.19))
-                        .frame(width:sheet*0.83,height:max(1.5,h*0.05))
+                    HStack(spacing:0) {
+                        if let waiting {
+                            if small || sheet < 40 {
+                                Image(systemName:waiting == "Retry" ? "arrow.clockwise" : "hourglass")
+                                    .font(.system(size:10,weight:.medium))
+                            } else {
+                                Text(waiting).font(.system(size:max(10,h*0.145),weight:.medium))
+                                    .foregroundStyle(ink.opacity(0.72))
+                            }
+                        } else {
+                            Text(label).font(.system(size:small ? 10 : max(10.5,fontSize),weight:.heavy,design:.rounded))
+                                .monospacedDigit().foregroundStyle(count > goal ? enamel : ink)
+                        }
+                        if small { TargetBell(size:6,pulse:pulse) }
+                    }.lineLimit(1).minimumScaleFactor(0.58)
+                        .frame(maxWidth:.infinity,maxHeight:.infinity)
+                    Capsule().fill(ink.opacity(0.19)).frame(width:bar,height:strip)
                         .overlay(alignment:.leading) {
                             Capsule().fill(count >= goal ? enamel : Color(red:0.05,green:0.47,blue:0.4))
-                                .frame(width:sheet*0.83*feed)
+                                .frame(width:bar*feed)
                         }
-                    Spacer(minLength:0)
-                }
-                .frame(width:sheet,height:h-rise)
-                .background(paper,in:RoundedRectangle(cornerRadius:2))
-                .animation(reduce ? nil : .easeOut(duration:0.18),value:rise)
-                RoundedRectangle(cornerRadius:2).fill(ink).frame(width:width,height:deck+1)
-                RoundedRectangle(cornerRadius:deck*0.22)
-                    .fill(LinearGradient(colors:[coral,enamel,enamel,Color(red:0.55,green:0.045,blue:0.05)],startPoint:.top,endPoint:.bottom))
-                    .frame(width:width,height:deck)
-                VStack(spacing:key*0.13) {
-                    ForEach(0..<rows,id:\.self) { r in
-                        HStack(spacing:key*0.22) {
-                            ForEach(0..<(columns-r),id:\.self) { i in
-                                Circle().fill(paper).overlay { Circle().strokeBorder(ink.opacity(0.65),lineWidth:key*0.09) }.frame(width:key,height:key)
-                                    .shadow(color:ink,radius:0,y:1)
-                                    .offset(y:pressed && strike%columns == i && r == 0 ? key*0.48 : 0)
+                }.foregroundStyle(ink).padding(.bottom,1)
+                    .frame(width:small ? w : sheet,height:small ? h : room-rise)
+                    .background(paper,in:RoundedRectangle(cornerRadius:2))
+                    .padding(.bottom,small ? 0 : roller+deck)
+                    .animation(reduce ? nil : .easeOut(duration:0.28),value:advance)
+                if !small {
+                    Carriage(width:width,height:roller,bell:width*0.132,pulse:pulse)
+                        .padding(.bottom,deck)
+                    Housing().fill(LinearGradient(colors:[coral,enamel,enamel,Color(red:0.51,green:0.04,blue:0.05)],startPoint:.top,endPoint:.bottom))
+                        .frame(width:width,height:deck)
+                    VStack(spacing:key*0.13) {
+                        ForEach(0..<rows,id:\.self) { r in
+                            HStack(spacing:key*0.22) {
+                                ForEach(0..<(columns+r),id:\.self) { i in
+                                    Circle().fill(paper).overlay { Circle().strokeBorder(ink.opacity(0.65),lineWidth:key*0.09) }.frame(width:key,height:key)
+                                        .shadow(color:ink,radius:0,y:0.7)
+                                        .offset(y:pressed && strike%columns == i && r == 0 ? key*0.4 : 0)
+                                }
                             }
                         }
-                    }
-                    if rows == 2 { Capsule().fill(ink).frame(width:width*0.4,height:key*0.54) }
-                }.frame(height:deck)
+                        Capsule().fill(ink).frame(width:width*0.38,height:key*0.44)
+                    }.frame(height:deck)
+                }
             }.frame(width:w,height:h)
-            }
         }
         .task(id:strike) {
             guard strike > 0, !reduce else { pressed = false; return }
@@ -211,8 +271,9 @@ struct MeterTile: View {
         let goal = c.isPreview ? 280 : m.draft.goal
         let loading = c.isPreview ? c.previewState == .loading : !m.ready
         let failed = c.isPreview ? c.previewState == .failed : m.failed
-        Machine(count:n,goal:goal,strike:m.strike,waiting:failed ? "Retry" : loading ? "Wait" : nil)
+        Machine(count:n,goal:goal,strike:m.strike,pulse:m.pulse,advance:c.isPreview ? CGFloat(n)/280 : m.stats.paperFeed(goal),waiting:failed ? "Retry" : loading ? "Loading" : nil)
             .padding(1).tileValue("\(n) characters, target \(goal)")
+            .onAppear { if !c.isPreview { m.start() } }
     }
 }
 
@@ -230,6 +291,7 @@ struct Panel: View {
     var ready:Bool { c.isPreview ? c.previewState != .loading && c.previewState != .failed : m.ready }
     var failed:Bool { c.isPreview ? c.previewState == .failed : m.failed }
     var body: some View {
+        let compact = c.size.height < 570
         let d = draft
         let s = c.isPreview ? Stats(d.text) : m.stats
         let feed = min(1, CGFloat(s.count) / CGFloat(d.goal))
@@ -273,27 +335,10 @@ struct Panel: View {
                     .background(LinearGradient(colors:[paper, paper, Color(red:0.91,green:0.84,blue:0.7)], startPoint:.top,endPoint:.bottom))
                     .clipShape(RoundedRectangle(cornerRadius:3))
                     .padding(.horizontal,26)
-                    .padding(.top,10+26*(1-feed))
-                    .animation(reduce ? nil : .easeOut(duration:0.2),value:feed)
-                HStack(spacing:0) {
-                    ForEach(0..<2) { side in
-                        if side == 1 { Spacer() }
-                        RoundedRectangle(cornerRadius:3).fill(.black.gradient).frame(width:16,height:22)
-                        if side == 0 { Spacer() }
-                    }
-                }.background {
-                    Capsule().fill(LinearGradient(colors:[.black,.gray,ink,.black], startPoint:.top,endPoint:.bottom))
-                        .frame(height:15)
-                        .overlay {
-                            HStack {
-                                ForEach(0..<2) { i in
-                                    if i == 1 { Spacer() }
-                                    RoundedRectangle(cornerRadius:2).fill(paper.gradient).frame(width:12,height:18)
-                                }
-                            }.padding(.horizontal,46)
-                        }
-                }.padding(.vertical,-4)
-                VStack(spacing:7) {
+                    .padding(.top,8+(compact ? 39 : 66)*(1-s.paperFeed(d.goal)))
+                    .animation(reduce ? nil : .easeOut(duration:0.28),value:s.paperFeed(d.goal))
+                Carriage(width:c.size.width-32,height:15,bell:21,pulse:m.pulse)
+                VStack(spacing:compact ? 4 : 7) {
                     HStack(alignment:.firstTextBaseline,spacing:5) {
                         Text(String(s.count)).font(.system(size:26,weight:.heavy,design:.rounded))
                         Text(s.count == 1 ? "character" : "characters")
@@ -306,7 +351,7 @@ struct Panel: View {
                     GeometryReader { geo in
                         Capsule().fill(paper).frame(width:geo.size.width*feed)
                     }.frame(height:4).background(ink.opacity(0.42),in:Capsule())
-                    Keys(strike:m.strike)
+                    Keys(strike:m.strike,compact:compact)
                     HStack {
                         if let old = undo {
                             Button("Undo clear") { m.edit(old); undo = nil }
@@ -324,14 +369,14 @@ struct Panel: View {
                 }.padding(.horizontal,17).padding(.top,6).padding(.bottom,12)
                 .background(LinearGradient(colors:[coral,enamel,enamel,Color(red:0.62,green:0.05,blue:0.06)],startPoint:.top,endPoint:.bottom),in:RoundedRectangle(cornerRadius:16))
                 .compositingGroup().shadow(color:.black.opacity(0.35),radius:2,y:3)
-            }.padding(.bottom,15)
+            }.padding(.bottom,compact ? 7 : 12)
             HStack(spacing:4) {
                 metric("Words",String(s.words))
                 metric("Sentences",String(s.sentences))
                 metric("Reading",s.duration(238)).help("238 words per minute")
                 metric("Speaking",s.duration(150)).help("150 words per minute")
             }
-            .padding(.bottom,10)
+            .padding(.bottom,compact ? 5 : 10)
             Divider()
             let columns = c.size.width >= 520 ? 4 : 3
             let last = max(0,s.repeated.count-1)/columns
@@ -349,7 +394,7 @@ struct Panel: View {
             }.frame(height:32)
             HStack(spacing:6) {
                 if s.repeated.isEmpty {
-                    Text("Words appear here after two uses.").foregroundStyle(paper.opacity(0.8))
+                    Text(s.pending ? "Analyzing text…" : "Words appear here after two uses.").foregroundStyle(paper.opacity(0.8))
                     Spacer()
                 } else {
                     ForEach(s.repeated.dropFirst(current*columns).prefix(columns),id:\.0) { word,n in
@@ -364,31 +409,35 @@ struct Panel: View {
             }.frame(height:28).lineLimit(1).onChange(of:m.strike) { page = 0 }
         }.font(.system(size:13)).buttonStyle(.plain).foregroundStyle(paper).padding(16).background(ink)
             .disabled(!ready)
-            .overlay(alignment:.topLeading) { if failed { Button("Retry") { Task { await m.load() } }.buttonStyle(.plain).foregroundStyle(Color.white).padding(.horizontal,10).frame(height:24).background(enamel,in:Capsule()).padding(.top,115).padding(.leading,56) } }
+            .overlay(alignment:.topLeading) { if failed { Button("Retry") { Task { await m.load() } }.buttonStyle(.plain).foregroundStyle(Color.white).padding(.horizontal,10).frame(height:24).background(enamel,in:Capsule()).padding(.top,compact ? 125 : 152).padding(.leading,56) } }
+            .onAppear { if !c.isPreview { m.start() } }
+            .task(id:ready ? m.strike : -1) {
+                if !c.isPreview && ready { await m.updateDetails() }
+            }
             .onChange(of:ready,initial:true) { _,ok in if ok { target = String(draft.goal); writing = true } }
     }
     func metric(_ label:String,_ value:String) -> some View {
         VStack(spacing:3) {
-            Text(value).font(.system(size:20,weight:.bold,design:.rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.63)
+            Text(!c.isPreview && m.stats.pending ? "—" : value).font(.system(size:20,weight:.bold,design:.rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.63)
             Text(label).font(.system(size:12)).foregroundStyle(paper.opacity(0.76))
         }.frame(width:(c.size.width-44)/4)
     }
 }
 
 struct Keys: View {
-    let strike:Int
+    let strike:Int, compact:Bool
     @State private var down = false
     @Environment(\.accessibilityReduceMotion) var reduce
     var body: some View {
         GeometryReader { geo in
             let pitch = min(34,geo.size.width/10)
-            let size = min(24,pitch-5)
+            let size = max(0,min(24,pitch-5))
             VStack(spacing:5) {
-                ForEach(0..<2) { row in
+                ForEach(0..<(compact ? 1 : 2),id:\.self) { row in
                     let letters = Array(row == 0 ? "QWERTYUIOP" : "ASDFGHJKL")
                     HStack(spacing:pitch-size) {
                         ForEach(letters.indices,id:\.self) { i in
-                            let tapped = down && (strike*7)%19 == row*10+i
+                            let tapped = down && (strike*7)%(compact ? 10 : 19) == row*10+i
                             Text(String(letters[i]))
                                 .font(.system(size:12,weight:.bold,design:.monospaced))
                                 .foregroundStyle(ink)
@@ -400,7 +449,7 @@ struct Keys: View {
                     }
                 }
             }.frame(width:geo.size.width,height:geo.size.height)
-        }.frame(height:62).background(ink.gradient,in:RoundedRectangle(cornerRadius:12))
+        }.frame(height:compact ? 32 : 62).background(ink.gradient,in:RoundedRectangle(cornerRadius:12))
         .accessibilityHidden(true)
         .task(id:strike) {
             guard strike > 0, !reduce else { down = false; return }

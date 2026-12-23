@@ -1,0 +1,11 @@
+{
+ "slug": "margin-tag",
+ "name": "Margin Tag",
+ "kind": "widget",
+ "category": "Freelance & Business",
+ "complexity": 1,
+ "summary": "Price handmade goods on a paper tag and see how much you keep from each sale.",
+ "style": "manila swing tags with string, rubber stamps and pencil sums",
+ "animation": "The tag swings once on its string when the figures change.",
+ "permissions": []
+}

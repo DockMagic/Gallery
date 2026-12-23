@@ -26,7 +26,7 @@ The gears turn together and the planets ease to a stop when you release the cran
 
 ## Data and permissions
 
-None required. The orrery calculates positions offline and keeps only the dates you save on your device. Open a saved sky to remove it.
+None required. The orrery calculates positions offline and stores only the dates you save on your device. Open a saved sky to remove it. If saving fails, select Retry to try again.
 
 ## Make it yours
 

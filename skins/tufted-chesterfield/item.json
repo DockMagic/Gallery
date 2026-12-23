@@ -1,0 +1,11 @@
+{
+ "slug": "tufted-chesterfield",
+ "name": "Tufted Leather",
+ "kind": "skin",
+ "category": "Architecture & Interiors",
+ "complexity": 3,
+ "summary": "Dress your Dock in glossy oxblood leather with deep diamond folds, covered buttons and rolled arms edged in antique brass.",
+ "style": "club-room upholstery, plush depth",
+ "animation": "Cushions sink and recover gently on hover.",
+ "permissions": []
+}

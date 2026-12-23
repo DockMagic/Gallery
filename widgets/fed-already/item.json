@@ -1,0 +1,13 @@
+{
+ "slug": "fed-already",
+ "name": "Fed Already",
+ "kind": "widget",
+ "category": "Pets",
+ "complexity": 1,
+ "summary": "Check the bowls before anyone serves a second dinner.",
+ "style": "top-down ceramic bowls on a woven kitchen mat",
+ "animation": "Kibble drops into the bowl and settles.",
+ "permissions": [
+  "notifications"
+ ]
+}

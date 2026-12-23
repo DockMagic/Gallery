@@ -1,0 +1,13 @@
+{
+ "slug": "cut-planner",
+ "name": "Cut Planner",
+ "kind": "widget",
+ "category": "Hobbies & Makers",
+ "complexity": 5,
+ "summary": "Turn a parts list into a scaled shop drawing and see how many sheets or boards to buy.",
+ "style": "Carpenter's pencil shop drawing on kraft paper",
+ "animation": "Parts slide into place on each sheet when the plan is calculated.",
+ "permissions": [
+  "files.save"
+ ]
+}

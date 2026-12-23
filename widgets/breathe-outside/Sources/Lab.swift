@@ -1,6 +1,40 @@
 import SwiftUI
 import DockMagicKit
 
+private struct Walnut: View {
+    var body: some View {
+        LinearGradient(colors:[Color(red:0.29,green:0.15,blue:0.085),
+                               Color(red:0.48,green:0.28,blue:0.15),
+                               Color(red:0.25,green:0.12,blue:0.065)],
+                       startPoint:.top,endPoint:.bottom)
+        .overlay {
+            Canvas { context, size in
+                for i in 0..<Int(size.height/2) {
+                    let k = Double(i)
+                    var line = Path()
+                    for x in stride(from:0.0,through:size.width+8,by:8) {
+                        let y = 2*k + 1.4*sin(k*17) + 3*sin(x/64+k/9) + 1.8*sin(x/33+k/23)
+                        if x == 0 { line.move(to:CGPoint(x:x,y:y)) }
+                        else { line.addLine(to:CGPoint(x:x,y:y)) }
+                    }
+                    context.stroke(line,with:.color(i.isMultiple(of:3) ? paper.opacity(0.08):.black.opacity(0.11)),lineWidth:0.7+0.4*cos(k))
+                }
+            }
+        }.clipped()
+    }
+}
+
+private extension View {
+    func fieldNote() -> some View {
+        foregroundStyle(ink).padding(10)
+            .background {
+                RoundedRectangle(cornerRadius:4).fill(paper)
+                    .overlay(RoundedRectangle(cornerRadius:3).inset(by:3).stroke(.brown.opacity(0.35)))
+                    .shadow(color:.black.opacity(0.32),radius:2,y:3)
+            }
+    }
+}
+
 struct Lab:View {
     let c:PopupContext
     @ObservedObject var m = AirModel.shared
@@ -24,7 +58,7 @@ struct Lab:View {
                 }
             }
             if !m.ready && !c.isPreview { ProgressView() }
-            else if editing { search }
+            else if editing { Spacer(minLength:0); search }
             else if let city = r.city {
                 HStack {
                     Text(city.label).lineLimit(1).truncationMode(.middle)
@@ -47,11 +81,11 @@ struct Lab:View {
                 }
             }
             if !m.message.isEmpty {Text(m.message).foregroundStyle(.yellow)}
-            Spacer(minLength:0)
-            Text("Air models · CAMS ENSEMBLE via Open-Meteo").font(.system(size:11)).foregroundStyle(.white.opacity(0.65))
+            if editing || r.report == nil { Spacer(minLength:0) }
+            Text("Air models · CAMS ENSEMBLE via Open-Meteo").font(.system(size:11)).foregroundStyle(paper.opacity(0.85))
         }.font(.system(size:13)).foregroundStyle(paper).padding(18)
         .frame(maxWidth:.infinity,maxHeight:.infinity)
-        .background(LinearGradient(colors:[ink,Color(red:0.035,green:0.085,blue:0.105)],startPoint:.topLeading,endPoint:.bottomTrailing))
+        .background(Walnut())
     }
     var search:some View {
         VStack(spacing:12) {
@@ -82,7 +116,7 @@ struct Lab:View {
         }
     }
     var shelf:some View {
-        Rectangle().fill(LinearGradient(colors:[paper,.brown,Color.brown.opacity(0.46)],startPoint:.top,endPoint:.bottom)).frame(height:7).shadow(radius:3,y:3)
+        Rectangle().fill(LinearGradient(colors:[paper,Color(red:0.86,green:0.56,blue:0.3),.brown,.black.opacity(0.55)],startPoint:.top,endPoint:.bottom)).frame(height:12).shadow(radius:3,y:3)
     }
     func detail(_ city:City,_ report:Report,_ now:Int,_ error:Bool)->some View {
         let current = report.current
@@ -114,39 +148,42 @@ struct Lab:View {
                             VStack(spacing:-2) {
                                 Text(["PM2.5","PM10","Ozone","NO₂"][i]).font(hand(14))
                                 Text(v.map{String(format:"%.1f",$0)} ?? "—").font(.system(size:15,weight:.bold,design:.rounded)).minimumScaleFactor(0.6).lineLimit(1)
-                            }.foregroundStyle(ink).frame(width:60,height:39).background(paper,in:RoundedRectangle(cornerRadius:3)).rotationEffect(.degrees(i%2 == 0 ? -4:3)).offset(y:7)
-                        }.frame(width:70,height:90).frame(maxWidth:.infinity)
+                            }.foregroundStyle(ink).frame(width:60,height:39).background(paper,in:RoundedRectangle(cornerRadius:3)).rotationEffect(.degrees(i%2 == 0 ? -4:3)).offset(y:16)
+                        }.frame(width:70,height:98).frame(maxWidth:.infinity)
                     }
                 }
                 shelf
             }
             Text("Particles (PM)  ·  Ozone  ·  Nitrogen dioxide     /     µg/m³").font(.caption).frame(maxWidth:.infinity)
-            Divider()
-            HStack {
-                Text("24-hour US AQI").font(hand(16))
-                Spacer()
-                if let i = selected {
-                    Text(city.stamp(start+i*3600,"EEE HH:mm")+"   ·   "+(values[i].map{String($0)} ?? "Missing")).foregroundStyle(mint)
-                } else {Text(city.timezone ?? "UTC").font(.caption)}
-            }
-            HStack(alignment:.bottom,spacing:0) {
-                ForEach(0..<24) { i in
-                    let v = values[i]
-                    let marked = best == i || best.map{$0+1 == i} == true
-                    VStack(spacing:3) {
-                        Spacer(minLength:0)
-                        RoundedRectangle(cornerRadius:3).fill(v.map(hue) ?? .gray).frame(width:10,height:v == nil ? 1:4+43*Double(v ?? 0)/Double(max(1,peak)))
-                        Capsule().fill(marked ? paper:.clear).frame(height:3)
-                    }.frame(maxWidth:.infinity).background(selected == i ? .white.opacity(0.2):.clear)
-                    .contentShape(Rectangle()).onHover{ over in if over {selected = i} else if selected == i {selected = nil} }
+            VStack(spacing:6) {
+                HStack {
+                    Text("24-hour US AQI").font(hand(16))
+                    Spacer()
+                    if let i = selected {
+                        Text(city.stamp(start+i*3600,"EEE HH:mm")+"   ·   "+(values[i].map{String($0)} ?? "Missing")).bold()
+                    } else {Text(city.timezone ?? "UTC").font(.caption)}
                 }
-            }.frame(height:54)
-            HStack(spacing:0) {
-                ForEach(0..<6){i in Text(city.stamp(start+i*14400)).font(.caption.monospacedDigit()).frame(maxWidth:.infinity,alignment:.leading)}
-            }
+                GeometryReader { chart in
+                    HStack(alignment:.bottom,spacing:0) {
+                        ForEach(0..<24) { i in
+                            let v = values[i]
+                            let marked = best == i || best.map{$0+1 == i} == true
+                            VStack(spacing:3) {
+                                Spacer(minLength:0)
+                                RoundedRectangle(cornerRadius:3).fill(v.map(hue) ?? .gray).overlay(RoundedRectangle(cornerRadius:3).fill(ink.opacity(0.24))).frame(width:10,height:v == nil ? 1:4+max(0,chart.size.height-10)*Double(v ?? 0)/Double(max(1,peak)))
+                                Capsule().fill(marked ? ink:.clear).frame(height:3)
+                            }.frame(maxWidth:.infinity).background(selected == i ? ink.opacity(0.14):.clear)
+                            .contentShape(Rectangle()).onHover{ over in if over {selected = i} else if selected == i {selected = nil} }
+                        }
+                    }
+                }.frame(minHeight:44)
+                HStack(spacing:0) {
+                    ForEach(0..<6){i in Text(city.stamp(start+i*14400)).font(.caption.monospacedDigit()).frame(maxWidth:.infinity,alignment:.leading)}
+                }
+            }.fieldNote()
             HStack {
                 VStack(alignment:.leading,spacing:2) {
-                    Text("Best two hours").font(hand(15))
+                    Text("Best two hours").font(hand(17))
                     if let i = best {
                         Text(city.stamp(start+i*3600,"EEE HH:mm")+" – "+city.stamp(start+(i+2)*3600,"EEE HH:mm")).bold()
                     } else {Text("Forecast unavailable")}
@@ -157,9 +194,9 @@ struct Lab:View {
                     VStack(alignment:.trailing) {
                         Text("Peak AQI \(high)").bold()
                         Text(high > 100 ? "Still elevated":grades[band(high)])
-                    }.foregroundStyle(hue(high))
+                    }.foregroundStyle(high > 100 ? Color(red:0.62,green:0.15,blue:0.08):ink)
                 }
-            }.padding(9).background(.white.opacity(0.08),in:RoundedRectangle(cornerRadius:9))
+            }.fieldNote().rotationEffect(.degrees(-0.6))
         }
     }
 }

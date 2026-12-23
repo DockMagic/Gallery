@@ -1,0 +1,11 @@
+{
+ "slug": "fret-finder",
+ "name": "Fret Atlas",
+ "kind": "widget",
+ "category": "Music Practice",
+ "complexity": 3,
+ "summary": "Learn the first 12 frets of a standard-tuned guitar, bass or ukulele with short drills that revisit your weakest spots.",
+ "style": "rosewood fretboard with pearl inlays",
+ "animation": "The chosen string shimmers and settles after each answer.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "episode-clock",
+ "name": "Episode Clock",
+ "kind": "widget",
+ "category": "Health Log",
+ "complexity": 2,
+ "summary": "Time an episode, record what you noticed, and copy a monthly history to share with your care team.",
+ "style": "calm marine chronometer, large ivory dial",
+ "animation": "A single sweep hand circles while timing and parks on stop.",
+ "permissions": []
+}

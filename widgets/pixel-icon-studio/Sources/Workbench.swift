@@ -20,12 +20,7 @@ struct Workbench: View {
     var sheet: Sheet { studio.album.active }
     init(c: PopupContext) {
         self.c = c
-        let model = Studio.display(c)
-        if c.isPreview && c.previewExample == "Frames" {
-            model.album.active.current = 6
-            model.album.active.frames += [Sheet.blank,Sheet.blank,Sheet.blank]
-        }
-        _studio = ObservedObject(wrappedValue: model)
+        _studio = ObservedObject(wrappedValue: Studio.display(c))
         _gallery = State(initialValue: c.previewExample == "Gallery")
         _editingColor = State(initialValue: c.previewExample == "Edit color")
     }
@@ -58,7 +53,7 @@ struct Workbench: View {
                 .overlay(panel.strokeBorder(LinearGradient(colors: [.white, sand],startPoint: .top,endPoint: .bottom),lineWidth: 3))
         }
         .environment(\.colorScheme, .light)
-        .task { await studio.load() }
+        .onAppear { studio.start() }
     }
     var header: some View {
         HStack(spacing: 8) {
@@ -107,17 +102,18 @@ struct Workbench: View {
             Text(failed ? "Couldn’t open your gallery" : "Opening your gallery").font(face(20,.heavy)).foregroundStyle(cream)
             if failed {
                 Text("Your saved drawings haven’t been changed.").foregroundStyle(cream)
-                Cap(icon: "arrow.clockwise",title: "Try again",width: 110,height: 32,tint: mint) { Task { await studio.load() } }
+                Cap(icon: "arrow.clockwise",title: "Try again",width: 110,height: 32,tint: mint) { studio.start(retry: true) }
             }
         }.frame(maxWidth: .infinity,maxHeight: .infinity).background(screen,in:RoundedRectangle(cornerRadius: 16))
     }
     var monitor: some View {
-        VStack(spacing: 0) {
+        let playback = sheet
+        return VStack(spacing: 0) {
             ZStack {
                 if playing {
-                    DMAnimation(c,fps: Double(sheet.fps)) { seconds in
-                        Pixels(cells: sheet.frames[sheet.index(at:seconds)], palette: sheet.colors)
-                    }.id(sheet.fps)
+                    DMAnimation(c,fps: Double(playback.fps)) { seconds in
+                        Pixels(cells: playback.frames[playback.index(at:seconds)], palette: playback.colors)
+                    }.id(playback.fps)
                 } else {
                     drawingArea
                 }
@@ -282,7 +278,9 @@ struct Workbench: View {
         studio.change({ $0.fps = min(12,max(1,$0.fps+delta)) },record: false)
     }
     var sequence: some View {
-        VStack(spacing: 11) {
+        // Scroll views may finish building an old row after a frame is removed.
+        let sheet = self.sheet
+        return VStack(spacing: 11) {
             HStack(spacing: 8) {
                 Text("FRAMES").tracking(1.1).font(face(12,.heavy))
                 Text("\(sheet.current+1) / \(sheet.frames.count)").monospacedDigit().foregroundStyle(muted)
@@ -336,23 +334,28 @@ struct Workbench: View {
                         }
                     }.padding(.horizontal,8).frame(height: 70)
                 }
-                .onAppear { reader.scrollTo(sheet.current) }
-                .onChange(of: sheet.current) { _, i in reader.scrollTo(i) }
+                .onAppear {
+                    if sheet.current >= 8 { reader.scrollTo(sheet.current) }
+                }
+                .onChange(of: sheet.current) { _, i in
+                    if sheet.frames.count > 8 { reader.scrollTo(i) }
+                }
             }.frame(height: 70).background(Recess())
         }.disabled(editingColor)
     }
     var library: some View {
-        VStack(spacing: 16) {
+        let album = studio.album
+        return VStack(spacing: 16) {
             HStack(spacing: 10) {
                 Text("Gallery").font(face(20,.heavy))
-                Text("\(studio.album.items.count) / \(Album.limit)").foregroundStyle(muted)
+                Text("\(album.items.count) / \(Album.limit)").foregroundStyle(muted)
                 Spacer()
                 Cap(icon: "cat.fill",title: "Try a kitten",width: 110,height: 32) { openNew(true) }
-                    .disabled(studio.album.items.count >= Album.limit)
+                    .disabled(album.items.count >= Album.limit)
                 Cap(icon: "plus",title: "New drawing",width: 128,height: 32,tint: mint) { openNew(false) }
-                    .disabled(studio.album.items.count >= Album.limit)
+                    .disabled(album.items.count >= Album.limit)
             }
-            if studio.album.items.isEmpty {
+            if album.items.isEmpty {
                 VStack(spacing: 16) {
                     Pixels(cells: Sheet.pencil,palette: Sheet().colors).frame(width: 96,height: 96)
                     Text("Your first drawing starts here").font(face(19,.heavy))
@@ -362,12 +365,12 @@ struct Workbench: View {
             } else {
                 ScrollView {
                     LazyVGrid(columns: Array(repeating:GridItem(.flexible(),spacing: 12),count: 3),spacing: 14) {
-                        ForEach(studio.album.items.indices,id: \.self) { i in
-                            let drawing = studio.album.items[i]
-                            let active = studio.album.selected == i
+                        ForEach(album.items.indices,id: \.self) { i in
+                            let drawing = album.items[i]
+                            let active = album.selected == i
                             VStack(spacing: 8) {
                                 Button {
-                                    if !active { studio.organize { $0.selected = i } }
+                                    if !active { studio.organize { $0.select(i) } }
                                     reset()
                                 } label: {
                                     VStack(spacing: 6) {
@@ -390,14 +393,14 @@ struct Workbench: View {
                         }
                     }.padding(12)
                 }.background(Recess())
-                if let index = deletion {
+                if let index = deletion, album.items.indices.contains(index) {
                     HStack(spacing: 10) {
-                        Text("Delete “" + String(studio.album.items[index].name.prefix(14)) + "” and all frames?").lineLimit(1)
+                        Text("Delete “" + String(album.items[index].name.prefix(14)) + "” and all frames?").lineLimit(1)
                         Spacer()
                         Cap(icon:"xmark",title:"Cancel",width:82) { deletion = nil }
                         Cap(icon:"trash",title:"Delete",width:82,tint:orange) {
-                            studio.organize { $0.delete(index) }
                             deletion = nil
+                            studio.organize { $0.delete(index) }
                         }
                     }
                 } else {

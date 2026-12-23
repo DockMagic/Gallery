@@ -1,0 +1,11 @@
+{
+ "slug": "lab-dilution",
+ "name": "Dilution Bench",
+ "kind": "widget",
+ "category": "Science & Math",
+ "complexity": 2,
+ "summary": "Find how much stock and water or buffer you need for a dilution.",
+ "style": "clear borosilicate glassware on white lab tile",
+ "animation": "Liquid levels glide to the new volumes and settle with a small slosh.",
+ "permissions": []
+}

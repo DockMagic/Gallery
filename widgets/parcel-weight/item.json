@@ -1,0 +1,13 @@
+{
+ "slug": "parcel-weight",
+ "name": "Parcel Weight",
+ "kind": "widget",
+ "category": "Software Dev",
+ "complexity": 2,
+ "summary": "Weigh a public package before adding it to your project and compare its unpacked size with another release.",
+ "style": "vintage postal scale with kraft paper parcels and ink stamps",
+ "animation": "The scale beam swings toward the heavier parcel and damps to rest.",
+ "permissions": [
+  "network:registry.npmjs.org"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "glass-block",
+ "name": "Glass Block",
+ "kind": "skin",
+ "category": "Glass & Light",
+ "complexity": 2,
+ "summary": "Turn your Dock into a sunlit wall of pale aqua glass bricks set in white grout.",
+ "style": "sunlit architectural glass",
+ "animation": "Blurred light shapes drift inside the hovered rim.",
+ "permissions": []
+}

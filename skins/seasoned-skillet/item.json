@@ -1,0 +1,11 @@
+{
+ "slug": "seasoned-skillet",
+ "name": "Seasoned Skillet",
+ "kind": "skin",
+ "category": "Drinks & Kitchen",
+ "complexity": 2,
+ "summary": "A matte black cast iron griddle gives each widget a sunken well that warms under the pointer.",
+ "style": "heavy foundry metal, low glow",
+ "animation": "Ember glow rises around the hovered well, then cools.",
+ "permissions": []
+}

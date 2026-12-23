@@ -1,0 +1,13 @@
+{
+ "slug": "cuff-diary",
+ "name": "Cuff Diary",
+ "kind": "widget",
+ "category": "Health Log",
+ "complexity": 3,
+ "summary": "Keep a week of home blood pressure and pulse readings on a pocket-sized clinic chart.",
+ "style": "vintage sphygmomanometer column and ruled clinic chart",
+ "animation": "Two mercury columns rise to the saved values and stop.",
+ "permissions": [
+  "files.save"
+ ]
+}

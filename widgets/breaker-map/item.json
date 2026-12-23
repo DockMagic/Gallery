@@ -1,0 +1,11 @@
+{
+ "slug": "breaker-map",
+ "name": "Breaker Map",
+ "kind": "widget",
+ "category": "Home & Repairs",
+ "complexity": 2,
+ "summary": "Look up a room or device to find its breaker and see whether you’ve tested the match.",
+ "style": "grey electrical panel with embossed label tape",
+ "animation": "The matching toggle flips and its label strip glows.",
+ "permissions": []
+}

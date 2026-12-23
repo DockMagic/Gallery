@@ -1,0 +1,11 @@
+{
+ "slug": "steel-cradle",
+ "name": "Steel Cradle",
+ "kind": "widget",
+ "category": "Toys & Ambient",
+ "complexity": 2,
+ "summary": "Five mirror-polished balls hang on fine wires from a black lacquer frame, ready for a pull.",
+ "style": "Mirror chrome on black lacquer executive desk toy",
+ "animation": "Balls swing as real pendulums, click and gradually come to rest.",
+ "permissions": []
+}

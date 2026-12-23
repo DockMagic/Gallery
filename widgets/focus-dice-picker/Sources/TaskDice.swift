@@ -15,8 +15,8 @@ struct TaskDice: DockWidget {
     }
     var previewStates: [PreviewState] { [.empty] }
     var previewExamples: [String] { ["Timer","Lift","Bounce"] }
-    func tile(_ c: TileContext) -> some View { DiceTile(c: c) }
-    func popup(_ c: PopupContext) -> some View { DicePopup(c: c) }
+    func tile(_ c: TileContext) -> some View { DiceTile(c: c, model: c.isPreview ? .preview : .shared) }
+    func popup(_ c: PopupContext) -> some View { DicePopup(c: c, model: c.isPreview ? .preview : .shared) }
 }
 
 struct Round: Codable, Equatable {
@@ -56,7 +56,8 @@ struct Round: Codable, Equatable {
 }
 
 final class DiceModel: ObservableObject {
-    static let shared = DiceModel()
+    static let shared = DiceModel(live: true)
+    static let preview = DiceModel(live: false)
     @Published var round = Round()
     @Published var ready = false
     @Published var error = false
@@ -64,7 +65,8 @@ final class DiceModel: ObservableObject {
     @Published var previous: Int??
     private var listener: AnyCancellable?
     private var writing = false
-    private init() {
+    private init(live: Bool) {
+        guard live else { ready = true; return }
         listener = DM.tileActions.filter { $0.widget == "task-dice" && $0.action == "roll" }
             .receive(on: RunLoop.main).sink { [weak self] _ in self?.roll() }
         load()
@@ -142,7 +144,7 @@ struct Table: View {
                     }
                     .overlay(shape.strokeBorder(.black.opacity(0.35), lineWidth: 1.5))
             }.padding(rim)
-        }.drawingGroup()
+        }
     }
 }
 
@@ -256,9 +258,8 @@ struct TileName: View {
                 label(words.prefix(mid).joined(separator:" ")+"\n"+words.dropFirst(mid).joined(separator:" "),max(10,size*0.88))
             }
             label(title,10)
-            label(String(words.first ?? ""),10)
-            label(String(title.prefix(3))+"…",10)
-            label("…",10)
+            Text(title).font(.system(size:10,weight:.bold,design:.rounded))
+                .lineLimit(wrap ? 2 : 1).truncationMode(.tail).multilineTextAlignment(.center)
         }
     }
     func label(_ text:String,_ point:CGFloat) -> some View {
@@ -269,26 +270,35 @@ struct TileName: View {
 
 struct DiceTile: View {
     let c: TileContext
-    @ObservedObject var model = DiceModel.shared
+    @ObservedObject var model: DiceModel
     var body: some View {
         let r = c.isPreview ? Round.sample(c.previewState == .empty,c.previewExample == "Timer") : model.round
         let small = c.tier == .glyph
         let w = c.size.width, h = c.size.height
         let stacked = w < h*1.45
-        let d = min(w*0.70,h*(small ? 0.73 : stacked ? 0.46 : 0.64))
+        let d = min(w*0.70,h*(small ? 0.73 : stacked ? 0.40 : 0.64))
         let layout = stacked ? AnyLayout(VStackLayout(spacing:1)) : AnyLayout(HStackLayout(spacing:3))
         ZStack {
-            Table(rim:min(5,h*0.079))
+            // Keep the stitch dash lengths positive during initial layout.
+            Table(rim:max(1,min(5,h*0.079)))
             if c.tier == .compact {
-                let word = String(r.title.prefix { !$0.isWhitespace })
-                ViewThatFits(in:.horizontal) {
-                    HStack(spacing:3) {
-                        compactDie(r,h*0.66)
-                        Text(word + (word == r.title ? "" : "…"))
-                            .font(.system(size:11,weight:.bold,design:.rounded)).fixedSize()
-                    }.fixedSize()
-                    compactDie(r,h*0.78)
-                }.padding(.horizontal,5)
+                if c.edge == .bottom {
+                    HStack(spacing:2) {
+                        compactDie(r,h*0.54)
+                        TileName(title:r.title,size:10,wrap:true)
+                            .frame(maxWidth:.infinity)
+                    }.padding(.horizontal,5)
+                } else {
+                    let word = String(r.title.prefix { !$0.isWhitespace })
+                    ViewThatFits(in:.horizontal) {
+                        HStack(spacing:3) {
+                            compactDie(r,h*0.66)
+                            Text(word + (word == r.title ? "" : "…"))
+                                .font(.system(size:11,weight:.bold,design:.rounded)).fixedSize()
+                        }.fixedSize()
+                        compactDie(r,h*0.78)
+                    }.padding(.horizontal,5)
+                }
             } else {
             layout {
                 let die = Toss(face:(r.pick ?? 4)+1,start:c.isPreview ? nil : model.thrown,tile:c)
@@ -298,7 +308,7 @@ struct DiceTile: View {
                 } else { die }
                 if !small {
                     VStack(spacing:0) {
-                        TileName(title:r.title, size:min(16,max(10,h*0.21)), wrap:!stacked && (r.end == nil || h >= 60))
+                        TileName(title:r.title, size:min(16,max(10,h*(stacked ? 0.19 : 0.21))), wrap:stacked || r.end == nil || h >= 60)
                         if let end = r.end, r.session == r.title, !stacked, h >= 52 {
                             Clock(end:end, sample:c.isPreview).font(.system(size:11,weight:.bold)).foregroundStyle(gold)
                         }
@@ -339,7 +349,7 @@ struct Clock: View {
 
 struct DicePopup: View {
     let c: PopupContext
-    @ObservedObject var model = DiceModel.shared
+    @ObservedObject var model: DiceModel
     @FocusState private var focus: Int?
     var r: Round { c.isPreview ? Round.sample(c.previewState == .empty,c.previewExample == "Timer") : model.round }
     var busy: Bool { c.isPreview ? ["Lift","Bounce"].contains(c.previewExample ?? "") : model.thrown != nil }

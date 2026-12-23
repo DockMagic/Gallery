@@ -57,6 +57,11 @@ struct Book: Codable, Equatable {
     var selected = 0
     var spent: Int { purchases.reduce(0){$0+$1.sum} }
     var left: Int { allowance + extra - spent }
+    var pigWidth: CGFloat {
+        let budget = allowance + extra
+        guard budget > 0 else { return 1 }
+        return max(0.58, min(1, 0.68 + 0.32 * CGFloat(left) / CGFloat(budget)))
+    }
     var word: String { allowance == 0 ? "Set" : left < 0 ? "Thin" : "Plump" }
     mutating func advance(_ today: Int) {
         guard date < today else { return }
@@ -73,7 +78,9 @@ struct Book: Codable, Equatable {
         purchases.append(Purchase(sum:n,icon:selected))
         draft = ""
     }
-    func encoded() -> String { String(decoding:try! JSONEncoder().encode(self),as:UTF8.self) }
+    func encoded(using encoder: JSONEncoder = JSONEncoder()) throws -> String {
+        String(decoding: try encoder.encode(self), as: UTF8.self)
+    }
     static func decode(_ s: String) -> Book {
         (try? JSONDecoder().decode(Book.self,from:Data(s.utf8))) ?? Book()
     }
@@ -101,10 +108,14 @@ struct Book: Codable, Equatable {
     @Published var book = Book() {
         didSet {
             guard ready else { return }
-            let data = book.encoded(), previous = saving
+            let snapshot = book, previous = saving
             saving = Task {
                 await previous?.value
-                do { try await DM.storageSet("daily",data); failed = false }
+                do {
+                    let data = try snapshot.encoded()
+                    try await DM.storageSet("daily", data)
+                    failed = false
+                }
                 catch { failed = true }
             }
         }

@@ -1,0 +1,11 @@
+{
+ "slug": "terrazzo-chips",
+ "name": "Terrazzo Chips",
+ "kind": "skin",
+ "category": "Ceramics & Tile",
+ "complexity": 1,
+ "summary": "Terracotta, sage, mustard and navy chips brighten a polished cream Dock with raised brass dividers.",
+ "style": "polished terrazzo floor",
+ "animation": "A polish glow spreads from the brass strip.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "kanoko-shibori",
+ "name": "Kanoko Knots",
+ "kind": "skin",
+ "category": "Asian Textiles",
+ "complexity": 3,
+ "summary": "Coral-red silk wraps the Dock in raised cream diamonds with dark coral centres, leaving a smooth ivory window for each tile.",
+ "style": "tactile Japanese shibori, raised dots with soft shading",
+ "animation": "A slow sheen crosses the puckers, and knots release in sequence around the hovered frame.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "guinea-fowl",
+ "name": "Guinea Fowl",
+ "kind": "skin",
+ "category": "Animal Patterns",
+ "complexity": 1,
+ "summary": "Overlapping dark slate feathers wrap the Dock, with two rows of white pearls around each dark feather plate.",
+ "style": "quiet natural pattern, fine dots",
+ "animation": "Pearls brighten in sequence around the feather.",
+ "permissions": []
+}

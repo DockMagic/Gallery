@@ -99,6 +99,13 @@ struct ShieldState: Codable {
     var fetched: Date?
     var skin: Int?
     var applied: Date?
+    func reminder(_ now: Date, uv: Double?) -> String {
+        if uv == 0 { return "No reminder at UV 0" }
+        guard let left = remaining(now, uv: uv) else {
+            return "Reapply every ~\(Exposure(skin: skin, uv: uv).interval) min"
+        }
+        return left == 0 ? "Reapply now" : "Reapply in ~\(left) min"
+    }
     func remaining(_ now:Date, uv:Double? = nil) -> Int? {
         guard let applied, now >= applied else { return nil }
         let interval = Exposure(skin:skin,uv:uv).interval

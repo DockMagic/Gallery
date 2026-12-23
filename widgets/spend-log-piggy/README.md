@@ -12,7 +12,7 @@ Log purchases in dollars and cents. Turn on rollover to add unused money to the 
 
 ## On the Dock
 
-The pig stays plump while you’re within your limit and turns thin when you go over. Small tiles give the balance priority. Open the popup for the exact amount.
+The pig slims as you spend today’s allowance and any money carried over. The label changes from “Plump” to “Thin” when you go over. Small tiles give the balance priority. Open the popup for the exact amount.
 
 ## In the popup
 
@@ -20,7 +20,7 @@ Choose an icon, enter an amount and press Return. Undo the last purchase if you 
 
 ## Motion
 
-A coin drops into the pig, which squashes gently and springs back. The animation rests between purchases and respects Reduce Motion.
+Each purchase drops one coin into the pig on the Dock and in the popup. The pig gives a little shake, squashes and springs back. The animation rests between purchases and respects Reduce Motion.
 
 ## Data and permissions
 

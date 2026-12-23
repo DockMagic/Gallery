@@ -1,0 +1,11 @@
+{
+ "slug": "pan-swap",
+ "name": "Pan Swap",
+ "kind": "widget",
+ "category": "Cooking",
+ "complexity": 2,
+ "summary": "Scale a recipe to the baking tin you have by comparing the two base areas.",
+ "style": "flour-dusted marble counter with tins from above",
+ "animation": "One tin outline slides over the other and scales into place.",
+ "permissions": []
+}

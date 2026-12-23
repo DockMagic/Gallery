@@ -1,0 +1,11 @@
+{
+ "slug": "false-friends",
+ "name": "False Friends",
+ "kind": "widget",
+ "category": "Languages",
+ "complexity": 1,
+ "summary": "Learn one Spanish, French or German word a day that looks deceptively like English.",
+ "style": "theatre masks and turning playbill cards",
+ "animation": "The card flips from the disguise to the real meaning.",
+ "permissions": []
+}

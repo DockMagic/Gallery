@@ -1,0 +1,11 @@
+{
+ "slug": "bojagi-wrap",
+ "name": "Bojagi Light",
+ "kind": "skin",
+ "category": "Asian Textiles",
+ "complexity": 2,
+ "summary": "A Korean bojagi wrapping cloth brings softly coloured ramie patches and fine hand stitching to your Dock.",
+ "style": "luminous sheer patchwork with fine seam geometry",
+ "animation": "Soft window light wanders across the patches and brightens behind the hovered one.",
+ "permissions": []
+}

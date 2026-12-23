@@ -1,0 +1,11 @@
+{
+ "slug": "parking-lot-notes",
+ "name": "Side Lot",
+ "kind": "widget",
+ "category": "Office & Meetings",
+ "complexity": 1,
+ "summary": "Park meeting tangents with the name of the person who raised them, then decide what happens next.",
+ "style": "top-down car park with painted bays and toy cars",
+ "animation": "A car turns into its bay when added and drives out of frame when resolved.",
+ "permissions": []
+}

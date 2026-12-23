@@ -1,0 +1,11 @@
+{
+ "slug": "done-temp",
+ "name": "Done Temp",
+ "kind": "widget",
+ "category": "Cooking",
+ "complexity": 1,
+ "summary": "Pin a food’s minimum internal temperature to your Dock and check your thermometer reading as you cook.",
+ "style": "enamel dial meat thermometer on butcher paper",
+ "animation": "The red needle sweeps to the temperature and settles.",
+ "permissions": []
+}

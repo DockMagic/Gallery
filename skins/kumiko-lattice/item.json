@@ -1,0 +1,11 @@
+{
+ "slug": "kumiko-lattice",
+ "name": "Kumiko Lattice",
+ "kind": "skin",
+ "category": "Wood & Stone",
+ "complexity": 5,
+ "summary": "Pale cypress strips form triangles and six-pointed hemp leaves around cream paper windows that glow amber under the pointer.",
+ "style": "precise Japanese joinery",
+ "animation": "Lattice pieces open in sequence around the hovered window.",
+ "permissions": []
+}

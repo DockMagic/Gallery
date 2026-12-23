@@ -1,0 +1,11 @@
+{
+ "slug": "raviolo-press",
+ "name": "Fresh Ravioli",
+ "kind": "skin",
+ "category": "Drinks & Kitchen",
+ "complexity": 2,
+ "summary": "A sheet of pale yellow pasta dusted with semolina gives every widget its own plump raviolo.",
+ "style": "soft handmade dough, matte and floury",
+ "animation": "Crimp marks press in sequence around the hovered parcel.",
+ "permissions": []
+}

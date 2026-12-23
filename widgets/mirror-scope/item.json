@@ -1,0 +1,13 @@
+{
+ "slug": "mirror-scope",
+ "name": "Mirror Scope",
+ "kind": "widget",
+ "category": "Toys & Ambient",
+ "complexity": 2,
+ "summary": "Turn a pocket kaleidoscope with your scroll wheel and watch translucent pieces tumble into a new pattern.",
+ "style": "Backlit jewel glass inside marbled paper tube",
+ "animation": "Chips tumble while turning and settle with mirrored symmetry.",
+ "permissions": [
+  "files.save"
+ ]
+}

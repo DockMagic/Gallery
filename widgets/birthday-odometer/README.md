@@ -12,7 +12,7 @@ Enter your birthday once in YYYY-MM-DD format. Your birthday is day zero, and ea
 
 ## On the Dock
 
-Five mechanical wheels show your day count. White digits stand out against black drums, with one orange wheel for the last digit.
+White digits sit on black drums with an orange wheel at the end. At the smallest sizes, the counter drops a leading zero when it can.
 
 ## In the popup
 
@@ -20,7 +20,7 @@ Check whole weeks, hours and seconds since midnight on your birthday. A gauge sh
 
 ## Motion
 
-The last seconds wheel rolls while the popup is open. It respects Reduce Motion. The Dock checks the date once a minute.
+With the popup open, the seconds wheel rolls continuously and the day wheel turns just before midnight. Reduce Motion switches both to whole steps. The Dock checks the date once a minute, so the count can take up to a minute to change after midnight.
 
 ## Data and permissions
 

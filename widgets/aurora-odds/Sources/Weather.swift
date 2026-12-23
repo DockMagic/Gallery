@@ -55,7 +55,10 @@ struct SkyState: Codable, Equatable {
     func bars(_ now: Date, future: Bool) -> [Reading?] {
         let start = Self.slot(now)
         let rows = future ? forecast : history
-        let count = future ? min(24,max(1,Int((rows.last?.date ?? start).timeIntervalSince(start)/10800)+1)) : 24
+        var count = 24
+        if future, let last = rows.last, last.date >= start {
+            count = min(24, Int(last.date.timeIntervalSince(start)/10800)+1)
+        }
         return (0..<count).map { i in
             let time = start.addingTimeInterval(Double(future ? i : i-24)*10800)
             return rows.first { $0.date == time }

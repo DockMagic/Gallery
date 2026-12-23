@@ -1,0 +1,11 @@
+{
+ "slug": "charred-cedar",
+ "name": "Charred Cedar",
+ "kind": "skin",
+ "category": "Wood & Stone",
+ "complexity": 2,
+ "summary": "A yakisugi-inspired Dock with brushed black cedar planks and a faint ember glow in the cracks.",
+ "style": "elemental black timber",
+ "animation": "Embers breathe slowly in the cracks around the hovered plank.",
+ "permissions": []
+}

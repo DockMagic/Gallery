@@ -18,7 +18,9 @@ The sun changes colour with UV strength. The full badge spells out the risk leve
 
 Follow the curve from sunrise to sunset in city time. The dot marks now during daylight. Choose one of six swatches by how easily you burn. The rough time to burn assumes unprotected skin and constant UV. Damage can occur sooner.
 
-Click **Applied now** to start the reapplication countdown. It uses the shorter of the current estimate and two hours, defaulting to two hours when no estimate is available. Follow the label and reapply right after swimming or sweating.
+Before you click **Applied now**, “Reapply every” shows a suggested interval. Clicking starts the countdown. At zero UV, the reminder disappears and your application time stays saved.
+
+The interval uses the shorter of the current estimate and two hours, defaulting to two hours when no estimate is available. Follow the label and reapply right after swimming or sweating.
 
 ## Motion
 

@@ -1,0 +1,11 @@
+{
+ "slug": "fold-punch",
+ "name": "Fold Punch",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 3,
+ "summary": "Train your spatial thinking by predicting where a single punch will leave holes in folded paper.",
+ "style": "Coloured craft paper with soft fold shadows",
+ "animation": "The sheet unfolds flap by flap, revealing each mirrored hole.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "urchin-shell",
+ "name": "Urchin Beads",
+ "kind": "skin",
+ "category": "Sea & Ice",
+ "complexity": 2,
+ "summary": "Chalky lavender and celadon bands run the length of a domed sea urchin shell with gently scalloped edges.",
+ "style": "natural history specimen, pastel relief",
+ "animation": "Spines grow from beads around the frame.",
+ "permissions": []
+}

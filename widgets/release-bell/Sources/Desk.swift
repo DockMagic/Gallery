@@ -59,6 +59,15 @@ struct Ledger: Codable {
     var pause: Date?
     var muted = false
     var count: Int { projects.filter(\.unseen).count }
+    mutating func markSeen(_ project: Project) {
+        guard let index = projects.firstIndex(where: {
+            $0.id == project.id && $0.latest?.id == project.latest?.id
+        }) else { return }
+        projects[index].unseen = false
+    }
+    mutating func markAllSeen() {
+        for index in projects.indices { projects[index].unseen = false }
+    }
     static func valid(_ name:String) -> Bool {
         name.range(of:#"^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}$"#, options:.regularExpression) != nil && !name.hasSuffix("/.") && !name.hasSuffix("/..")
     }
@@ -129,14 +138,19 @@ struct Ledger: Codable {
         save()
         enqueue([p.id])
     }
+    func markSeen(_ project: Project) {
+        book.markSeen(project)
+        save()
+    }
+    func markAllSeen() {
+        book.markAllSeen()
+        save()
+    }
     func open(_ p:Project) async {
         guard let release = p.latest else { return }
         do {
             try await DM.openURL(release.html_url)
-            if let i = book.projects.firstIndex(where:{$0.id == p.id && $0.latest?.id == release.id}) {
-                book.projects[i].unseen = false
-                save()
-            }
+            markSeen(p)
         } catch { message = "Allow links to open release pages." }
     }
     private func enqueue(_ ids:[UUID]) {

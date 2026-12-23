@@ -1,0 +1,11 @@
+{
+ "slug": "cyanotype",
+ "name": "Cyanotype",
+ "kind": "skin",
+ "category": "Paper & Print",
+ "complexity": 4,
+ "summary": "White fern impressions frame deep blue tiles on a strip of hand-brushed watercolour paper.",
+ "style": "alternative photo process",
+ "animation": "The border washes and redevelops into blue.",
+ "permissions": []
+}

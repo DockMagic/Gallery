@@ -1,20 +1,91 @@
 import Foundation
 
-let towns = try Town.parse(sample("towns.json"))
+// Open-Meteo search and forecast responses, trimmed to relevant fields.
+let yorkSearch = """
+{"results":[
+    {"id":2633352,"name":"York","latitude":53.95763,"longitude":-1.08271,
+     "country":"United Kingdom","admin1":"England"},
+    {"id":4562407,"name":"York","latitude":39.9626,"longitude":-76.72774,
+     "country":"United States","admin1":"Pennsylvania"}
+]}
+"""
+let yorkForecast = """
+{
+    "timezone":"Europe/London",
+    "current":{"time":1798029000,"interval":900,"temperature_2m":11.3,
+        "apparent_temperature":7.4,"relative_humidity_2m":69,"weather_code":3,
+        "wind_speed_10m":19.4,"precipitation":0.00,"snowfall":0.00,"is_day":1},
+    "hourly":{
+        "time":[1798023600,1798027200,1798030800,1798034400,1798038000],
+        "temperature_2m":[10.7,11.0,11.6,12.2,12.0],
+        "apparent_temperature":[7.3,6.6,8.4,7.9,7.3],
+        "relative_humidity_2m":[75,69,71,74,76],
+        "weather_code":[3,3,3,3,3],"wind_speed_10m":[16.6,23.0,15.8,24.8,28.4],
+        "precipitation":[0,0,0,0,0],"snowfall":[0,0,0,0,0],"is_day":[1,1,1,1,1],
+        "precipitation_probability":[9,20,45,75,88],"snow_depth":[0,0,0,0,0]
+    }
+}
+"""
+let kathmanduForecast = """
+{
+    "timezone":"Asia/Kathmandu",
+    "current":{"time":1798029000,"interval":900,"temperature_2m":12.0,
+        "apparent_temperature":11.3,"relative_humidity_2m":76,"weather_code":1,
+        "wind_speed_10m":1.7,"precipitation":0.00,"snowfall":0.00,"is_day":0},
+    "hourly":{
+        "time":[1798020900,1798024500,1798028100,1798031700,1798035300],
+        "temperature_2m":[14.2,12.4,11.8,11.3,11.1],
+        "apparent_temperature":[13.5,11.7,11.0,10.5,10.3],
+        "relative_humidity_2m":[69,75,78,82,82],
+        "weather_code":[2,2,1,2,2],"wind_speed_10m":[3.0,1.5,2.1,2.7,2.2],
+        "precipitation":[0,0,0,0,0],"snowfall":[0,0,0,0,0],"is_day":[1,0,0,0,0],
+        "precipitation_probability":[0,0,0,0,0],"snow_depth":[0,0,0,0,0]
+    }
+}
+"""
+
+// Outlook requires a full week. Keep the real hours and repeat the last
+// readings at hourly intervals, including an extra hour beyond the cutoff.
+func fullWeek(_ excerpt: String) throws -> Data {
+    var response = try JSONSerialization.jsonObject(with: Data(excerpt.utf8)) as! [String: Any]
+    var hourly = response["hourly"] as! [String: [Double]]
+    let lastTime = hourly["time"]!.last!
+    for (field, values) in hourly {
+        let repeated = values.last!
+        hourly[field] = values + (1...168).map { hour in
+            field == "time" ? lastTime + Double(hour * 3600) : repeated
+        }
+    }
+    response["hourly"] = hourly
+    return try JSONSerialization.data(withJSONObject: response)
+}
+
+let towns = try Town.parse(Data(yorkSearch.utf8))
 expectEqual(towns.first?.name, "York")
 expectEqual(towns.first?.region, "England, United Kingdom")
-expectEqual(towns.count, 6)
+expectEqual(towns.count, 2)
+expectEqual(towns.last?.region, "Pennsylvania, United States")
 expect(Town.searchURL(" a ") == nil, "short query")
 expect(Town.searchURL(" A&B + ")?.contains("name=A%26B%20%2B&") == true,"encode reserved characters")
-let noTowns = try Town.parse(Data("{}".utf8))
+let emptySearch = #"{"generationtime_ms":0.050215}"#
+let noTowns = try Town.parse(Data(emptySearch.utf8))
 expect(noTowns.isEmpty,"empty geocoder result")
-let raw = sample("sky.json")
+let broken = #"{"results":["#
+for answer in [broken, ""] {
+    let data = Data(answer.utf8)
+    expect((try? Town.parse(data)) == nil, "reject broken or empty search body")
+    expect((try? Outlook.parse(data)) == nil, "reject broken or empty weather body")
+}
+expect((try? Outlook.parse(Data(yorkForecast.utf8))) == nil, "reject a partial week")
+let raw = try fullWeek(yorkForecast)
 let sky = try Outlook.parse(raw)
 expectEqual(sky.timezone,"Europe/London")
-expectEqual(sky.current.temp,"5°")
+expectEqual(sky.current.temp,"11°")
 expectEqual(sky.current.label,"Overcast")
-expectEqual(sky.current.chance,0)
-expectEqual(sky.current.wind_speed_10m,8.3)
+expectEqual(sky.current.chance,20)
+expectEqual(sky.current.wind_speed_10m,19.4)
+expectEqual(sky.stops()[1].temperature_2m,11.6)
+expectEqual(sky.stops()[1].chance,45)
 expectEqual(sky.stops().count,169)
 expect(sky.stops().last!.time - sky.current.time <= 604800,"seven days")
 expect(sky.stops().last!.time - sky.current.time > 601200,"last hour")
@@ -25,7 +96,7 @@ expect(saved.utf8.count < 512000,"storage budget")
 let restored = SavedForecast.restore(saved)
 expectEqual(restored.angle,-1)
 expectEqual(restored.town,towns[0])
-expectEqual(restored.forecast?.current.temp,"5°")
+expectEqual(restored.forecast?.current.temp,"11°")
 expectEqual(restored.forecast?.hours.count,sky.hours.count)
 expect(SavedForecast.restore("broken").town == nil,"bad storage")
 expectEqual(state.age(sky.current.time-1000),0)
@@ -40,6 +111,7 @@ expectEqual(testSky.stamp(time("2026-03-08T07:00:00Z"),"HH:mm"),"03:00")
 expectEqual(testSky.stamp(time("2027-01-01T00:00:00Z"),"yyyy-MM-dd"),"2026-12-31")
 expectEqual(Outlook(timezone:"Asia/Kathmandu",current:sky.current,hours:[]).stamp(time("2026-12-31T18:15:00Z"),"yyyy-MM-dd HH:mm"),"2027-01-01 00:00")
 var w = sky.current
+w.is_day = 0
 w.weather_code = 63
 w.wind_speed_10m = 20
 let rain = Climate.make(w,turns:1)
@@ -98,8 +170,10 @@ fields["time"] = [0,1]
 payload["hourly"] = fields
 let truncated = try JSONSerialization.data(withJSONObject:payload)
 expect((try? Outlook.parse(truncated)) == nil,"reject incomplete time axis")
-let offsetSky = try Outlook.parse(sample("offset.json"))
+let offsetSky = try Outlook.parse(fullWeek(kathmanduForecast))
 expectEqual(offsetSky.timezone,"Asia/Kathmandu")
+expectEqual(offsetSky.stops()[1].time,1798031700)
 expectEqual(offsetSky.stamp(offsetSky.stops()[1].time,"mm"),"00")
 expectEqual(offsetSky.stops().count,169)
-expectEqual(offsetSky.current.temp,"9°")
+expectEqual(offsetSky.current.temp,"12°")
+expect(offsetSky.current.night,"Kathmandu after dark")

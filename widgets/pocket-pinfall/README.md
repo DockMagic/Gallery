@@ -20,7 +20,7 @@ Click or drag on the board to aim. Turn either windmill in 15° steps, then choo
 
 ## Motion
 
-Marbles bounce off pegs and set the blades spinning. Land in the gold cup to light the frame. The board rests between turns and respects Reduce Motion.
+Marbles bounce off pegs and set the blades spinning. Land in the gold cup and lights chase around the frame while the Dock bulbs flash for 2.5 seconds. With Reduce Motion, the bulbs glow steadily instead.
 
 ## Data and permissions
 

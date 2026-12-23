@@ -1,0 +1,11 @@
+{
+ "slug": "cord-pockets",
+ "name": "Corduroy Pockets",
+ "kind": "skin",
+ "category": "Retro Decades",
+ "complexity": 2,
+ "summary": "Give your Dock a pair of ’70s cords with a caramel patch pocket for every tile.",
+ "style": "warm textile close-up, ridged nap, chunky stitching",
+ "animation": "The flap unbuttons and the nap shading brushes across.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "baklava-tray",
+ "name": "Syrup Diamonds",
+ "kind": "skin",
+ "category": "Sweets & Bakery",
+ "complexity": 3,
+ "summary": "Turn your Dock into a hammered copper tray of baklava soaked in dark amber syrup.",
+ "style": "rich syrup gloss and hammered copper",
+ "animation": "A syrup wave gilds the diamonds around the hovered tile.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "library-due",
+ "name": "Due Slips",
+ "kind": "widget",
+ "category": "Reading & Writing",
+ "complexity": 2,
+ "summary": "Keep your household’s library loans together in a vintage book pocket.",
+ "style": "library card pocket with rubber date stamps",
+ "animation": "A date stamp thumps down on renewal or return.",
+ "permissions": [
+  "notifications"
+ ]
+}

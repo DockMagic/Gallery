@@ -1,0 +1,11 @@
+{
+ "slug": "row-tally",
+ "name": "Row Tally",
+ "kind": "widget",
+ "category": "Hobbies & Makers",
+ "complexity": 2,
+ "summary": "Keep your place in a knitting pattern with a wooden row counter and a swatch that grows as you knit.",
+ "style": "Sewing basket with wooden barrel counter",
+ "animation": "Number barrels roll over and one stitch row is added to the swatch.",
+ "permissions": []
+}

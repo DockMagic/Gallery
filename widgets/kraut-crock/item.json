@@ -1,0 +1,13 @@
+{
+ "slug": "kraut-crock",
+ "name": "Kraut Crock",
+ "kind": "widget",
+ "category": "Cooking",
+ "complexity": 2,
+ "summary": "Keep an eye on your oldest ferment and save recipes worth making again.",
+ "style": "salt-glazed stoneware crocks on a pantry shelf",
+ "animation": "A few bubbles rise in the chosen crock and stop.",
+ "permissions": [
+  "notifications"
+ ]
+}

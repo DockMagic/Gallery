@@ -12,7 +12,7 @@ Compare the estimated payoff month and interest for two approaches, smallest bal
 
 ## On the Dock
 
-See your remaining total and the percentage melted. The smallest tiles show just the total on the bottom or the percentage on either side.
+A frosted glass tile shows your remaining total and the percentage melted. On full-size side tiles, the total sits above the ice and percentage. The smallest tiles pair ice with the total on the bottom or the percentage on either side.
 
 ## In the popup
 
@@ -22,7 +22,7 @@ Try adding extra money per month. Both estimates start next month, charge intere
 
 ## Motion
 
-Drops fall from the ice into a rippling pool. Motion pauses when the Dock hides or Reduce Motion is on.
+Record a payment to see the ice shrink on the row and tile as drops splash into a growing puddle. The blocks get rounder as they melt. A full pool celebrates your last payment. Motion pauses when the Dock hides or Reduce Motion is on.
 
 ## Data and permissions
 

@@ -1,0 +1,11 @@
+{
+ "slug": "cloud-brocade",
+ "name": "Cloud Brocade",
+ "kind": "skin",
+ "category": "Asian Textiles",
+ "complexity": 3,
+ "summary": "A yunjin-inspired Dock wraps deep-red satin panels in jade and gold cloud scrolls.",
+ "style": "imperial-era silk brocade, flat scroll motifs with metallic thread",
+ "animation": "A slow light wave crosses the woven clouds while hovered corner scrolls unfurl.",
+ "permissions": []
+}
