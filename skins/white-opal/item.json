@@ -1,0 +1,11 @@
+{
+ "slug": "white-opal",
+ "name": "Opal Fire",
+ "kind": "skin",
+ "category": "Gems & Jewellery",
+ "complexity": 4,
+ "summary": "A milky white opal Dock catches green, blue and orange light as you move from tile to tile.",
+ "style": "milky stone with angle-dependent colour fire",
+ "animation": "Colour patches flare and shift with the pointer.",
+ "permissions": []
+}

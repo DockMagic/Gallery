@@ -1,0 +1,11 @@
+{
+ "slug": "cedar-shingles",
+ "name": "Cedar Shingles",
+ "kind": "skin",
+ "category": "Wood & Stone",
+ "complexity": 3,
+ "summary": "A little cedar roof wraps the Dock in overlapping scallops, with a copper-flashed skylight for each tile.",
+ "style": "rustic rooftop texture",
+ "animation": "Shingles ripple once outward from the lifting hatch.",
+ "permissions": []
+}

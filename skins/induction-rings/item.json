@@ -1,0 +1,11 @@
+{
+ "slug": "induction-rings",
+ "name": "Cooktop Glass",
+ "kind": "skin",
+ "category": "Drinks & Kitchen",
+ "complexity": 3,
+ "summary": "Turn your Dock into a black ceramic cooktop with a brushed steel rim and heating zones that glow under the glass.",
+ "style": "minimal appliance glass, precise lines",
+ "animation": "Zone rings glow on in sequence and cool slowly.",
+ "permissions": []
+}

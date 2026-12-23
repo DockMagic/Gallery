@@ -1,0 +1,11 @@
+{
+ "slug": "cellar-labels",
+ "name": "Cellar Labels",
+ "kind": "skin",
+ "category": "Drinks & Kitchen",
+ "complexity": 3,
+ "summary": "Deep olive glass and deckled ivory labels give your Dock the look of a wine bottle resting on its side.",
+ "style": "restrained letterpress on glass",
+ "animation": "Foil runs around the hovered label border.",
+ "permissions": []
+}

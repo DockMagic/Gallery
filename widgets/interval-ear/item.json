@@ -1,0 +1,11 @@
+{
+ "slug": "interval-ear",
+ "name": "Ear Ladder",
+ "kind": "widget",
+ "category": "Music Practice",
+ "complexity": 3,
+ "summary": "Train your ear to name the distance between two notes as they light a stained-glass staircase.",
+ "style": "stained-glass spiral staircase",
+ "animation": "Each note lights its glass step in time with the sound.",
+ "permissions": []
+}

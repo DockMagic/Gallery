@@ -1,0 +1,11 @@
+{
+ "slug": "sig-fig-lens",
+ "name": "Sig Figs",
+ "kind": "widget",
+ "category": "Science & Math",
+ "complexity": 3,
+ "summary": "See which digits count in a chemistry measurement and practise rounding on a red-pen-marked exam paper.",
+ "style": "graded exam paper with red and green teacher's pen",
+ "animation": "A pen circles the significant digits one after another.",
+ "permissions": []
+}

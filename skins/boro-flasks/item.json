@@ -1,0 +1,11 @@
+{
+ "slug": "boro-flasks",
+ "name": "Bench Glassware",
+ "kind": "skin",
+ "category": "Science & Medicine",
+ "complexity": 3,
+ "summary": "A dark soapstone bench holds flat, double-walled glass tiles filled with turquoise liquid.",
+ "style": "glossy borosilicate on matte stone, clean graduations",
+ "animation": "Liquid sways, then changes colour and simmers in the hovered wall.",
+ "permissions": []
+}

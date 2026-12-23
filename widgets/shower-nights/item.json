@@ -1,0 +1,13 @@
+{
+ "slug": "shower-nights",
+ "name": "Shower Nights",
+ "kind": "widget",
+ "category": "Weather & Space",
+ "complexity": 3,
+ "summary": "Pick a darker night for meteor watching with a chalk-pastel chart of nine annual showers.",
+ "style": "Chalk pastel star chart on black sugar paper",
+ "animation": "A few chalk meteors streak from the radiant when a shower is opened.",
+ "permissions": [
+  "notifications"
+ ]
+}

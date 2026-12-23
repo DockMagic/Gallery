@@ -1,0 +1,11 @@
+{
+ "slug": "soap-film",
+ "name": "Soap Film",
+ "kind": "widget",
+ "category": "Toys & Ambient",
+ "complexity": 4,
+ "summary": "Stir a rainbow soap film in a wire loop and see how long it lasts before it pops.",
+ "style": "Macro photograph of iridescent thin film",
+ "animation": "Colour bands flow and drain, then the film bursts into droplets.",
+ "permissions": []
+}

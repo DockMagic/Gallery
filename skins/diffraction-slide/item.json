@@ -1,0 +1,11 @@
+{
+ "slug": "diffraction-slide",
+ "name": "Diffraction Slide",
+ "kind": "skin",
+ "category": "Space & Physics",
+ "complexity": 3,
+ "summary": "Frosted glass slides sit in a pearly silver Dock that splits light into fans of colour.",
+ "style": "pearly optics lab, fine ruling, iridescence only at edges",
+ "animation": "A faint colour band drifts and the frame spectrum turns with the pointer.",
+ "permissions": []
+}

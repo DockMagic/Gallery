@@ -1,0 +1,11 @@
+{
+ "slug": "light-mail",
+ "name": "Light Mail",
+ "kind": "widget",
+ "category": "Weather & Space",
+ "complexity": 3,
+ "summary": "Send a pretend letter at light speed and feel the distance from Earth to another world.",
+ "style": "Vintage airmail with striped borders and postmarks",
+ "animation": "An envelope travels along a dotted route in real time.",
+ "permissions": []
+}

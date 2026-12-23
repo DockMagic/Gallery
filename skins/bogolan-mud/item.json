@@ -1,0 +1,11 @@
+{
+ "slug": "bogolan-mud",
+ "name": "Mud Cloth",
+ "kind": "skin",
+ "category": "World Textiles",
+ "complexity": 2,
+ "summary": "A Dock inspired by Malian bogolan, with hand-painted patterns on warm ochre cotton.",
+ "style": "bold hand-painted earth pigment on slubby cotton",
+ "animation": "Painted marks reappear in sequence and dry from brown to black.",
+ "permissions": []
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "paw-heat",
+ "name": "Paw Heat",
+ "kind": "widget",
+ "category": "Pets",
+ "complexity": 3,
+ "summary": "Paw Heat estimates when pavement may be hot for your dog and finds the next cooler hour in your town.",
+ "style": "sunny street illustration with long shadows and a small dog",
+ "animation": "Sun and shadows move as hours are scrubbed, then rest.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:api.open-meteo.com"
+ ]
+}

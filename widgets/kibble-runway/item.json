@@ -1,0 +1,13 @@
+{
+ "slug": "kibble-runway",
+ "name": "Kibble Runway",
+ "kind": "widget",
+ "category": "Pets",
+ "complexity": 2,
+ "summary": "See how many days of dog food are left and when to order your next bag.",
+ "style": "kraft paper feed sack with cutaway window",
+ "animation": "Pellets settle lower and a scoop dips once.",
+ "permissions": [
+  "notifications"
+ ]
+}

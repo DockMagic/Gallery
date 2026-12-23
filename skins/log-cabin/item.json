@@ -1,0 +1,11 @@
+{
+ "slug": "log-cabin",
+ "name": "Log Cabin",
+ "kind": "skin",
+ "category": "Architecture & Interiors",
+ "complexity": 2,
+ "summary": "A wall of peeled pine logs gives each Dock tile a pale, planed face with a live bark edge.",
+ "style": "backwoods timber building",
+ "animation": "Amber warmth travels round the bark rim and fades.",
+ "permissions": []
+}

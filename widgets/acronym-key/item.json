@@ -1,0 +1,11 @@
+{
+ "slug": "acronym-key",
+ "name": "Acronym Key",
+ "kind": "widget",
+ "category": "Office & Meetings",
+ "complexity": 2,
+ "summary": "Keep a little wooden card catalogue of the abbreviations you hear at work.",
+ "style": "wooden card catalogue with typed cards",
+ "animation": "The matching card lifts out of the drawer and settles.",
+ "permissions": []
+}

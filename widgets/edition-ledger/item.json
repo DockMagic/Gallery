@@ -1,0 +1,11 @@
+{
+ "slug": "edition-ledger",
+ "name": "Edition Book",
+ "kind": "widget",
+ "category": "Art & Photo",
+ "complexity": 3,
+ "summary": "Keep a printmaker’s record of each numbered impression and artist’s proof, from the drawer to the gallery or a buyer.",
+ "style": "deckled cotton rag paper with plate mark and pencil",
+ "animation": "The edition number writes itself in pencil when assigned.",
+ "permissions": []
+}

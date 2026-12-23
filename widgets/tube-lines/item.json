@@ -1,0 +1,13 @@
+{
+ "slug": "tube-lines",
+ "name": "Tube Lines",
+ "kind": "widget",
+ "category": "Travel & Commute",
+ "complexity": 2,
+ "summary": "Check your London Tube commute before you leave with a white enamel platform sign on your Dock.",
+ "style": "white enamel tiled platform signage",
+ "animation": "A disrupted line's bar splits once and stays split.",
+ "permissions": [
+  "network:api.tfl.gov.uk"
+ ]
+}

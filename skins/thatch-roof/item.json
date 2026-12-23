@@ -1,0 +1,11 @@
+{
+ "slug": "thatch-roof",
+ "name": "Deep Thatch",
+ "kind": "skin",
+ "category": "Architecture & Interiors",
+ "complexity": 2,
+ "summary": "A golden reed cottage roof turns each Dock tile into a little timber window.",
+ "style": "country cottage roof, soft and dense",
+ "animation": "A breeze very slowly ruffles a few reed ends.",
+ "permissions": []
+}

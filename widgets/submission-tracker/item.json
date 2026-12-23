@@ -1,0 +1,11 @@
+{
+ "slug": "submission-tracker",
+ "name": "Submissions",
+ "kind": "widget",
+ "category": "Reading & Writing",
+ "complexity": 3,
+ "summary": "Keep track of the poems and stories you’ve sent to magazines and see when it’s time to follow up.",
+ "style": "airmail envelopes with postmarks and drawn stamps",
+ "animation": "An envelope slides out when sent and returns stamped with the result.",
+ "permissions": []
+}

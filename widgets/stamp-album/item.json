@@ -1,0 +1,13 @@
+{
+ "slug": "stamp-album",
+ "name": "Stamp Album",
+ "kind": "widget",
+ "category": "Travel & Commute",
+ "complexity": 2,
+ "summary": "Keep a private travel journal with an invented ink stamp for every visit.",
+ "style": "passport pages with uneven ink stamps",
+ "animation": "A new stamp thumps onto the page and the ink spreads slightly.",
+ "permissions": [
+  "files.save"
+ ]
+}

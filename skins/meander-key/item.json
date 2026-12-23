@@ -1,0 +1,11 @@
+{
+ "slug": "meander-key",
+ "name": "Meander Key",
+ "kind": "skin",
+ "category": "Geometry & Minimal",
+ "complexity": 3,
+ "summary": "A honed black stone Dock with bronze Greek keys that march around each plaque in pale gold.",
+ "style": "classical rectilinear inlay",
+ "animation": "The meander advances around the hovered frame and locks in gold.",
+ "permissions": []
+}

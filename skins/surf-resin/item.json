@@ -1,0 +1,11 @@
+{
+ "slug": "surf-resin",
+ "name": "Surf Resin",
+ "kind": "skin",
+ "category": "Sport & Play",
+ "complexity": 4,
+ "summary": "A sea-glass aqua surfboard for your Dock, with pale sand laminate and a wave of light that rolls along a poured coral rim.",
+ "style": "glassy board shaping, sunlit",
+ "animation": "Resin swirls drift and a gloss wave crests.",
+ "permissions": []
+}

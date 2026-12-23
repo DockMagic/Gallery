@@ -1,0 +1,11 @@
+{
+ "slug": "sea-glass",
+ "name": "Sea Glass",
+ "kind": "skin",
+ "category": "Glass & Light",
+ "complexity": 2,
+ "summary": "Frosted sea glass fits together on pale sand, with a passing wash of water when you point at a tile.",
+ "style": "beach tumbled glass",
+ "animation": "A water film wets the glass and slowly dries.",
+ "permissions": []
+}

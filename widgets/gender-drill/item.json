@@ -1,0 +1,11 @@
+{
+ "slug": "gender-drill",
+ "name": "Der Die Das",
+ "kind": "widget",
+ "category": "Languages",
+ "complexity": 3,
+ "summary": "Practice German noun genders by sorting fruit tags into three wooden market crates.",
+ "style": "market fruit crates with paper tags",
+ "animation": "The noun tag drops into the right crate or bounces out.",
+ "permissions": []
+}

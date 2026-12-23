@@ -1,0 +1,88 @@
+import Foundation
+let feb=civil.date(from:DateComponents(year:2024,month:2,day:1)) ?? Date()
+let n=day(feb)
+expect(n==19754,"Feb 1 2024 civil day")
+expect(day(month(feb,1))-n==29,"leap February")
+expect(day(month(feb,-1))==n-31,"January boundary")
+expect(day(dateOf(n+28))==n+28,"leap day round trip")
+var meter=Meter(price:0.25,standing:0.5)
+expect(meter.rate==nil,"empty meter")
+let first=Entry(when:n,value:99998)
+expect(meter.change(nil,first,today:n+31)==nil,"starting reading")
+expect(meter.due(feb)==n+29,"next month reminder")
+expect(meter.change(nil,Entry(when:n,value:99999),today:n+31) != nil,"duplicate date")
+expect(meter.change(nil,Entry(when:n+32,value:99999),today:n+31) != nil,"future date")
+expect(meter.change(nil,Entry(when:n+2,value:3),today:n+31) != nil,"decrease rejected")
+expect(meter.change(nil,Entry(when:n+2,value:3,roll:10000),today:n+31) != nil,"wrong wheel count")
+let second=Entry(when:n+2,value:3,roll:100000)
+expect(meter.change(nil,second,today:n+31)==nil,"explicit rollover")
+expect(meter.rate==2.5,"two units to zero plus three over two days")
+expect(meter.forecast(feb)==32.625,"29 days at 1.125 pounds")
+expect(meter.usage(n-1,n+2)==nil,"incomplete coverage")
+expect(meter.change(nil,Entry(when:n+12,value:103),today:n+31)==nil,"ordinary reading")
+expect(meter.usage(n+1,n+5)==32.5,"half first interval and three days at ten")
+expect(meter.change(second.id,Entry(when:n+2,value:150,roll:100000),today:n+31) != nil,"edit checks following reading")
+expect(meter.rate==10,"invalid change preserved last rate")
+expect(meter.change(nil,Entry(when:n+20,value:Int.max),today:n+31) != nil,"huge register")
+expect(meter.change(nil,Entry(when:n+21,value:-1),today:n+31) != nil,"negative reading")
+let en=Locale(identifier:"en_GB")
+expect(amount("NaN",locale:en)==nil,"non-number")
+expect(amount("-1",locale:en)==nil,"negative rate")
+expect(amount("1,234.56",locale:en)==1234.56,"grouping")
+expect(amount("1.500,25",locale:Locale(identifier:"de_DE"))==1500.25,"decimal comma")
+expect(amount("1000001",locale:en)==nil,"rate ceiling")
+var home=Home(name:"Flat")
+home.meters[2]=meter
+var ledger=Ledger(homes:[home],selected:home.id,fuel:2,draft:"42")
+ledger.version=nil
+let saved=try JSONEncoder().encode(ledger)
+let restored=try Ledger.decode(String(decoding:saved,as:UTF8.self))
+expect(restored.meter.rate==10 && restored.draft=="42","legacy book and draft round trip")
+expect(restored.home?.meters.first?.rate==nil,"separate utilities")
+expect((try? Ledger.decode("{}"))==nil,"reject damaged storage")
+expect(meter.change(first.id,nil,today:n+31)==nil && meter.readings.first?.roll==nil,"remove baseline")
+var rollBook=Meter(readings:[first,second,Entry(when:n+3,value:10)])
+expect(rollBook.change(second.id,nil,today:n+4)==nil && rollBook.rate==4,"retain rollover across a deleted reading")
+let janEnd=dateOf(n-1)
+expect(Meter(readings:[Entry(when:day(janEnd),value:0)]).due(janEnd)==n+28,"Jan 31 reminder on leap day")
+expect(shortValue(1234567,4)=="1M","compact large rate")
+
+// February 2023 has 28 days. Ten days have elapsed at the latest
+// reading on February 11, even though today is February 15, 2024.
+let priorStart=day(month(feb,-12))
+let comparison=Meter(readings:[
+    Entry(when:priorStart,value:100),
+    Entry(when:priorStart+28,value:156),
+    Entry(when:n,value:800),
+    Entry(when:n+10,value:830)
+])
+let thisMonth=MonthBar(index:0,now:dateOf(n+14),meter:comparison)
+let paged=MonthBar(index:-12,now:dateOf(n+14),meter:comparison)
+expect(thisMonth.current==30,"current month ends at last reading")
+expect(thisMonth.previous==20,"comparison uses matching ten days at two units per day")
+expect(paged.current==56,"paging to February 2023 includes all 28 days")
+expect(paged.previous==nil,"no coverage two years ago")
+let march=civil.date(byAdding:.month,value:1,to:feb) ?? feb
+expect(MonthBar(index:-1,now:march,meter:comparison).previous==56,"previous month comparison is complete")
+var flat=Home(name:"Flat")
+flat.meters[0]=comparison
+flat.meters[1]=comparison
+var other=Home(name:"House")
+other.meters[0]=comparison
+var alerts=Ledger(homes:[flat,other])
+let initial=alerts.reminders(at:dateOf(n+14))
+expect(initial.count==3,"independent reminders for each property and fuel")
+expect(initial.values.allSatisfy{day($0.date)==n+39 && civil.component(.hour,from:$0.date)==9},"March 11 at nine local")
+alerts.homes[0].meters[1].alerts=false
+expect(alerts.reminders(at:dateOf(n+14)).count==2,"turn off gas alone")
+let savedAlerts=try JSONEncoder().encode(alerts)
+let decodedAlerts=try Ledger.decode(String(decoding:savedAlerts,as:UTF8.self))
+expect(decodedAlerts.homes.first?.meters[1].alerts==false,"per-meter switch persists")
+alerts.homes.removeLast()
+expect(alerts.reminders(at:dateOf(n+14)).count==1,"deleted property removed from reminder plan")
+alerts.homes[0].meters[0].readings.append(Entry(when:n+12,value:840))
+let updated=alerts.reminders(at:dateOf(n+14))
+expect(updated.keys.allSatisfy{initial[$0] != nil} && updated.values.first.map{day($0.date)}==n+41,"new reading replaces existing reminder with March 13")
+expect(alerts.reminders(at:dateOf(n+45)).isEmpty,"never schedule in the past")
+alerts.homes[0].meters[0].readings=[]
+expect(alerts.reminders(at:dateOf(n+14)).isEmpty,"empty meter has no reminder")

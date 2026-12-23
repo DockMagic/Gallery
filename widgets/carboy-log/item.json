@@ -1,0 +1,11 @@
+{
+ "slug": "carboy-log",
+ "name": "Carboy Log",
+ "kind": "widget",
+ "category": "Hobbies & Makers",
+ "complexity": 3,
+ "summary": "Follow a cider or beer batch from its first gravity reading to its last tasting note.",
+ "style": "Cellar glass carboy with chalked slate tags",
+ "animation": "Bubbles rise in the carboy more slowly as fermentation settles.",
+ "permissions": []
+}

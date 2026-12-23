@@ -1,0 +1,11 @@
+{
+ "slug": "blot-borders",
+ "name": "Blot Borders",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 2,
+ "summary": "Drop fountain pen ink onto a torn paper grid and claim more squares than your opponent.",
+ "style": "Fountain pen ink bleeding into cotton paper",
+ "animation": "Ink soaks outward ring by ring from the drop, then dries darker.",
+ "permissions": []
+}

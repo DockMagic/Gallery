@@ -1,0 +1,11 @@
+{
+ "slug": "allowance-passbook",
+ "name": "Allowance Passbook",
+ "kind": "widget",
+ "category": "Family & Kids",
+ "complexity": 3,
+ "summary": "Run a family bank where children can see how saving a little each week earns interest.",
+ "style": "old paper bank passbook with printed columns",
+ "animation": "New lines are printed into the book one after another.",
+ "permissions": []
+}

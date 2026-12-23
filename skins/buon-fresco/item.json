@@ -1,0 +1,11 @@
+{
+ "slug": "buon-fresco",
+ "name": "Buon Fresco",
+ "kind": "skin",
+ "category": "Art Movements",
+ "complexity": 3,
+ "summary": "A strip of sandy lime plaster brings the colours of an old fresco back to life under your pointer.",
+ "style": "antique mural surface, soft matte pigments",
+ "animation": "A cleaning wipe restores colour, which slowly fades again.",
+ "permissions": []
+}

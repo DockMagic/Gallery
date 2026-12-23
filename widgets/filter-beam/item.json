@@ -1,0 +1,11 @@
+{
+ "slug": "filter-beam",
+ "name": "Filter Beam",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 2,
+ "summary": "Mix coloured light on a velvet stage to match each dancer’s costume.",
+ "style": "Tiny theatre with clean cones of stage light",
+ "animation": "Each beam changes colour as a gel slides into place.",
+ "permissions": []
+}

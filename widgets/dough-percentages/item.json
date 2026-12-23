@@ -1,0 +1,11 @@
+{
+ "slug": "dough-percentages",
+ "name": "Dough Ratios",
+ "kind": "widget",
+ "category": "Cooking",
+ "complexity": 3,
+ "summary": "Scale a bread formula to your batch and see how the starter changes true hydration.",
+ "style": "old bakery ledger with brass balance and linen",
+ "animation": "The balance beam tips and levels as percentages change.",
+ "permissions": []
+}

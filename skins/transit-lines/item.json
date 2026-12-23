@@ -1,0 +1,11 @@
+{
+ "slug": "transit-lines",
+ "name": "Transit Diagram",
+ "kind": "skin",
+ "category": "Maps & Travel",
+ "complexity": 3,
+ "summary": "Three coloured routes turn your Dock into a subway map for an imaginary city.",
+ "style": "modernist wayfinding, bold flat lines, generous white",
+ "animation": "Colour fills the station outline and travels along the route.",
+ "permissions": []
+}

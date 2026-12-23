@@ -1,0 +1,11 @@
+{
+ "slug": "black-ice",
+ "name": "Black Ice",
+ "kind": "skin",
+ "category": "Sea & Ice",
+ "complexity": 3,
+ "summary": "A frozen lake at night runs the length of your Dock, with white air bubbles caught beneath the surface.",
+ "style": "glassy depth, sharp white fractures",
+ "animation": "A crack races around the pane and heals.",
+ "permissions": []
+}

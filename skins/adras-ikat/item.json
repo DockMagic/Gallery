@@ -1,0 +1,11 @@
+{
+ "slug": "adras-ikat",
+ "name": "Flame Ikat",
+ "kind": "skin",
+ "category": "Asian Textiles",
+ "complexity": 2,
+ "summary": "Flame Ikat wraps your Dock in white silk and cotton with feathered flames inspired by Uzbek adras.",
+ "style": "bold ikat with soft warp bleed and silk gloss",
+ "animation": "A moiré shimmer drifts while the hovered feathered edge extends thread by thread.",
+ "permissions": []
+}

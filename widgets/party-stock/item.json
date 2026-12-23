@@ -1,0 +1,11 @@
+{
+ "slug": "party-stock",
+ "name": "Party Stock",
+ "kind": "widget",
+ "category": "Events & People",
+ "complexity": 3,
+ "summary": "Turn a guest count and party length into a shopping list for drinks, ice and appetisers.",
+ "style": "galvanised tub of bottles on crushed ice",
+ "animation": "Bottles drop into the tub and ice shifts when guests change.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "meter-book",
+ "name": "Meter Book",
+ "kind": "widget",
+ "category": "Home & Repairs",
+ "complexity": 3,
+ "summary": "Keep a local reading book for each property and see what your electricity might cost this month.",
+ "style": "old drum-counter utility meters on a painted board",
+ "animation": "Number drums roll to the new reading and the disc stops.",
+ "permissions": [
+  "notifications"
+ ]
+}

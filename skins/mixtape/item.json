@@ -1,0 +1,11 @@
+{
+ "slug": "mixtape",
+ "name": "Mixtape",
+ "kind": "skin",
+ "category": "Retro Decades",
+ "complexity": 3,
+ "summary": "Turn your Dock into a shelf of homemade ’80s cassettes on a silver-trimmed speaker grille.",
+ "style": "eighties plastic and paper label",
+ "animation": "The shell ejects and tape winds in a slim window.",
+ "permissions": []
+}

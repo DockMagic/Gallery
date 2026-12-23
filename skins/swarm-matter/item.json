@@ -1,0 +1,11 @@
+{
+ "slug": "swarm-matter",
+ "name": "Nano Swarm",
+ "kind": "skin",
+ "category": "Sci-Fi Interfaces",
+ "complexity": 5,
+ "summary": "Dark triangular metal scales lock together around smooth black plates and turn violet under your pointer.",
+ "style": "dense geometric micro-scales, violet underside, deep shadows",
+ "animation": "Scales flip in waves and rebuild a raised frame on hover.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "marimba-bars",
+ "name": "Marimba Bars",
+ "kind": "skin",
+ "category": "Stage & Music",
+ "complexity": 2,
+ "summary": "Polished rosewood bars hang from a red cord above dim brass tubes and bounce softly under your pointer.",
+ "style": "warm concert percussion, separate islands",
+ "animation": "Struck bars bounce and shimmer briefly.",
+ "permissions": []
+}

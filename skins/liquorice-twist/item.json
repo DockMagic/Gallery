@@ -1,0 +1,11 @@
+{
+ "slug": "liquorice-twist",
+ "name": "Liquorice Twist",
+ "kind": "skin",
+ "category": "Sweets & Bakery",
+ "complexity": 2,
+ "summary": "Glossy black liquorice laces weave around matte sweet slabs with pink and lemon fondant layered between three black stripes at each cut end.",
+ "style": "glossy chewy candy with layered cuts",
+ "animation": "The twist rotates around the hovered frame revealing a red strand.",
+ "permissions": []
+}

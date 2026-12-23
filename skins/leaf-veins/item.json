@@ -1,0 +1,11 @@
+{
+ "slug": "leaf-veins",
+ "name": "Living Veins",
+ "kind": "skin",
+ "category": "Leaves & Flowers",
+ "complexity": 3,
+ "summary": "A single glossy tropical leaf stretches along your Dock, with lime light flowing through its veins.",
+ "style": "glossy macro leaf, luminous veins",
+ "animation": "Sap light travels from midrib around the cell.",
+ "permissions": []
+}

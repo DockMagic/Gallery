@@ -1,0 +1,13 @@
+{
+ "slug": "reply-count",
+ "name": "Reply Count",
+ "kind": "widget",
+ "category": "Events & People",
+ "complexity": 3,
+ "summary": "Keep garden party replies on a corkboard and see how many guests to plan for.",
+ "style": "pinboard of reply cards",
+ "animation": "An answered card moves to its column and swings on its pin.",
+ "permissions": [
+  "files.save"
+ ]
+}

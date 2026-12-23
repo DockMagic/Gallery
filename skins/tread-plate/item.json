@@ -1,0 +1,11 @@
+{
+ "slug": "tread-plate",
+ "name": "Tread Plate",
+ "kind": "skin",
+ "category": "Metal & Machines",
+ "complexity": 2,
+ "summary": "Turn your Dock into a workshop floor of raised aluminium tread with bolted black access hatches.",
+ "style": "industrial floor plate",
+ "animation": "Hazard stripes crawl around the hovered hatch.",
+ "permissions": []
+}

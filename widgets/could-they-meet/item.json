@@ -1,0 +1,11 @@
+{
+ "slug": "could-they-meet",
+ "name": "Lifespans",
+ "kind": "widget",
+ "category": "History & Culture",
+ "complexity": 3,
+ "summary": "Compare two lives on a colourful classroom wall chart and see how many years they shared.",
+ "style": "mid-century classroom wall chart on canvas",
+ "animation": "Life bars extend along the years, then the overlap lights up.",
+ "permissions": []
+}

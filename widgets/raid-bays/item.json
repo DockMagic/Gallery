@@ -1,0 +1,11 @@
+{
+ "slug": "raid-bays",
+ "name": "Raid Bays",
+ "kind": "widget",
+ "category": "IT & Networks",
+ "complexity": 3,
+ "summary": "Try different drive sizes and see how much studio storage survives a drive failure.",
+ "style": "front view of a brushed-metal drive enclosure with LED bays",
+ "animation": "A pulled drive slides out and the affected bays turn amber or red in sequence.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "zebra-run",
+ "name": "Zebra Run",
+ "kind": "skin",
+ "category": "Animal Patterns",
+ "complexity": 3,
+ "summary": "Black and white stripes fork around white panels, with a short bristly mane along one edge of the Dock.",
+ "style": "bold op pattern, clean reading plates",
+ "animation": "Stripes glide around the hovered panel.",
+ "permissions": []
+}

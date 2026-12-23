@@ -1,0 +1,11 @@
+{
+ "slug": "iron-filings",
+ "name": "Iron Filings",
+ "kind": "widget",
+ "category": "Toys & Ambient",
+ "complexity": 3,
+ "summary": "Arrange magnets under cream paper and watch dark iron filings trace the field on a wooden workbench.",
+ "style": "Physics classroom photograph, graphite on cream",
+ "animation": "Filings swivel to follow magnets and stay where they settle.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "cement-encaustic",
+ "name": "Cement Encaustic",
+ "kind": "skin",
+ "category": "Ceramics & Tile",
+ "complexity": 4,
+ "summary": "Matte chalk tiles carry a repeating floor pattern of ochre, slate and brick that turns under the pointer.",
+ "style": "patterned cement floor",
+ "animation": "Corner squares rotate, then border pieces follow.",
+ "permissions": []
+}

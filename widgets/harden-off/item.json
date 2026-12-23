@@ -1,0 +1,13 @@
+{
+ "slug": "harden-off",
+ "name": "Harden Off",
+ "kind": "widget",
+ "category": "Gardening",
+ "complexity": 2,
+ "summary": "Give each tray a gradual introduction to the outdoors, from two hours to a full day and night.",
+ "style": "wooden cold frame with a propped glass lid",
+ "animation": "The lid rises one notch for each completed day.",
+ "permissions": [
+  "notifications"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "accordion-bellows",
+ "name": "Accordion Bellows",
+ "kind": "skin",
+ "category": "Stage & Music",
+ "complexity": 5,
+ "summary": "Red and black bellows open around pearly white tiles as you move along the Dock.",
+ "style": "folk instrument, pearl and pleats",
+ "animation": "Bellows breathe and open around the hovered tile.",
+ "permissions": []
+}

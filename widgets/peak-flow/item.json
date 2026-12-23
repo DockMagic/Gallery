@@ -1,0 +1,11 @@
+{
+ "slug": "peak-flow",
+ "name": "Breath Gauge",
+ "kind": "widget",
+ "category": "Health Log",
+ "complexity": 3,
+ "summary": "A meadow pinwheel shows your latest peak flow as a percentage of your personal best.",
+ "style": "pinwheel anemometer in a bright meadow, three colored bands",
+ "animation": "The pinwheel spins faster for higher readings and coasts to rest.",
+ "permissions": []
+}

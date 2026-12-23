@@ -1,0 +1,13 @@
+{
+ "slug": "overdue-clothesline",
+ "name": "Overdue Clothesline",
+ "kind": "widget",
+ "category": "Freelance & Business",
+ "complexity": 3,
+ "summary": "Hang unpaid invoices on a clothesline and see how much is overdue before you open the ledger.",
+ "style": "sunny backyard washing line with wooden pegs and paper sheets",
+ "animation": "A paid invoice unclips and flutters off while the line springs up slightly.",
+ "permissions": [
+  "notifications"
+ ]
+}

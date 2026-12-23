@@ -1,0 +1,13 @@
+{
+ "slug": "starter-jar",
+ "name": "Starter Jar",
+ "kind": "widget",
+ "category": "Cooking",
+ "complexity": 3,
+ "summary": "Track your sourdough starter’s rise and work back from breakfast to find feeding time.",
+ "style": "close-up glass jar with rubber band and bubbly dough",
+ "animation": "Dough level rises with time and bubbles pop when peaked.",
+ "permissions": [
+  "notifications"
+ ]
+}

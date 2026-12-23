@@ -1,0 +1,11 @@
+{
+ "slug": "max-lift",
+ "name": "Max Lift",
+ "kind": "widget",
+ "category": "Fitness & Sport",
+ "complexity": 3,
+ "summary": "Track your estimated one-rep max for squat, bench and deadlift on a circus high striker.",
+ "style": "circus strongman poster with a high-striker tower",
+ "animation": "The puck shoots up the tower and the bell shakes on a record.",
+ "permissions": []
+}

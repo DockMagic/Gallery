@@ -1,0 +1,13 @@
+{
+ "slug": "price-time-machine",
+ "name": "Price Time Machine",
+ "kind": "widget",
+ "category": "Money",
+ "complexity": 3,
+ "summary": "See what an amount from one year would buy in another using annual consumer prices.",
+ "style": "brass steampunk time machine with rotating year wheels",
+ "animation": "The year wheels spin to the chosen years and the basket resizes.",
+ "permissions": [
+  "network:api.worldbank.org"
+ ]
+}

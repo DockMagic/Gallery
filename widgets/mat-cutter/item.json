@@ -1,0 +1,11 @@
+{
+ "slug": "mat-cutter",
+ "name": "Mat Cutter",
+ "kind": "widget",
+ "category": "Art & Photo",
+ "complexity": 3,
+ "summary": "Measure a print and its frame to find the window and four back-of-board marks for your mat.",
+ "style": "framing shop bench with steel rule and mat corner samples",
+ "animation": "The mat window resizes while dimension lines follow.",
+ "permissions": []
+}
