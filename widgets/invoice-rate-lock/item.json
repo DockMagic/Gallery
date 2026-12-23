@@ -1,0 +1,13 @@
+{
+ "slug": "invoice-rate-lock",
+ "name": "Rate Lock",
+ "kind": "widget",
+ "category": "Freelance & Business",
+ "complexity": 3,
+ "summary": "Track how exchange rates change the value of your invoices between billing and payment.",
+ "style": "engraved bank drafts with guilloche borders in sage and black",
+ "animation": "A padlock clicks shut on the rate when an invoice is added.",
+ "permissions": [
+  "network:api.frankfurter.dev"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "ashlar-blocks",
+ "name": "Ashlar Blocks",
+ "kind": "skin",
+ "category": "Wood & Stone",
+ "complexity": 3,
+ "summary": "Turn your Dock into a golden sandstone wall with a hand-dressed block for each tile.",
+ "style": "crafted stone masonry",
+ "animation": "The hovered block slides forward while fine dust sifts down.",
+ "permissions": []
+}

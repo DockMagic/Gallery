@@ -1,0 +1,11 @@
+{
+ "slug": "lift-rounds",
+ "name": "Lift Rounds",
+ "kind": "widget",
+ "category": "Puzzles",
+ "complexity": 3,
+ "summary": "Run an old hotel’s only lift and get six guests to their floors in the shortest possible distance.",
+ "style": "Art deco hotel lift in brass and marble",
+ "animation": "The cage glides and the dial needle sweeps to each floor.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "fee-magnifier",
+ "name": "Fee Magnifier",
+ "kind": "widget",
+ "category": "Money",
+ "complexity": 3,
+ "summary": "Compare up to three money transfer offers and see what each one costs in your own currency.",
+ "style": "detective's desk with magnifying glass over printed rate slips",
+ "animation": "The lens slides over each offer and the hidden fee enlarges into view.",
+ "permissions": [
+  "network:api.frankfurter.dev"
+ ]
+}

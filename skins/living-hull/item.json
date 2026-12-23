@@ -1,0 +1,11 @@
+{
+ "slug": "living-hull",
+ "name": "Living Hull",
+ "kind": "skin",
+ "category": "Sci-Fi Interfaces",
+ "complexity": 4,
+ "summary": "A blue-green shell wraps the Dock in gently breathing chambers with a pearly plum sheen.",
+ "style": "elegant biomechanical curves, pearly sheen, soft bioluminescence",
+ "animation": "The hull breathes slowly and ribs part with a vein glow on hover.",
+ "permissions": []
+}

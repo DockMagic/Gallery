@@ -1,0 +1,11 @@
+{
+ "slug": "court-umpire",
+ "name": "Court Umpire",
+ "kind": "widget",
+ "category": "Fitness & Sport",
+ "complexity": 3,
+ "summary": "Keep score for a tennis or padel match on a green wooden scoreboard in your Dock.",
+ "style": "wooden club scoreboard with painted flip cards",
+ "animation": "The changed number card flips and the serve ball rolls over.",
+ "permissions": []
+}

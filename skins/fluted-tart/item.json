@@ -1,0 +1,11 @@
+{
+ "slug": "fluted-tart",
+ "name": "Fluted Tart",
+ "kind": "skin",
+ "category": "Sweets & Bakery",
+ "complexity": 1,
+ "summary": "Little rectangular lemon tarts sit on a flour-dusted strip of natural linen with a stitched hem.",
+ "style": "simple patisserie still life",
+ "animation": "A single gloss passes over the hovered tart as it lifts.",
+ "permissions": []
+}

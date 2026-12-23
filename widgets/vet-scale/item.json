@@ -1,0 +1,11 @@
+{
+ "slug": "vet-scale",
+ "name": "Vet Scale",
+ "kind": "widget",
+ "category": "Pets",
+ "complexity": 3,
+ "summary": "Track a cat’s or dog’s weight, compare it with your vet’s target range and keep a record to share at appointments.",
+ "style": "pale green veterinary clinic scale and sleeping pet",
+ "animation": "The scale needle wobbles and settles on the weight.",
+ "permissions": []
+}

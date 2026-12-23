@@ -1,0 +1,11 @@
+{
+ "slug": "story-stack",
+ "name": "Story Stack",
+ "kind": "widget",
+ "category": "Family & Kids",
+ "complexity": 3,
+ "summary": "Watch a pile of clothbound books grow as you read together toward a family goal.",
+ "style": "cloth book spines piled beside a bedside lamp",
+ "animation": "A new spine drops onto the pile with a small settle.",
+ "permissions": []
+}

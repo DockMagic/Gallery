@@ -1,0 +1,11 @@
+{
+ "slug": "lenticular-ridge",
+ "name": "Ridge Shift",
+ "kind": "skin",
+ "category": "Geometry & Minimal",
+ "complexity": 5,
+ "summary": "A strip of cobalt and tangerine folds changes colour as you move along the Dock, like a tilting picture card.",
+ "style": "optical ridge effect with crisp stripes",
+ "animation": "Colour rolls across the ridges as the pointer moves, settling mint on hover.",
+ "permissions": []
+}

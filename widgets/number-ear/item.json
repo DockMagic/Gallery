@@ -1,0 +1,11 @@
+{
+ "slug": "number-ear",
+ "name": "Number Ear",
+ "kind": "widget",
+ "category": "Languages",
+ "complexity": 3,
+ "summary": "Practise catching spoken numbers at the checkout with a little brass and enamel shop till.",
+ "style": "antique brass shop till with pop-up flags",
+ "animation": "Typed digits pop up as flags and the drawer nudges open when right.",
+ "permissions": []
+}

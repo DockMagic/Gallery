@@ -1,0 +1,14 @@
+{
+ "slug": "record-telescope",
+ "name": "Record Telescope",
+ "kind": "widget",
+ "category": "IT & Networks",
+ "complexity": 3,
+ "summary": "Watch DNS changes on a star chart and get a notification when a record first matches the value you expect.",
+ "style": "astronomer's chart in deep blue with gold constellations",
+ "animation": "A star flares once when its record first matches, then shines steadily.",
+ "permissions": [
+  "network:dns.google",
+  "notifications"
+ ]
+}

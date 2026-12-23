@@ -1,0 +1,11 @@
+{
+ "slug": "gut-diary",
+ "name": "Gut Diary",
+ "kind": "widget",
+ "category": "Health Log",
+ "complexity": 2,
+ "summary": "Keep a discreet bowel diary and copy four weeks of entries for an appointment.",
+ "style": "mid-century specimen tray with smooth pebbles",
+ "animation": "A pebble drops into the day slot and rocks to a stop.",
+ "permissions": []
+}

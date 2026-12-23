@@ -1,0 +1,11 @@
+{
+ "slug": "skeleton-leaf",
+ "name": "Lace Skeleton",
+ "kind": "skin",
+ "category": "Leaves & Flowers",
+ "complexity": 3,
+ "summary": "Fine brown leaf veins frame each widget on a warm cream Dock, with liquid gold that appears on hover.",
+ "style": "fragile filigree on warm paper",
+ "animation": "Gold fills lace cells along the border.",
+ "permissions": []
+}

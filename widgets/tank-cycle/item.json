@@ -1,0 +1,13 @@
+{
+ "slug": "tank-cycle",
+ "name": "Tank Cycle",
+ "kind": "widget",
+ "category": "Hobbies & Makers",
+ "complexity": 3,
+ "summary": "Track a freshwater aquarium’s nitrogen cycle with a colour strip beside a planted tank.",
+ "style": "Water test colour chart beside aquatic plants",
+ "animation": "Test squares soak into their colour and plants sway once.",
+ "permissions": [
+  "notifications"
+ ]
+}

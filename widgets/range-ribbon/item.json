@@ -1,0 +1,11 @@
+{
+ "slug": "range-ribbon",
+ "name": "Range Ribbon",
+ "kind": "widget",
+ "category": "Health Log",
+ "complexity": 4,
+ "summary": "Weave your finger-prick readings into a ribbon and see what share fell inside your target over the last 14 days.",
+ "style": "woven textile ribbon, stitched readings on a linen loom",
+ "animation": "A new stitch is drawn through the weave and tightens.",
+ "permissions": []
+}

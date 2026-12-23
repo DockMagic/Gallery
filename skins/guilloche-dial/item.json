@@ -1,0 +1,11 @@
+{
+ "slug": "guilloche-dial",
+ "name": "Guilloche Dial",
+ "kind": "skin",
+ "category": "Metal & Machines",
+ "complexity": 4,
+ "summary": "A satin silver Dock with the interlacing waves and barleycorn engraving of a classic watch dial.",
+ "style": "fine watchmaking engraving",
+ "animation": "A radial glint rotates through the grooves.",
+ "permissions": []
+}

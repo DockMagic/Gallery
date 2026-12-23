@@ -1,0 +1,11 @@
+{
+ "slug": "brain-coral",
+ "name": "Coral Maze",
+ "kind": "skin",
+ "category": "Sea & Ice",
+ "complexity": 3,
+ "summary": "Pink and mint flow through the winding grooves of a pale brain coral dome when you point at a tile.",
+ "style": "organic maze relief, chalky pastels",
+ "animation": "Colour flows through grooves outward.",
+ "permissions": []
+}

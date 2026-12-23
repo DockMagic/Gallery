@@ -1,0 +1,11 @@
+{
+ "slug": "stair-rise",
+ "name": "Stair Rise",
+ "kind": "widget",
+ "category": "Home & Repairs",
+ "complexity": 3,
+ "summary": "Plan a straight flight of steps on a kraft-paper drawing and compare how different step counts feel underfoot.",
+ "style": "carpenter's pencil drawing on kraft paper",
+ "animation": "Treads stack up one at a time and dimension lines extend.",
+ "permissions": []
+}

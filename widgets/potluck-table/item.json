@@ -1,0 +1,11 @@
+{
+ "slug": "potluck-table",
+ "name": "Potluck Table",
+ "kind": "widget",
+ "category": "Events & People",
+ "complexity": 3,
+ "summary": "Plan a shared lunch and see which course needs the most help.",
+ "style": "top-down picnic table with checked cloth",
+ "animation": "A new dish lands in its zone and an empty plate disappears.",
+ "permissions": []
+}

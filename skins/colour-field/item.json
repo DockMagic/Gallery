@@ -1,0 +1,11 @@
+{
+ "slug": "colour-field",
+ "name": "Colour Field",
+ "kind": "skin",
+ "category": "Art Movements",
+ "complexity": 1,
+ "summary": "Soft blocks of rust and plum float on a deep maroon ground and warm to orange under your pointer.",
+ "style": "meditative, soft-edged, painterly",
+ "animation": "Block edges breathe slowly and bloom under the pointer.",
+ "permissions": []
+}

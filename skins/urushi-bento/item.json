@@ -1,0 +1,11 @@
+{
+ "slug": "urushi-bento",
+ "name": "Lacquer Bento",
+ "kind": "skin",
+ "category": "Drinks & Kitchen",
+ "complexity": 3,
+ "summary": "A glossy black bento box gives each widget its own vermilion-lined compartment, inspired by Japanese urushi lacquerwork.",
+ "style": "deep gloss, quiet craftsmanship",
+ "animation": "Compartment walls rise and a reflection glides over them.",
+ "permissions": []
+}

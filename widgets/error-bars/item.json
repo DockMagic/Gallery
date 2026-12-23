@@ -1,0 +1,11 @@
+{
+ "slug": "error-bars",
+ "name": "Replicate Lab",
+ "kind": "widget",
+ "category": "Science & Math",
+ "complexity": 4,
+ "summary": "Compare replicates across up to six named groups in a journal-style dot plot and copy the results as a table.",
+ "style": "printed journal figure, black rules on cream with teal points",
+ "animation": "Data points fall into their columns and error bars extend from the mean.",
+ "permissions": []
+}

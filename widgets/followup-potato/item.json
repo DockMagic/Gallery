@@ -1,0 +1,11 @@
+{
+ "slug": "followup-potato",
+ "name": "Hot Potato",
+ "kind": "widget",
+ "category": "Office & Meetings",
+ "complexity": 3,
+ "summary": "Turn meeting notes into little potatoes that get hotter as deadlines approach.",
+ "style": "claymation-style potatoes and mitten hands on a checked tablecloth",
+ "animation": "A passed potato arcs between hands and lands with a small squash.",
+ "permissions": []
+}

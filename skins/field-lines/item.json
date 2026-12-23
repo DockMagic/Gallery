@@ -1,0 +1,11 @@
+{
+ "slug": "field-lines",
+ "name": "Field Lines",
+ "kind": "skin",
+ "category": "Space & Physics",
+ "complexity": 4,
+ "summary": "A sprinkle of fine iron filings on white card turns the Dock into a classroom magnet experiment.",
+ "style": "crisp classroom experiment, fine dark strokes, two primary accents",
+ "animation": "Filings align into looping curves around the hovered tile and relax slowly.",
+ "permissions": []
+}

@@ -1,0 +1,177 @@
+import Foundation
+
+// Reference values from the DNS type registry, RFC 1035, RFC 2308 and resolver examples.
+let a = Target(host:"example.com",kind:.A,expected:"172.66.147.243")
+let addresses = #"{"Status":0,"Answer":[{"name":"example.com.","type":1,"TTL":300,"data":"104.20.23.154"},{"name":"example.com.","type":1,"TTL":300,"data":"172.66.147.243"}]}"#
+let changed = #"{"Status":0,"Answer":[{"name":"example.com.","type":1,"TTL":120,"data":"192.0.2.9"}]}"#
+let reordered = #"{"Status":0,"Answer":[{"name":"example.com.","type":1,"TTL":74,"data":"172.66.147.243"},{"name":"EXAMPLE.COM.","type":1,"TTL":56,"data":"104.20.23.154"}]}"#
+let alias = #"{"Status":0,"Answer":[{"name":"example.com.","type":5,"TTL":70,"data":"Web.Example."},{"name":"web.example.","type":1,"TTL":60,"data":"192.0.2.8"},{"name":"unrelated.","type":1,"TTL":1,"data":"192.0.2.9"}]}"#
+let missing = #"{"Status":3,"Authority":[{"name":"example.com.","type":6,"TTL":600,"data":"ns.example. admin.example. 1 60 60 60 300"}]}"#
+let answer = try? DNS.parse(addresses,for:a)
+let update = try? DNS.parse(changed,for:a)
+let rotation = try? DNS.parse(reordered,for:a)
+expect(Kind.allCases.map(\.code) == [1,28,5,15,16,2],"Registry numbers for A, AAAA, CNAME, MX, TXT and NS")
+expect(a.query == "https://dns.google/resolve?name=example.com&type=A","Exact resolver URL")
+expect(DNS.host(" _acme-challenge.Example.COM. ") == "_acme-challenge.example.com","TXT owner and root dot")
+expect(DNS.host("https://example.com") == nil && DNS.host("a.com&name=bad") == nil,"Reject URLs and query injection")
+expect(DNS.host("a..b") == nil && DNS.host("-x.example") == nil && DNS.host("") == nil,"Empty and malformed labels")
+let label = String(repeating:"a",count:63)
+let longest = [label,label,label,String(label.prefix(61))].joined(separator:".")
+expect(DNS.host(longest) == longest && DNS.host(longest+"x") == nil,"253 byte boundary")
+expect(DNS.host(label+".com") != nil && DNS.host(label+"b.com") == nil,"63 byte label boundary")
+expect(Kind.A.normalized("192.0.2.255") == "192.0.2.255" && Kind.A.normalized("1.2.3.256") == nil,"IPv4 byte limit")
+expect(Kind.A.normalized("127.1") == nil && Kind.A.normalized("01.2.3.4") == nil,"Reject ambiguous IPv4")
+expect(Kind.AAAA.normalized("2001:0DB8:0:0:0:0:0:1") == "2001:db8::1","Expanded IPv6 matches compressed")
+expect(Kind.AAAA.normalized("1:::2") == nil && Kind.AAAA.normalized("fe80::1%en0") == nil,"Bad and scoped IPv6")
+expect(Kind.MX.normalized("65535  MAIL.Example.") == "65535 mail.example","16 bit MX preference")
+expect(Kind.MX.normalized("65536 mail.example") == nil && Kind.MX.normalized(String(repeating:"9",count:500)+" x") == nil,"Reject oversized priority")
+expect(Kind.MX.normalized("0 .") == "0 .","Null MX")
+let mx = Target(host:"example.com",kind:.MX,expected:"mail.example")
+expect(mx.accepts("10 mail.example") && !mx.accepts("10 xmail.example"),"Optional preference matches only whole host")
+expect(Kind.TXT.normalized("\"Case\" \" MATTERS\"") == "Case MATTERS","Join TXT chunks")
+let pasted = Draft(host:"example.com",kind:.TXT,value:"\ttwo parts \n")
+expect(pasted.target?.accepts("two parts") == true,"Trim a pasted TXT token with a leading tab and trailing space and newline")
+expect(pasted.target?.accepts("two parts ") == false,"Whitespace in the resolver answer still matters")
+let quoted = Draft(host:"example.com",kind:.TXT,value:"\" two parts \" \n")
+expect(quoted.target?.expected == " two parts ","Keep spaces inside TXT quotes")
+expect(Kind.TXT.normalized(String(repeating:"a",count:65536)) == nil,"Reject impossible TXT length")
+expect(Draft(host:"example.com",value:"172.66.147.243").target == a,"Form builds query")
+expect(Draft().target == nil && Draft(host:"example.com",value:" ").issue != nil,"No empty watches")
+expect(answer?.values == ["104.20.23.154","172.66.147.243"] && answer?.ttl == 300,"Multiple live-example A records")
+expect(rotation?.ttl == 56,"Use shortest TTL in a record set")
+expect((try? DNS.parse(alias,for:a)) == Answer(values:["192.0.2.8"],ttl:60),"Follow an alias without unrelated data")
+let cname = Target(host:"example.com",kind:.CNAME,expected:"web.example")
+expect((try? DNS.parse(alias,for:cname)) == Answer(values:["web.example"],ttl:70),"CNAME watches use the direct alias")
+let ns = #"{"Status":0,"Answer":[{"name":"example.com.","type":2,"TTL":21600,"data":"NS1.Example."}]}"#
+expect((try? DNS.parse(ns,for:Target(host:"example.com",kind:.NS,expected:"ns1.example")))?.values == ["ns1.example"],"Name server normalized")
+let txt = #"{"Status":0,"Answer":[{"name":"example.com.","type":16,"TTL":0,"data":"\"two\"\" parts\""}]}"#
+let exact = Target(host:"example.com",kind:.TXT,expected:"two parts")
+expect((try? DNS.parse(txt,for:exact)) == Answer(values:["two parts"],ttl:0) && !exact.accepts("Two parts"),"TXT case sensitivity and zero TTL")
+let mxPacket = #"{"Status":0,"Answer":[{"name":"example.com.","type":15,"TTL":266,"data":"0 ."}]}"#
+expect((try? DNS.parse(mxPacket,for:mx)) == Answer(values:["0 ."],ttl:266),"Parse null MX")
+let ipv6 = #"{"Status":0,"Answer":[{"name":"example.com.","type":28,"TTL":300,"data":"2001:db8::1"}]}"#
+expect((try? DNS.parse(ipv6,for:Target(host:"example.com",kind:.AAAA,expected:"2001:db8::1")))?.values == ["2001:db8::1"],"Parse AAAA")
+expect((try? DNS.parse(missing,for:a)) == Answer(values:[],ttl:300,missing:true),"NXDOMAIN negative TTL is minimum of SOA fields")
+expect((try? DNS.parse(#"{"Status":0}"#,for:a))?.lines == "No record of this type","No data differs from missing name")
+expect((try? DNS.parse(#"{"Status":2}"#,for:a)) == nil,"Server error never becomes a new answer")
+expect((try? DNS.parse(#"{"Status":0,"TC":true}"#,for:a)) == nil,"Reject incomplete result")
+expect((try? DNS.parse("broken",for:a)) == nil,"Bad response preserves old data")
+let utc = TimeZone(secondsFromGMT:0) ?? .current
+let midnight = Date(timeIntervalSince1970:1709251200)
+expect(TimeLabel.stamp(midnight,zone:utc) == "Mar 1, 2024 · 00:00:00","UTC month boundary")
+expect(TimeLabel.stamp(midnight.addingTimeInterval(-1),zone:utc) == "Feb 29, 2024 · 23:59:59","Leap night")
+var watch = Watch(target:a)
+if let answer, let update, let rotation {
+    expect(watch.observe(answer,at:midnight),"First match alerts on any matching address")
+    expect(!watch.observe(rotation,at:midnight) && watch.log?.count == 1,"TTL and order do not make a change")
+    expect(!watch.observe(update,at:midnight) && !watch.matches,"Loss of match")
+    expect(!watch.observe(answer,at:midnight) && watch.log?.count == 3,"Second match logged without repeat notification")
+}
+var archive = Archive()
+let saved = Book(watches:[watch],draft:Draft(host:"work.example"))
+expect((try? archive.save(saved)) == nil,"Cannot write before reading")
+expect((try? archive.read(nil)) == Book(),"Fresh start empty")
+let bytes = try? archive.save(saved)
+var reopened = Archive()
+let recovered = try? reopened.read(bytes)
+expect(bytes != nil && recovered == saved,"Save and reopen exact answers, draft, history and notification flags")
+expect(recovered?.countLabel == "1 of 1","Matched count survives restart")
+expect((try? reopened.read(Data("bad".utf8))) == nil && (try? reopened.save(Book())) == nil,"Failed read locks saving")
+expect((try? reopened.read(Data(#"{"version":99,"watches":[]}"#.utf8))) == nil && !reopened.loaded,"Future schema stays untouched")
+let old = #"[{"id":"00000000-0000-0000-0000-000000000007","target":{"host":"example.com","kind":"A","expected":"192.0.2.7"}}]"#
+expect((try? reopened.read(Data(old.utf8)))?.watches.first?.target.expected == "192.0.2.7","Migrate legacy array without a log")
+let oldTXT = #"[{"id":"00000000-0000-0000-0000-000000000008","target":{"host":"example.com","kind":"TXT","expected":"two parts \n"},"answer":{"values":["two parts"],"ttl":0,"missing":false}}]"#
+expect((try? reopened.read(Data(oldTXT.utf8)))?.watches.first?.target == exact,"Trim TXT tokens in legacy watch arrays")
+let oldBook = Data("{\"version\":1,\"watches\":\(oldTXT)}".utf8)
+var migrated = (try? reopened.read(oldBook))?.watches.first
+expect(migrated?.target == exact && migrated?.matches == true,"Previously pasted TXT tokens match the cached answer on load")
+let txtReading = Answer(values:["two parts"],ttl:0)
+expect(migrated?.observe(txtReading,at:midnight) == true,"The first confirmed match after trimming can alert")
+expect(migrated?.observe(txtReading,at:midnight) == false,"The corrected watch alerts only once")
+let quotedBytes = try? archive.save(Book(watches:quoted.target.map { [Watch(target:$0)] } ?? []))
+let restoredTXT = (try? reopened.read(quotedBytes))?.watches.first?.target
+expect(restoredTXT?.expected == " two parts ","Restart preserves deliberately quoted TXT spaces")
+expect(restoredTXT.map { Kind.TXT.normalized($0.editValue) == " two parts " } == true,"Editing preserves quoted TXT spaces")
+watch.change(to:mx)
+expect(watch.answer == nil && watch.alerted == false && watch.log?.count == 3,"Edit re-arms match and preserves history")
+expect(Reading(book:Book()).face == "Add DNS","Empty tile invites the first watch")
+let pending = Watch(target:mx)
+let unanswered = Book(watches:[pending])
+expect(Reading(book:unanswered,checking:true).face == "Checking","Initial lookup has no count yet")
+expect(Reading(book:unanswered,trouble:[pending.id:.offline]).face == "Offline","Offline before any answer shows only the status")
+expect(Reading(book:unanswered,trouble:[pending.id:.failed]).face == "Failed","A first lookup failure has no saved count")
+let refreshing = Reading(book:saved,checking:true)
+expect(refreshing.face == nil && refreshing.countWarning == nil && refreshing.label == "1 of 1 DNS records matched","A normal refresh keeps the saved count and title")
+let offline = Reading(book:saved,trouble:[watch.id:.offline])
+expect(offline.face == nil && offline.countWarning == "Offline" && offline.label == "Offline, 1 of 1 DNS records matched","Offline replaces only the title and keeps the saved match")
+let noData = Watch(target:mx,answer:Answer(values:[],ttl:120))
+let both = Book(watches:saved.watches + [noData])
+let failedLookup = Reading(book:both,trouble:[watch.id:.service])
+expect(failedLookup.face == nil && failedLookup.countWarning == "Error" && failedLookup.label == "Error, 1 of 2 DNS records matched","One resolver error keeps the affected record's last match in the total")
+let retrying = Reading(book:both,trouble:[watch.id:.denied,noData.id:.offline],checking:true)
+expect(retrying.face == nil && retrying.countWarning == "Offline" && retrying.book.countLabel == "1 of 2","Offline takes precedence over other failures during a retry")
+let partial = Book(watches:saved.watches + [pending])
+expect(Reading(book:partial,checking:true).label == "1 of 2 DNS records matched","An unanswered new watch does not hide the existing count")
+expect(Reading(book:partial,trouble:[pending.id:.failed]).label == "Error, 1 of 2 DNS records matched","A failed new watch still leaves the saved count visible")
+expect(Reading(book:Book(watches:[noData]),checking:true).label == "0 of 1 DNS records matched","A saved negative DNS answer is still a result")
+let tooLong = String(repeating:"x",count:5_000_000)
+let tooLarge = Book(draft:Draft(host:"txt.example",kind:.TXT,value:tooLong))
+expect((try? reopened.save(tooLarge)) == nil && reopened.loaded,"Oversized snapshot never replaces a readable archive")
+expect((try? DNS.parse(#"{"Status":0,"Answer":[{"name":"example.com.","type":1,"TTL":-1,"data":"192.0.2.9"}]}"#,for:a)) == nil,"No negative TTL is displayed")
+expect((try? DNS.parse(#"{"Status":0,"Answer":[{"name":"example.com.","type":1,"TTL":999999999999999999999999,"data":"192.0.2.9"}]}"#,for:a)) == nil,"Huge TTL cannot overflow")
+let loop = #"{"Status":0,"Answer":[{"name":"example.com.","type":5,"TTL":3,"data":"b.test."},{"name":"b.test.","type":5,"TTL":3,"data":"example.com."}]}"#
+expect((try? DNS.parse(loop,for:a)) == nil,"Circular aliases never hang")
+let mxStrict = Target(host:"example.com",kind:.MX,expected:"10 mail.example")
+expect(mxStrict.accepts("10 mail.example") && !mxStrict.accepts("20 mail.example"),"Explicit preference is required when supplied")
+var loadedWatch = recovered?.watches.first ?? Watch(target:a)
+let oldAnswer = loadedWatch.answer
+loadedWatch.change(to:Target(host:"example.com",kind:.A,expected:"192.0.2.9"))
+expect(loadedWatch.answer == oldAnswer && !loadedWatch.matches,"Changing only expected value keeps the answer")
+if let update {
+    expect(loadedWatch.observe(update,at:midnight),"Changed expectation starts a new first-match cycle")
+}
+let stale = Reading(book:saved,trouble:[saved.watches[0].id:.offline])
+expect(stale.book.watches.first?.checked == midnight && stale.book.watches.first?.answer == answer,"Offline view retains answer and check time")
+
+// One baseline and 1,000 distinct answer changes over a busy day.
+var busy = Watch(target:a,alerted:false)
+var previousLog: [Entry] = []
+for i in 0...1000 {
+    let reading = Answer(values:["192.0.2.\(i % 250 + 1)"],ttl:60)
+    let date = midnight.addingTimeInterval(Double(i)*60)
+    _ = busy.observe(reading,at:date)
+    previousLog.append(Entry(host:a.host,kind:a.kind,date:date,answer:reading))
+}
+expect(busy.log?.count == 201,"Limit each watch to one baseline and 200 changes")
+expect(busy.log?.first?.date == midnight,"Keep the first reading even after 1,000 changes")
+expect(busy.log?.dropFirst().first?.date == midnight.addingTimeInterval(48060),"The oldest retained change is number 801")
+expect(busy.log?.last?.date == midnight.addingTimeInterval(60000),"Keep the most recent change")
+let bounded = Book(watches:[busy,watch])
+let boundedBytes = try? archive.save(bounded)
+expect((try? archive.read(boundedBytes)) == bounded,"Rolling history and independent quiet watch survive save and reload")
+var legacy = busy
+legacy.log = previousLog
+let legacyBytes = try? JSONEncoder().encode(Book(watches:[legacy]))
+let trimmed = try? archive.read(legacyBytes)
+expect(trimmed?.watches.first?.log == [previousLog[0]] + previousLog.suffix(200),"Trim old unbounded histories on read, preserving entry IDs and order")
+var bulky = Watch(target:exact)
+let payload = String(repeating:"x",count:30000)
+for i in 0...200 {
+    _ = bulky.observe(Answer(values:[payload + String(i)],ttl:60),at:midnight.addingTimeInterval(Double(i)))
+}
+let packed = try? archive.fittingSnapshot(Book(watches:[bulky,busy]))
+let compactBook = try? archive.read(packed?.data)
+expect((packed?.data.count ?? Int.max) < 5_000_000 && packed?.trimmed != nil,"Large TXT histories fit under the archive limit")
+expect(compactBook?.watches.first?.log?.first == bulky.log?.first && compactBook?.watches.first?.log?.last == bulky.log?.last,"Size pressure preserves the TXT baseline and latest observation")
+expect(compactBook?.watches.last?.answer == busy.answer && compactBook?.watches.last?.log?.first == busy.log?.first,"Compaction preserves other watches and their baseline")
+let peak = FlareFrame(phase:1.0/3)
+let settled = FlareFrame(phase:1)
+expect(peak.rayScale == 2 * settled.rayScale && peak.coreScale > 2 * settled.coreScale,"Flare peaks at double ray length with a larger core")
+expect(peak.ringScale < settled.ringScale && peak.ringOpacity == 1 && settled.ringOpacity == 0,"The expanding ring disappears at rest")
+expect(FlareFrame(phase:0.6).rayScale < peak.rayScale && FlareFrame(phase:0.6).rayScale > settled.rayScale,"Rays settle after the peak")
+for (w,h) in [(13.3,23.0),(18.6,31.0),(40.0,32.0),(45.6,37.0),(69.75,54.0),(81.0,34.0),(153.45,120.0)] {
+    let five = MiniatureLayout(width:w,height:h,count:5,showOverflow:true)
+    expect(five.visible == 5 && five.overflow == nil,"Five stars without an overflow label at \(w) × \(h)")
+    let crowded = MiniatureLayout(width:w,height:h,count:19,showOverflow:true)
+    expect(crowded.overflow.map { !$0.intersects(crowded.telescope.insetBy(dx:0.01,dy:0.01)) } == true,"Overflow is clear of the tripod at \(w) × \(h)")
+}

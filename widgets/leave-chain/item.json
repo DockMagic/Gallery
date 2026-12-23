@@ -1,0 +1,13 @@
+{
+ "slug": "leave-chain",
+ "name": "Leave Chain",
+ "kind": "widget",
+ "category": "Travel & Commute",
+ "complexity": 3,
+ "summary": "Work back from your arrival time, with room for every walk, wait and last-minute search for keys.",
+ "style": "paper chain links in bright craft colours",
+ "animation": "Completed links unhook and drop, shortening the chain.",
+ "permissions": [
+  "notifications"
+ ]
+}

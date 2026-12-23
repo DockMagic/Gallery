@@ -113,7 +113,7 @@ struct Chart: Codable {
         return stations.contains(where: { $0.report?.state == .maintenance }) ? gold : mint
     }
     static func demo(_ state: PreviewState?, _ example: String?) -> Chart {
-        if state == .empty { return Chart() }
+        if state == .empty || example == "Read failure" { return Chart() }
         let now = Date()
         var chart = Chart()
         for name in ["harbor","north","tide"] {
@@ -126,14 +126,35 @@ struct Chart: Codable {
     }
 }
 
+enum ChartStorage {
+    case idle, reading, failed, ready
+
+    mutating func restore(_ result: Result<String?, Error>) -> Chart? {
+        do {
+            let raw = try result.get()
+            let chart = try raw.map { try JSONDecoder().decode(Chart.self, from: Data($0.utf8)) } ?? Chart()
+            self = .ready
+            return chart
+        } catch {
+            self = .failed
+            return nil
+        }
+    }
+
+    func payload(for chart: Chart) -> Data? {
+        guard self == .ready else { return nil }
+        return try? JSONEncoder().encode(chart)
+    }
+}
+
 @MainActor final class Monitor: ObservableObject {
     static let shared = Monitor()
     @Published var chart = Chart()
-    @Published var ready = false
+    @Published private(set) var storage = ChartStorage.idle
+    var ready: Bool { storage == .ready }
     @Published var busy = false
     @Published var notice = ""
     private var tick: AnyCancellable?
-    private var started = false
     private var writer: Task<Void,Never>?
     private init() {
         tick = DM.refreshes.filter { $0 == "status-beacons" }.receive(on: RunLoop.main).sink { [weak self] _ in
@@ -141,7 +162,7 @@ struct Chart: Codable {
         }
     }
     func save() {
-        guard let data = try? JSONEncoder().encode(chart) else { return }
+        guard let data = storage.payload(for: chart) else { return }
         let previous = writer
         writer = Task {
             await previous?.value
@@ -149,13 +170,14 @@ struct Chart: Codable {
             catch { notice = "Couldn’t save changes. Try removing a page." }
         }
     }
-    func start() async {
-        guard !started else { return }
-        started = true
-        if let raw = try? await DM.storageGet("chart"), let saved = try? JSONDecoder().decode(Chart.self,from:Data(raw.utf8)) {
-            chart = saved
-        }
-        ready = true
+    func start(retry: Bool = false) async {
+        guard storage == .idle || (retry && storage == .failed) else { return }
+        storage = .reading
+        let result: Result<String?, Error>
+        do { result = .success(try await DM.storageGet("chart")) }
+        catch { result = .failure(error) }
+        guard let saved = storage.restore(result) else { return }
+        chart = saved
         await refresh()
     }
     func add() async {
@@ -212,13 +234,6 @@ struct Chart: Codable {
                 try await DM.notify(title:"Status Beacons",body:changes.joined(separator:"\n"),sound:false)
                 chart.muted = false
             } catch { chart.muted = true }
-        }
-    }
-    func open(_ url: String) async {
-        do { try await DM.openURL(url); notice = "" }
-        catch {
-            do { try await DM.copy(url); notice = "Browser access blocked. Page address copied." }
-            catch { notice = "Couldn’t open the page." }
         }
     }
 }

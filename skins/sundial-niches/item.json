@@ -1,0 +1,11 @@
+{
+ "slug": "sundial-niches",
+ "name": "Plaster Niches",
+ "kind": "skin",
+ "category": "Geometry & Minimal",
+ "complexity": 3,
+ "summary": "Hard sunlight cuts a sharp shadow into each square-edged recess in a chalk-white plaster wall.",
+ "style": "architectural light and shadow study",
+ "animation": "Shadows rotate with the pointer and the hovered niche warms.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "freezer-map",
+ "name": "Freezer Map",
+ "kind": "widget",
+ "category": "Cooking",
+ "complexity": 3,
+ "summary": "See what’s in your freezer, find the oldest food and copy a shopping list before you head out.",
+ "style": "frosted drawer cross-section in icy blue and white",
+ "animation": "The chosen drawer slides open and cold mist fades away.",
+ "permissions": []
+}

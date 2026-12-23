@@ -8,7 +8,7 @@ A little lighthouse watches your public status pages and sweeps red when a servi
 
 ## What it does
 
-Choose five-minute checks to follow services while the Dock is visible. The first reading is quiet. Only a change in service state triggers an alert.
+Pages are checked every five minutes while the Dock is visible. The first reading is quiet. Only a change in service state triggers an alert.
 
 ## On the Dock
 
@@ -16,15 +16,15 @@ Green means all clear. Red flags trouble. Amber marks maintenance or a reading t
 
 ## In the popup
 
-Paste a public status page address and choose Add. Each buoy shows the service state, open incidents and latest available update. Click a buoy to open the page, or use the cross to remove it. When your Mac is offline, the last readings stay visible with their check times.
+Paste a public status page address and choose Add. Each buoy shows the service state, open incidents and latest available update. Choose **Copy address** to copy the full HTTPS address. The button briefly says **Copied**. Use the cross to remove a buoy. When your Mac is offline, the last readings stay visible with their check times.
 
 ## Motion
 
-The red beam sweeps slowly during trouble. It rests when the Dock is hidden or reduced motion is on.
+Buoys bob gently on the night sea. When a service reports trouble, its buoy turns red and rocks faster and farther, and the lighthouse beam sweeps slowly in red. Motion pauses when the Dock is hidden or Reduce Motion is on.
 
 ## Data and permissions
 
-Use free HTTPS pages that offer a public v2 summary at /api/v2/summary.json. No account or key is needed. Allow each host for checks and notifications for changes. Opening pages needs link access. If blocked, the widget tries to copy the address instead. Addresses, drafts and recent readings stay in local storage.
+Use free HTTPS pages that offer a public v2 summary at /api/v2/summary.json. No account or key is needed. Allow each host for checks and notifications for changes. Copying an address needs no extra permission. Addresses, drafts and recent readings stay in local storage. If your list can’t be read, saving pauses until **Try again** succeeds.
 
 ## Make it yours
 

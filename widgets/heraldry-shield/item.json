@@ -1,0 +1,13 @@
+{
+ "slug": "heraldry-shield",
+ "name": "Blazon Bench",
+ "kind": "widget",
+ "category": "History & Culture",
+ "complexity": 4,
+ "summary": "Paint a family shield on a wooden workbench and watch its English blazon take shape.",
+ "style": "flat enamel paint on an armourer's wooden board",
+ "animation": "Each element is brushed across the shield as it is chosen.",
+ "permissions": [
+  "files.save"
+ ]
+}

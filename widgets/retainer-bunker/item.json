@@ -1,0 +1,11 @@
+{
+ "slug": "retainer-bunker",
+ "name": "Retainer Bunker",
+ "kind": "widget",
+ "category": "Freelance & Business",
+ "complexity": 3,
+ "summary": "Track monthly client hours with a steam engine whose coal bunker empties as you work.",
+ "style": "steam engine cab with riveted iron bunkers and brass dials",
+ "animation": "Coal settles lower as hours are logged and the firebox glows briefly.",
+ "permissions": []
+}

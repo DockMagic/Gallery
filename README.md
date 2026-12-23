@@ -1,6 +1,6 @@
 # DockMagic Gallery
 
-355 Widgets and 355 Dock skins for [DockMagic](https://dockmagic.app), the customizable widget Dock for macOS. Every one was built by an AI coding agent through DockMagic's MCP server, from a plain description, then checked on a real DockMagic Dock: built fresh, run live, measured for CPU, restarted, and reviewed at every Dock size and edge.
+386 Widgets and 387 Dock skins for [DockMagic](https://dockmagic.app), the customizable widget Dock for macOS. Every one was built by an AI coding agent through DockMagic's MCP server, from a plain description, then checked on a real DockMagic Dock: built fresh, run live, measured for CPU, restarted, and reviewed at every Dock size and edge.
 
 - **Widgets** sit on the Dock as a tile and open a popup when you click them.
 - **Skins** restyle the Dock itself: its background, frame, hover and colours. Your Widgets stay on top.
@@ -25,6 +25,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 | | Name | What it is |
 |---|---|---|
+| <img src="widgets/commission-queue/images/tile.webp" alt="" height="40"> | [Commissions](widgets/commission-queue) | Keep portrait jobs, deadlines, revisions and payments together on a miniature studio drying rack. |
 | <img src="widgets/edition-ledger/images/tile.webp" alt="" height="40"> | [Edition Book](widgets/edition-ledger) | Keep a printmaker’s record of each numbered impression and artist’s proof, from the drawer to the gallery or a buyer. |
 | <img src="widgets/depth-field/images/tile.webp" alt="" height="40"> | [Focus Zone](widgets/depth-field) | Plan portraits and landscapes with a blueprint that shows what will look sharp. |
 | <img src="widgets/grid-method/images/tile.webp" alt="" height="40"> | [Grid Transfer](widgets/grid-method) | Copy a photo onto paper or canvas one square at a time. |
@@ -39,6 +40,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 |---|---|---|
 | <img src="widgets/done-temp/images/tile.webp" alt="" height="40"> | [Done Temp](widgets/done-temp) | Pin a food’s minimum internal temperature to your Dock and check your thermometer reading as you cook. |
 | <img src="widgets/dough-percentages/images/tile.webp" alt="" height="40"> | [Dough Ratios](widgets/dough-percentages) | Scale a bread formula to your batch and see how the starter changes true hydration. |
+| <img src="widgets/freezer-map/images/tile.webp" alt="" height="40"> | [Freezer Map](widgets/freezer-map) | See what’s in your freezer, find the oldest food and copy a shopping list before you head out. |
 | <img src="widgets/kraut-crock/images/tile.webp" alt="" height="40"> | [Kraut Crock](widgets/kraut-crock) | Keep an eye on your oldest ferment and save recipes worth making again. |
 | <img src="widgets/leftover-tags/images/tile.webp" alt="" height="40"> | [Leftover Tags](widgets/leftover-tags) | See which dish to reach for first on a fridge shelf of glass boxes with handwritten tape labels. |
 | <img src="widgets/pan-swap/images/tile.webp" alt="" height="40"> | [Pan Swap](widgets/pan-swap) | Scale a recipe to the baking tin you have by comparing the two base areas. |
@@ -89,6 +91,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/anniversary-gifts/images/tile.webp" alt="" height="40"> | [Anniversary Theme](widgets/anniversary-gifts) | See how soon the next wedding anniversary arrives and keep a gift idea ready for each couple. |
 | <img src="widgets/keep-touch/images/tile.webp" alt="" height="40"> | [Keep Close](widgets/keep-touch) | A little hillside at dusk helps you remember who to reach out to and where your last conversation left off. |
 | <img src="widgets/party-stock/images/tile.webp" alt="" height="40"> | [Party Stock](widgets/party-stock) | Turn a guest count and party length into a shopping list for drinks, ice and appetisers. |
+| <img src="widgets/potluck-table/images/tile.webp" alt="" height="40"> | [Potluck Table](widgets/potluck-table) | Plan a shared lunch and see which course needs the most help. |
 | <img src="widgets/reply-count/images/tile.webp" alt="" height="40"> | [Reply Count](widgets/reply-count) | Keep garden party replies on a corkboard and see how many guests to plan for. |
 | <img src="widgets/score-pad/images/tile.webp" alt="" height="40"> | [Score Pad](widgets/score-pad) | Keep score round by round and settle family rivalries with a local record of who won. |
 | <img src="widgets/thank-notes/images/tile.webp" alt="" height="40"> | [Thank Notes](widgets/thank-notes) | Keep track of gifts, favours and the thank-yous you still want to send. |
@@ -103,6 +106,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/first-times/images/tile.webp" alt="" height="40"> | [First Times](widgets/first-times) | Keep a little clothbound book of the firsts you want to remember. |
 | <img src="widgets/height-marks/images/tile.webp" alt="" height="40"> | [Height Marks](widgets/height-marks) | Keep the pencil marks from your kitchen doorframe long after the next coat of paint. |
 | <img src="widgets/screen-tokens/images/tile.webp" alt="" height="40"> | [Screen Tokens](widgets/screen-tokens) | Give two children a weekly screen-time allowance and let them earn extra 15-minute blocks for jobs. |
+| <img src="widgets/story-stack/images/tile.webp" alt="" height="40"> | [Story Stack](widgets/story-stack) | Watch a pile of clothbound books grow as you read together toward a family goal. |
 | <img src="widgets/tooth-chart/images/tile.webp" alt="" height="40"> | [Tooth Chart](widgets/tooth-chart) | Keep a mint-and-cream record of when each baby tooth came through and fell out. |
 | <img src="widgets/turn-keeper/images/tile.webp" alt="" height="40"> | [Turn Keeper](widgets/turn-keeper) | See who gets the front seat, picks the film or takes the next turn at any shared privilege. |
 
@@ -124,10 +128,12 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 | | Name | What it is |
 |---|---|---|
+| <img src="widgets/court-umpire/images/tile.webp" alt="" height="40"> | [Court Umpire](widgets/court-umpire) | Keep score for a tennis or padel match on a green wooden scoreboard in your Dock. |
 | <img src="widgets/erg-split/images/tile.webp" alt="" height="40"> | [Erg Split](widgets/erg-split) | Turn a rowing goal into a 500 m split, watts and finish time from your Dock. |
 | <img src="widgets/max-lift/images/tile.webp" alt="" height="40"> | [Max Lift](widgets/max-lift) | Track your estimated one-rep max for squat, bench and deadlift on a circus high striker. |
 | <img src="widgets/plate-loader/images/tile.webp" alt="" height="40"> | [Plate Loader](widgets/plate-loader) | Enter your total weight and see which plates to put on each end of the bar. |
 | <img src="widgets/powder-watch/images/tile.webp" alt="" height="40"> | [Powder Watch](widgets/powder-watch) | Find the snowiest day below your wind limit with a painted snow stake in the blue mountains. |
+| <img src="widgets/race-splits/images/tile.webp" alt="" height="40"> | [Race Splits](widgets/race-splits) | Turn a finish-time goal into a printable pace band and keep race day in sight on your Dock. |
 | <img src="widgets/shoe-miles/images/tile.webp" alt="" height="40"> | [Shoe Miles](widgets/shoe-miles) | Keep track of how far each pair has taken you and when it might be time to retire it. |
 | <img src="widgets/trail-time/images/tile.webp" alt="" height="40"> | [Trail Time](widgets/trail-time) | Plan a hike and see when to turn back to leave daylight in reserve. |
 
@@ -154,6 +160,8 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 |---|---|---|
 | <img src="widgets/margin-tag/images/tile.webp" alt="" height="40"> | [Margin Tag](widgets/margin-tag) | Price handmade goods on a paper tag and see how much you keep from each sale. |
 | <img src="widgets/overdue-clothesline/images/tile.webp" alt="" height="40"> | [Overdue Clothesline](widgets/overdue-clothesline) | Hang unpaid invoices on a clothesline and see how much is overdue before you open the ledger. |
+| <img src="widgets/invoice-rate-lock/images/tile.webp" alt="" height="40"> | [Rate Lock](widgets/invoice-rate-lock) | Track how exchange rates change the value of your invoices between billing and payment. |
+| <img src="widgets/retainer-bunker/images/tile.webp" alt="" height="40"> | [Retainer Bunker](widgets/retainer-bunker) | Track monthly client hours with a steam engine whose coal bunker empties as you work. |
 | <img src="widgets/revision-punchcard/images/tile.webp" alt="" height="40"> | [Revision Punchcard](widgets/revision-punchcard) | Track the revision rounds in each quote and see what extra work adds to the bill. |
 | <img src="widgets/scope-balloon/images/tile.webp" alt="" height="40"> | [Scope Balloon](widgets/scope-balloon) | See how much unpaid work is eating into your hourly rate. |
 | <img src="widgets/vat-stamp/images/tile.webp" alt="" height="40"> | [VAT Stamp](widgets/vat-stamp) | Check a client’s VAT number with VIES and keep a dated stamp for your records. |
@@ -164,6 +172,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 |---|---|---|
 | <img src="widgets/atoll-builder/images/tile.webp" alt="" height="40"> | [Atoll Builder](widgets/atoll-builder) | Grow a tiny tropical island over 24 turns on a hand-painted hex map. |
 | <img src="widgets/blot-borders/images/tile.webp" alt="" height="40"> | [Blot Borders](widgets/blot-borders) | Drop fountain pen ink onto a torn paper grid and claim more squares than your opponent. |
+| <img src="widgets/bramble-luck/images/tile.webp" alt="" height="40"> | [Bramble Luck](widgets/bramble-luck) | Pick blackberries for seven outings and decide when to head home before the rain catches you. |
 | <img src="widgets/stacking-stones/images/tile.webp" alt="" height="40"> | [Cairn Builder](widgets/stacking-stones) | Balance speckled pebbles in a quiet sand garden and see how tall your cairn can grow. |
 | <img src="widgets/meteor-umbrella/images/tile.webp" alt="" height="40"> | [Canopy Catch](widgets/meteor-umbrella) | Slide an upside-down umbrella under a shower of stars and beat your best count in 60 seconds. |
 | <img src="widgets/conveyor-chef/images/tile.webp" alt="" height="40"> | [Conveyor Chef](widgets/conveyor-chef) | Run a tiny sushi counter and fill as many orders as you can in 90 seconds. |
@@ -171,6 +180,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/deep-courier/images/tile.webp" alt="" height="40"> | [Deep Courier](widgets/deep-courier) | Pilot a little brass submarine through ten hand-drawn caves to bring the mail to six sea friends. |
 | <img src="widgets/double-drum/images/tile.webp" alt="" height="40"> | [Double Drum](widgets/double-drum) | Train your ear by tapping Space when two steady drum patterns meet. |
 | <img src="widgets/echo-cavern/images/tile.webp" alt="" height="40"> | [Echo Cavern](widgets/echo-cavern) | Fly a bat through a pitch-black maze, using brief echoes to find the way out. |
+| <img src="widgets/ferry-ballast/images/tile.webp" alt="" height="40"> | [Ferry Ballast](widgets/ferry-ballast) | Take charge of a little car ferry and see how many tonnes you can load before she lists. |
 | <img src="widgets/firefly-herd/images/tile.webp" alt="" height="40"> | [Firefly Herd](widgets/firefly-herd) | Guide a flock of blinking fireflies into a glass jar in a painted meadow at dusk. |
 | <img src="widgets/lantern-lift/images/tile.webp" alt="" height="40"> | [Lantern Lift](widgets/lantern-lift) | Guide a glowing paper lantern through an ink-wash night and see how high you can climb in two minutes. |
 | <img src="widgets/noon-shadows/images/tile.webp" alt="" height="40"> | [Noon Shadows](widgets/noon-shadows) | Steer a little lizard across a sunlit tiled courtyard, gathering figs between trips into the shade. |
@@ -187,9 +197,11 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | | Name | What it is |
 |---|---|---|
 | <img src="widgets/bulb-layers/images/tile.webp" alt="" height="40"> | [Bulb Layers](widgets/bulb-layers) | Plan a terracotta pot that flowers in waves from late winter through spring. |
+| <img src="widgets/frost-watch/images/tile.webp" alt="" height="40"> | [Frost Watch](widgets/frost-watch) | See which night to cover tender plants and how cold it could get. |
 | <img src="widgets/graft-bench/images/tile.webp" alt="" height="40"> | [Graft Bench](widgets/graft-bench) | Keep a zinc label for each fruit-tree graft and see which combinations take. |
 | <img src="widgets/harden-off/images/tile.webp" alt="" height="40"> | [Harden Off](widgets/harden-off) | Give each tray a gradual introduction to the outdoors, from two hours to a full day and night. |
 | <img src="widgets/rain-tally/images/tile.webp" alt="" height="40"> | [Rain Tally](widgets/rain-tally) | Keep a seven-day tally of rain and watering and see how many litres your garden bed still needs. |
+| <img src="widgets/seed-tin/images/tile.webp" alt="" height="40"> | [Seed Tin](widgets/seed-tin) | Keep track of your seed packets and see which ones to sow this year. |
 | <img src="widgets/snip-calendar/images/tile.webp" alt="" height="40"> | [Snip Calendar](widgets/snip-calendar) | See what needs pruning this month and mark each cut on a kraft paper year wheel. |
 | <img src="widgets/sprout-test/images/tile.webp" alt="" height="40"> | [Sprout Test](widgets/sprout-test) | Check how well old seeds sprout before giving them space in the garden. |
 
@@ -214,18 +226,22 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/peak-flow/images/tile.webp" alt="" height="40"> | [Breath Gauge](widgets/peak-flow) | A meadow pinwheel shows your latest peak flow as a percentage of your personal best. |
 | <img src="widgets/cuff-diary/images/tile.webp" alt="" height="40"> | [Cuff Diary](widgets/cuff-diary) | Keep a week of home blood pressure and pulse readings on a pocket-sized clinic chart. |
 | <img src="widgets/episode-clock/images/tile.webp" alt="" height="40"> | [Episode Clock](widgets/episode-clock) | Time an episode, record what you noticed, and copy a monthly history to share with your care team. |
+| <img src="widgets/gut-diary/images/tile.webp" alt="" height="40"> | [Gut Diary](widgets/gut-diary) | Keep a discreet bowel diary and copy four weeks of entries for an appointment. |
 | <img src="widgets/headache-days/images/tile.webp" alt="" height="40"> | [Headache Days](widgets/headache-days) | Keep a storm chart of headache days and painkiller use over the last 30 days. |
 | <img src="widgets/pain-atlas/images/tile.webp" alt="" height="40"> | [Pain Atlas](widgets/pain-atlas) | Keep a daily record of where you hurt and see how it changes on an engraved body map. |
+| <img src="widgets/range-ribbon/images/tile.webp" alt="" height="40"> | [Range Ribbon](widgets/range-ribbon) | Weave your finger-prick readings into a ribbon and see what share fell inside your target over the last 14 days. |
 | <img src="widgets/trigger-hunt/images/tile.webp" alt="" height="40"> | [Trigger Hunt](widgets/trigger-hunt) | Pin meals and stomach symptoms to an evidence board to see which foods most often come before symptoms. |
 
 ### History & Culture
 
 | | Name | What it is |
 |---|---|---|
+| <img src="widgets/heraldry-shield/images/tile.webp" alt="" height="40"> | [Blazon Bench](widgets/heraldry-shield) | Paint a family shield on a wooden workbench and watch its English blazon take shape. |
 | <img src="widgets/roman-numerals/images/tile.webp" alt="" height="40"> | [Cornerstone](widgets/roman-numerals) | Read a date carved in stone and remember where you found it. |
 | <img src="widgets/gravestone-dates/images/tile.webp" alt="" height="40"> | [Epitaph Math](widgets/gravestone-dates) | Estimate an ancestor’s birth date from a headstone or narrow it to two possible years from a census. |
 | <img src="widgets/ides-calendar/images/tile.webp" alt="" height="40"> | [Kalends](widgets/ides-calendar) | Learn to read Roman dates with a wooden writing tablet, red wax and a brass stylus. |
 | <img src="widgets/could-they-meet/images/tile.webp" alt="" height="40"> | [Lifespans](widgets/could-they-meet) | Compare two lives on a colourful classroom wall chart and see how many years they shared. |
+| <img src="widgets/long-count/images/tile.webp" alt="" height="40"> | [Long Count](widgets/long-count) | Explore a birthday or a day in history on two interlocking jade wheels set in red stucco. |
 | <img src="widgets/old-style-dates/images/tile.webp" alt="" height="40"> | [Lost Days](widgets/old-style-dates) | Read a Julian or Gregorian date alongside its weekday and its equivalent in the other calendar. |
 | <img src="widgets/regnal-years/images/tile.webp" alt="" height="40"> | [Regnal Rolls](widgets/regnal-years) | Translate English regnal years into calendar dates and back, from Henry II to George III. |
 
@@ -239,6 +255,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/queen-calendar/images/tile.webp" alt="" height="40"> | [Queen Calendar](widgets/queen-calendar) | Turn a dated hive observation into a honeycomb calendar of queen development and upcoming checks. |
 | <img src="widgets/row-tally/images/tile.webp" alt="" height="40"> | [Row Tally](widgets/row-tally) | Keep your place in a knitting pattern with a wooden row counter and a swatch that grows as you knit. |
 | <img src="widgets/spool-shelf/images/tile.webp" alt="" height="40"> | [Spool Shelf](widgets/spool-shelf) | See how much filament is left and find a spool that can finish your next print with 10 g to spare. |
+| <img src="widgets/tank-cycle/images/tile.webp" alt="" height="40"> | [Tank Cycle](widgets/tank-cycle) | Track a freshwater aquarium’s nitrogen cycle with a colour strip beside a planted tank. |
 
 ### Home & Repairs
 
@@ -248,6 +265,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/frame-hang/images/tile.webp" alt="" height="40"> | [Frame Hang](widgets/frame-hang) | Plan a centred row of pictures and find each nail’s position before making a hole. |
 | <img src="widgets/meter-book/images/tile.webp" alt="" height="40"> | [Meter Book](widgets/meter-book) | Keep a local reading book for each property and see what your electricity might cost this month. |
 | <img src="widgets/pipe-frost/images/tile.webp" alt="" height="40"> | [Pipe Frost](widgets/pipe-frost) | See the coldest of the next seven nights at your cottage and keep a checklist ready for each cold spell. |
+| <img src="widgets/stair-rise/images/tile.webp" alt="" height="40"> | [Stair Rise](widgets/stair-rise) | Plan a straight flight of steps on a kraft-paper drawing and compare how different step counts feel underfoot. |
 | <img src="widgets/tap-drill/images/tile.webp" alt="" height="40"> | [Tap Drill](widgets/tap-drill) | Choose a metric coarse screw and see which bit to use before tapping the hole. |
 | <img src="widgets/upkeep-wheel/images/tile.webp" alt="" height="40"> | [Upkeep Wheel](widgets/upkeep-wheel) | Keep track of recurring housework, what it costs, and what needs doing next with a painted calendar wheel. |
 
@@ -260,6 +278,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/patch-colours/images/tile.webp" alt="" height="40"> | [Patch Colours](widgets/patch-colours) | Check the eight RJ45 wire colours at a glance and follow them pin by pin as you crimp. |
 | <img src="widgets/port-pigeonholes/images/tile.webp" alt="" height="40"> | [Port Pigeonholes](widgets/port-pigeonholes) | Look up a network port by number or service in a little offline mailroom. |
 | <img src="widgets/raid-bays/images/tile.webp" alt="" height="40"> | [Raid Bays](widgets/raid-bays) | Try different drive sizes and see how much studio storage survives a drive failure. |
+| <img src="widgets/record-telescope/images/tile.webp" alt="" height="40"> | [Record Telescope](widgets/record-telescope) | Watch DNS changes on a star chart and get a notification when a record first matches the value you expect. |
 | <img src="widgets/transfer-haul/images/tile.webp" alt="" height="40"> | [Transfer Haul](widgets/transfer-haul) | Estimate how long a backup will take and see when to start it to meet your deadline. |
 
 ### Languages
@@ -270,6 +289,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/gender-drill/images/tile.webp" alt="" height="40"> | [Der Die Das](widgets/gender-drill) | Practice German noun genders by sorting fruit tags into three wooden market crates. |
 | <img src="widgets/false-friends/images/tile.webp" alt="" height="40"> | [False Friends](widgets/false-friends) | Learn one Spanish, French or German word a day that looks deceptively like English. |
 | <img src="widgets/study-hours/images/tile.webp" alt="" height="40"> | [Immersion Jar](widgets/study-hours) | Log language practice in a glass jar and see which skill could use a little more time. |
+| <img src="widgets/number-ear/images/tile.webp" alt="" height="40"> | [Number Ear](widgets/number-ear) | Practise catching spoken numbers at the checkout with a little brass and enamel shop till. |
 | <img src="widgets/phrase-pocket/images/tile.webp" alt="" height="40"> | [Phrase Pocket](widgets/phrase-pocket) | Keep the phrases you hear around town in a cloth-bound book on your Dock. |
 | <img src="widgets/tone-marker/images/tile.webp" alt="" height="40"> | [Tone Marker](widgets/tone-marker) | Turn numbered Mandarin pinyin into marked text and see how each syllable sounds on red-gridded practice paper. |
 
@@ -306,6 +326,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | | Name | What it is |
 |---|---|---|
 | <img src="widgets/doubling-pond/images/tile.webp" alt="" height="40"> | [Doubling Pond](widgets/doubling-pond) | Turn a yearly rate into a pond of lily pads to see how long money takes to double or buying power takes to halve. |
+| <img src="widgets/fee-magnifier/images/tile.webp" alt="" height="40"> | [Fee Magnifier](widgets/fee-magnifier) | Compare up to three money transfer offers and see what each one costs in your own currency. |
 | <img src="widgets/price-time-machine/images/tile.webp" alt="" height="40"> | [Price Time Machine](widgets/price-time-machine) | See what an amount from one year would buy in another using annual consumer prices. |
 | <img src="widgets/return-spike/images/tile.webp" alt="" height="40"> | [Return Spike](widgets/return-spike) | Keep purchase slips in deadline order so you can see what to return next and find the receipt when something breaks. |
 | <img src="widgets/shelf-unit-price/images/tile.webp" alt="" height="40"> | [Shelf Ticket](widgets/shelf-unit-price) | Find the lowest price for the amount of a product your family will actually use. |
@@ -316,6 +337,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 | | Name | What it is |
 |---|---|---|
+| <img src="widgets/chord-spelling/images/tile.webp" alt="" height="40"> | [Chord Builder](widgets/chord-spelling) | Practise spelling chords by seeing them on a staff, hearing them and finding their notes on a piano. |
 | <img src="widgets/drone-tuner/images/tile.webp" alt="" height="40"> | [Drone Box](widgets/drone-tuner) | Practise scales by ear against a warm, sustained note from a little woven-grille amplifier. |
 | <img src="widgets/interval-ear/images/tile.webp" alt="" height="40"> | [Ear Ladder](widgets/interval-ear) | Train your ear to name the distance between two notes as they light a stained-glass staircase. |
 | <img src="widgets/fret-finder/images/tile.webp" alt="" height="40"> | [Fret Atlas](widgets/fret-finder) | Learn the first 12 frets of a standard-tuned guitar, bass or ukulele with short drills that revisit your weakest spots. |
@@ -345,6 +367,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/coffee-run/images/tile.webp" alt="" height="40"> | [Coffee Run](widgets/coffee-run) | Keep everyone’s usual coffee handy, build a café ticket and see whose turn it is to fetch. |
 | <img src="widgets/decision-seals/images/tile.webp" alt="" height="40"> | [Decision Register](widgets/decision-seals) | Keep a numbered record of what your team decided, why it chose that path, and when to look again. |
 | <img src="widgets/desk-fitter/images/tile.webp" alt="" height="40"> | [Desk Fitter](widgets/desk-fitter) | Find a starting desk height and see how your chair and screen line up with it. |
+| <img src="widgets/followup-potato/images/tile.webp" alt="" height="40"> | [Hot Potato](widgets/followup-potato) | Turn meeting notes into little potatoes that get hotter as deadlines approach. |
 | <img src="widgets/parking-lot-notes/images/tile.webp" alt="" height="40"> | [Side Lot](widgets/parking-lot-notes) | Park meeting tangents with the name of the person who raised them, then decide what happens next. |
 | <img src="widgets/standup-strips/images/tile.webp" alt="" height="40"> | [Standup Strips](widgets/standup-strips) | Turn your daily plan into a three-panel comic you can read aloud or copy into chat. |
 
@@ -357,6 +380,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/kibble-runway/images/tile.webp" alt="" height="40"> | [Kibble Runway](widgets/kibble-runway) | See how many days of dog food are left and when to order your next bag. |
 | <img src="widgets/litter-due/images/tile.webp" alt="" height="40"> | [Litter Due](widgets/litter-due) | Keep a barn calendar of expected births and each mother’s past litters. |
 | <img src="widgets/paw-heat/images/tile.webp" alt="" height="40"> | [Paw Heat](widgets/paw-heat) | Paw Heat estimates when pavement may be hot for your dog and finds the next cooler hour in your town. |
+| <img src="widgets/vet-scale/images/tile.webp" alt="" height="40"> | [Vet Scale](widgets/vet-scale) | Track a cat’s or dog’s weight, compare it with your vet’s target range and keep a record to share at appointments. |
 | <img src="widgets/water-change/images/tile.webp" alt="" height="40"> | [Water Change](widgets/water-change) | Plan a freshwater tank change, estimate the nitrate level afterwards, and keep track of the next one. |
 
 ### Places
@@ -417,6 +441,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/cube-gardens/images/tile.webp" alt="" height="40"> | [Height Garden](widgets/cube-gardens) | Grow a skyline of boxwood hedges so every view matches the clues around your garden. |
 | <img src="widgets/memory-lanterns/images/tile.webp" alt="" height="40"> | [Lantern Echo](widgets/memory-lanterns) | Light paper lanterns in pairs and see how few tries you need to clear the night sky. |
 | <img src="widgets/word-kiln/images/tile.webp" alt="" height="40"> | [Letter Kiln](widgets/word-kiln) | Build words from seven glowing clay tiles and earn glaze points before the tiles crack. |
+| <img src="widgets/lift-rounds/images/tile.webp" alt="" height="40"> | [Lift Rounds](widgets/lift-rounds) | Run an old hotel’s only lift and get six guests to their floors in the shortest possible distance. |
 | <img src="widgets/mobile-poise/images/tile.webp" alt="" height="40"> | [Mobile Poise](widgets/mobile-poise) | Balance a hanging sculpture by choosing where to hang each brightly colored weight. |
 | <img src="widgets/tower-patience/images/tile.webp" alt="" height="40"> | [Moth Patience](widgets/tower-patience) | Guide 36 illustrated moths to four lamps in a quiet game of solitaire on deep indigo. |
 | <img src="widgets/shadow-caster/images/tile.webp" alt="" height="40"> | [Shadow Match](widgets/shadow-caster) | Arrange painted wooden blocks in a miniature theatre until their shadows fill the outline on the plaster wall. |
@@ -435,6 +460,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/draft-quota/images/tile.webp" alt="" height="40"> | [Draft Pace](widgets/draft-quota) | Turn your novel’s deadline into a daily word goal that adjusts as you write. |
 | <img src="widgets/library-due/images/tile.webp" alt="" height="40"> | [Due Slips](widgets/library-due) | Keep your household’s library loans together in a vintage book pocket. |
 | <img src="widgets/finish-by/images/tile.webp" alt="" height="40"> | [Finish Line](widgets/finish-by) | Turn a book deadline into a daily page target that adjusts as you read. |
+| <img src="widgets/sentence-rhythm/images/tile.webp" alt="" height="40"> | [Sentence Rhythm](widgets/sentence-rhythm) | Turn a draft into a piano roll and spot stretches where the sentences sound alike. |
 | <img src="widgets/submission-tracker/images/tile.webp" alt="" height="40"> | [Submissions](widgets/submission-tracker) | Keep track of the poems and stories you’ve sent to magazines and see when it’s time to follow up. |
 
 ### Science & Math
@@ -444,6 +470,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/lab-dilution/images/tile.webp" alt="" height="40"> | [Dilution Bench](widgets/lab-dilution) | Find how much stock and water or buffer you need for a dilution. |
 | <img src="widgets/flash-to-thunder/images/tile.webp" alt="" height="40"> | [Flash Count](widgets/flash-to-thunder) | Time the gap between lightning and thunder from indoors to estimate how far away a strike was. |
 | <img src="widgets/decay-clock/images/tile.webp" alt="" height="40"> | [Isotope Shelf](widgets/decay-clock) | Track the remaining activity of a sample on a yellow-and-black decay meter. |
+| <img src="widgets/error-bars/images/tile.webp" alt="" height="40"> | [Replicate Lab](widgets/error-bars) | Compare replicates across up to six named groups in a journal-style dot plot and copy the results as a table. |
 | <img src="widgets/mohs-detective/images/tile.webp" alt="" height="40"> | [Scratch Kit](widgets/mohs-detective) | Use simple scratch tests, streak color and luster to explore 30 possible minerals and keep a dated collection of finds. |
 | <img src="widgets/sig-fig-lens/images/tile.webp" alt="" height="40"> | [Sig Figs](widgets/sig-fig-lens) | See which digits count in a chemistry measurement and practise rounding on a red-pen-marked exam paper. |
 | <img src="widgets/pendulum-length/images/tile.webp" alt="" height="40"> | [Swing Lab](widgets/pendulum-length) | Time ten full swings of a pendulum and estimate gravity from one trial or a whole set. |
@@ -474,6 +501,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/chmod-breakers/images/tile.webp" alt="" height="40"> | [Permission Breakers](widgets/chmod-breakers) | Flip switches to see how a three-digit chmod mode translates into file permissions. |
 | <img src="widgets/preflight-card/images/tile.webp" alt="" height="40"> | [Preflight Card](widgets/preflight-card) | Keep a reusable release checklist for each project and see at a glance whether you’re ready to ship. |
 | <img src="widgets/status-hotel/images/tile.webp" alt="" height="40"> | [Status Hotel](widgets/status-hotel) | Look up HTTP responses on a hotel key rack and keep the last code you opened on your Dock. |
+| <img src="widgets/version-turnstile/images/tile.webp" alt="" height="40"> | [Version Turnstile](widgets/version-turnstile) | See which releases fit a version range and why the others stop at the gate. |
 
 ### Time
 
@@ -525,6 +553,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="widgets/air-theremin/images/tile.webp" alt="" height="40"> | [Air Theremin](widgets/air-theremin) | Play three octaves with your mouse on a wooden theremin with chrome antennas and a glowing green tuning eye. |
 | <img src="widgets/iron-filings/images/tile.webp" alt="" height="40"> | [Iron Filings](widgets/iron-filings) | Arrange magnets under cream paper and watch dark iron filings trace the field on a wooden workbench. |
 | <img src="widgets/mirror-scope/images/tile.webp" alt="" height="40"> | [Mirror Scope](widgets/mirror-scope) | Turn a pocket kaleidoscope with your scroll wheel and watch translucent pieces tumble into a new pattern. |
+| <img src="widgets/petri-bloom/images/tile.webp" alt="" height="40"> | [Petri Bloom](widgets/petri-bloom) | Grow spots, stripes and branching patterns in a glass dish with a Gray–Scott reaction-diffusion simulation. |
 | <img src="widgets/porch-chime/images/tile.webp" alt="" height="40"> | [Porch Chime](widgets/porch-chime) | Brush seven hanging tubes to play a tune on a summer porch, or let a soft breeze play for you. |
 | <img src="widgets/soap-film/images/tile.webp" alt="" height="40"> | [Soap Film](widgets/soap-film) | Stir a rainbow soap film in a wire loop and see how long it lasts before it pops. |
 | <img src="widgets/steel-cradle/images/tile.webp" alt="" height="40"> | [Steel Cradle](widgets/steel-cradle) | Five mirror-polished balls hang on fine wires from a black lacquer frame, ready for a pull. |
@@ -533,6 +562,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 | | Name | What it is |
 |---|---|---|
+| <img src="widgets/leave-chain/images/tile.webp" alt="" height="40"> | [Leave Chain](widgets/leave-chain) | Work back from your arrival time, with room for every walk, wait and last-minute search for keys. |
 | <img src="widgets/parked-spot/images/tile.webp" alt="" height="40"> | [Parked Spot](widgets/parked-spot) | Remember where you parked and how much paid time you have left. |
 | <img src="widgets/pass-breakeven/images/tile.webp" alt="" height="40"> | [Pass Breakeven](widgets/pass-breakeven) | Punch a railway ticket as you ride and see whether a pass would save you money. |
 | <img src="widgets/plug-types/images/tile.webp" alt="" height="40"> | [Plug Types](widgets/plug-types) | Compare your plug with a destination socket before you pack. |
@@ -562,6 +592,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | | Name | What it is |
 |---|---|---|
 | <img src="widgets/fireball-log/images/tile.webp" alt="" height="40"> | [Fireball Log](widgets/fireball-log) | Browse the latest bright meteors in a little wooden specimen cabinet. |
+| <img src="widgets/heat-flag/images/tile.webp" alt="" height="40"> | [Heat Flag](widgets/heat-flag) | Turn a handheld meter reading into a heat index on a worksite pennant and keep a daily log for your crew. |
 | <img src="widgets/light-mail/images/tile.webp" alt="" height="40"> | [Light Mail](widgets/light-mail) | Send a pretend letter at light speed and feel the distance from Earth to another world. |
 | <img src="widgets/metar-strip/images/tile.webp" alt="" height="40"> | [Metar Strip](widgets/metar-strip) | Study a real airport weather report one group at a time on a printed strip in a cockpit-style holder. |
 | <img src="widgets/pressure-swing/images/tile.webp" alt="" height="40"> | [Pressure Swing](widgets/pressure-swing) | Follow your town’s sea level pressure and pin observations to compare with the weather later. |
@@ -611,6 +642,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 | | Name | What it is |
 |---|---|---|
+| <img src="skins/tortoise-acetate/images/dock.webp" alt="" height="40"> | [Amber Acetate](skins/tortoise-acetate) | Give your Dock the gloss of tortoiseshell-pattern acetate, with deep coffee lenses and a honey glow that follows each rim. |
 | <img src="skins/croc-emboss/images/dock.webp" alt="" height="40"> | [Croc Emboss](skins/croc-emboss) | Bottle-green leather wraps the Dock in a pressed crocodile pattern with polished brass corners. |
 | <img src="skins/dalmatian-china/images/dock.webp" alt="" height="40"> | [Dalmatian Spots](skins/dalmatian-china) | A glossy white Dock pairs playful black spots with tiny stitched red collars. |
 | <img src="skins/giraffe-patches/images/dock.webp" alt="" height="40"> | [Giraffe Patches](skins/giraffe-patches) | Cream seams weave through caramel hide, with a light toffee patch for each widget. |
@@ -640,6 +672,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/coffered-vault/images/dock.webp" alt="" height="40"> | [Coffered Vault](skins/coffered-vault) | A classical ceiling unfolds along your Dock in warm grey stone, with a patch of golden sunlight that follows you from tile to tile. |
 | <img src="skins/thatch-roof/images/dock.webp" alt="" height="40"> | [Deep Thatch](skins/thatch-roof) | A golden reed cottage roof turns each Dock tile into a little timber window. |
 | <img src="skins/front-doors/images/dock.webp" alt="" height="40"> | [Front Doors](skins/front-doors) | Turn your Dock into a street of glossy navy doors with brass fittings and a glimpse of warm hall light. |
+| <img src="skins/gauged-brick/images/dock.webp" alt="" height="40"> | [Gauged Arches](skins/gauged-brick) | A warm red brick wall frames each Dock tile in pale limestone and a course of hand-cut bricks. |
 | <img src="skins/log-cabin/images/dock.webp" alt="" height="40"> | [Log Cabin](skins/log-cabin) | A wall of peeled pine logs gives each Dock tile a pale, planed face with a live bark edge. |
 | <img src="skins/standing-seam/images/dock.webp" alt="" height="40"> | [Seam Roof](skins/standing-seam) | A soft mint copper roof wraps the Dock, with rain that washes the folds back to bright copper. |
 | <img src="skins/tufted-chesterfield/images/dock.webp" alt="" height="40"> | [Tufted Leather](skins/tufted-chesterfield) | Dress your Dock in glossy oxblood leather with deep diamond folds, covered buttons and rolled arms edged in antique brass. |
@@ -673,8 +706,10 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 |---|---|---|
 | <img src="skins/baroque-giltwood/images/dock.webp" alt="" height="40"> | [Baroque Giltwood](skins/baroque-giltwood) | Deep oxblood damask and carved gold frames turn your Dock into an old gallery wall. |
 | <img src="skins/buon-fresco/images/dock.webp" alt="" height="40"> | [Buon Fresco](skins/buon-fresco) | A strip of sandy lime plaster brings the colours of an old fresco back to life under your pointer. |
+| <img src="skins/colour-field/images/dock.webp" alt="" height="40"> | [Colour Field](skins/colour-field) | Soft blocks of rust and plum float on a deep maroon ground and warm to orange under your pointer. |
 | <img src="skins/cubist-facets/images/dock.webp" alt="" height="40"> | [Cubist Facets](skins/cubist-facets) | Overlapping planes of sand, umber and slate grey turn your Dock into a small Cubist painting. |
 | <img src="skins/impasto-swirl/images/dock.webp" alt="" height="40"> | [Impasto Swirl](skins/impasto-swirl) | Cobalt and ochre brushstrokes curl around warm cream tiles spread smooth with a palette knife. |
+| <img src="skins/poured-enamel/images/dock.webp" alt="" height="40"> | [Poured Enamel](skins/poured-enamel) | Glossy black enamel loops across raw beige canvas, with a few splashes of red and yellow along the edges. |
 | <img src="skins/rococo-stucco/images/dock.webp" alt="" height="40"> | [Rococo Stucco](skins/rococo-stucco) | A powder-blue salon wall frames each Dock tile in white plaster, with a touch of gold leaf under the pointer. |
 | <img src="skins/tubular-modern/images/dock.webp" alt="" height="40"> | [Tubular Modern](skins/tubular-modern) | A furniture-inspired Dock pairs taut black canvas and bent chrome tubing with a warm grey woven base. |
 
@@ -687,12 +722,16 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/cloud-brocade/images/dock.webp" alt="" height="40"> | [Cloud Brocade](skins/cloud-brocade) | A yunjin-inspired Dock wraps deep-red satin panels in jade and gold cloud scrolls. |
 | <img src="skins/adras-ikat/images/dock.webp" alt="" height="40"> | [Flame Ikat](skins/adras-ikat) | Flame Ikat wraps your Dock in white silk and cotton with feathered flames inspired by Uzbek adras. |
 | <img src="skins/kanoko-shibori/images/dock.webp" alt="" height="40"> | [Kanoko Knots](skins/kanoko-shibori) | Coral-red silk wraps the Dock in raised cream diamonds with dark coral centres, leaving a smooth ivory window for each tile. |
+| <img src="skins/jamdani-muslin/images/dock.webp" alt="" height="40"> | [Muslin Air](skins/jamdani-muslin) | A sheer off-white cotton scarf brings the geometric flowers of Bengali jamdani to your Dock in white and soft gold. |
+| <img src="skins/shyrdak-inlay/images/dock.webp" alt="" height="40"> | [Shyrdak Scrolls](skins/shyrdak-inlay) | Inspired by Kyrgyz shyrdak rugs, this Dock pairs walnut felt with cream horn scrolls that trade colours under the pointer. |
 | <img src="skins/nishijin-obi/images/dock.webp" alt="" height="40"> | [Tied Obi](skins/nishijin-obi) | A midnight-blue obi wraps your Dock in gold hexagons and ties a persimmon braid around each folded silk panel. |
 
 ### Ceramics & Tile
 
 | | Name | What it is |
 |---|---|---|
+| <img src="skins/buncheong-brush/images/dock.webp" alt="" height="40"> | [Buncheong Brush](skins/buncheong-brush) | Inspired by Korean buncheong pottery, this Dock pairs grey-green glazed clay with sweeping strokes of white slip. |
+| <img src="skins/cameo-relief/images/dock.webp" alt="" height="40"> | [Cameo Relief](skins/cameo-relief) | Matte dusty blue stoneware frames each tile with raised white acanthus leaves and beads. |
 | <img src="skins/cement-encaustic/images/dock.webp" alt="" height="40"> | [Cement Encaustic](skins/cement-encaustic) | Matte chalk tiles carry a repeating floor pattern of ochre, slate and brick that turns under the pointer. |
 | <img src="skins/fishscale-glaze/images/dock.webp" alt="" height="40"> | [Fishscale Glaze](skins/fishscale-glaze) | Overlapping teal ceramic fans frame smooth ink-teal plaques, with a ripple of jade wherever you point. |
 | <img src="skins/penny-rounds/images/dock.webp" alt="" height="40"> | [Penny Rounds](skins/penny-rounds) | A vintage bathroom floor for your Dock, with soft mint rings in a field of white porcelain and a flash of coral under the pointer. |
@@ -724,6 +763,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/induction-rings/images/dock.webp" alt="" height="40"> | [Cooktop Glass](skins/induction-rings) | Turn your Dock into a black ceramic cooktop with a brushed steel rim and heating zones that glow under the glass. |
 | <img src="skins/raviolo-press/images/dock.webp" alt="" height="40"> | [Fresh Ravioli](skins/raviolo-press) | A sheet of pale yellow pasta dusted with semolina gives every widget its own plump raviolo. |
 | <img src="skins/tinned-fish/images/dock.webp" alt="" height="40"> | [Key Tins](skins/tinned-fish) | Key Tins turns each widget into a little silver sardine tin on a striped teal paper wrap. |
+| <img src="skins/urushi-bento/images/dock.webp" alt="" height="40"> | [Lacquer Bento](skins/urushi-bento) | A glossy black bento box gives each widget its own vermilion-lined compartment, inspired by Japanese urushi lacquerwork. |
 | <img src="skins/seasoned-skillet/images/dock.webp" alt="" height="40"> | [Seasoned Skillet](skins/seasoned-skillet) | A matte black cast iron griddle gives each widget a sunken well that warms under the pointer. |
 | <img src="skins/speckled-enamel/images/dock.webp" alt="" height="40"> | [Speckled Enamel](skins/speckled-enamel) | Glossy white enamel, fine blue-grey speckles and a rounded navy rim give the Dock the familiar look of old kitchenware. |
 | <img src="skins/steeping-sachets/images/dock.webp" alt="" height="40"> | [Steeping Sachets](skins/steeping-sachets) | A row of pale gauze tea bags steeps to amber on a torn kraft paper wrapper. |
@@ -738,6 +778,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/khokhloma-lacquer/images/dock.webp" alt="" height="40"> | [Khokhloma Lacquer](skins/khokhloma-lacquer) | Flowing gold and vermilion grasses wrap the Dock in the gloss of traditional Russian black lacquerware. |
 | <img src="skins/loomed-beads/images/dock.webp" alt="" height="40"> | [Loomed Beads](skins/loomed-beads) | A turquoise glass bead band wraps dark suede tiles in stepped stripes of white and coral. |
 | <img src="skins/mizuhiki-cord/images/dock.webp" alt="" height="40"> | [Mizuhiki Cords](skins/mizuhiki-cord) | White folded paper and fine red and gold cords dress the Dock like a Japanese celebration gift. |
+| <img src="skins/foil-crackers/images/dock.webp" alt="" height="40"> | [Party Foil](skins/foil-crackers) | A festive cracker wraps your Dock in crinkled emerald foil with crisp white labels and a little gold confetti. |
 | <img src="skins/pysanka-wax/images/dock.webp" alt="" height="40"> | [Pysanka Wax](skins/pysanka-wax) | Pysanka Wax brings the fine ivory lines and layered dyes of Ukrainian wax-resist eggs to a glossy, round-ended Dock. |
 
 ### Food
@@ -774,10 +815,12 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 |---|---|---|
 | <img src="skins/amber-resin/images/dock.webp" alt="" height="40"> | [Amber Drop](skins/amber-resin) | Polished honey amber fades into deep cognac around each tile, with tiny air bubbles and sunburst fractures caught in the resin. |
 | <img src="skins/emerald-step/images/dock.webp" alt="" height="40"> | [Emerald Setting](skins/emerald-step) | Each tile becomes a step-cut emerald held by four gold claws on a dove-grey suede tray. |
+| <img src="skins/gold-filigree/images/dock.webp" alt="" height="40"> | [Filigree Scroll](skins/gold-filigree) | Gold wire curls around ivory enamel plaques to give the Dock an open, lacy edge. |
 | <img src="skins/carved-jade/images/dock.webp" alt="" height="40"> | [Jade Ring](skins/carved-jade) | One long piece of polished jade fades from creamy white to apple green, with soft patches of russet at each tip. |
 | <img src="skins/shell-inlay/images/dock.webp" alt="" height="40"> | [Nacre Inlay](skins/shell-inlay) | Glossy black lacquer, slim brass lines and hand-cut mother-of-pearl give the Dock the look of a fine inlaid box. |
 | <img src="skins/white-opal/images/dock.webp" alt="" height="40"> | [Opal Fire](skins/white-opal) | A milky white opal Dock catches green, blue and orange light as you move from tile to tile. |
 | <img src="skins/pearl-strand/images/dock.webp" alt="" height="40"> | [Pearl Strand](skins/pearl-strand) | Gathered oyster-pink satin cradles ivory panels edged with a single strand of pearls. |
+| <img src="skins/turquoise-silver/images/dock.webp" alt="" height="40"> | [Stamped Silver](skins/turquoise-silver) | A silver cuff wraps your Dock in hand-stamped crescents and dots, with a pair of veined turquoise stones on every tile. |
 
 ### Geometry & Minimal
 
@@ -786,7 +829,9 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/zip-line/images/dock.webp" alt="" height="40"> | [Coral Zipper](skins/zip-line) | A matte black fabric pouch wraps the Dock, with a gunmetal zipper on each pocket and a flash of coral inside. |
 | <img src="skins/guilloche-rosette/images/dock.webp" alt="" height="40"> | [Engraved Rosettes](skins/guilloche-rosette) | Pale sea-green waves and cream cartouches give your Dock the fine engraved detail of an old certificate. |
 | <img src="skins/meander-key/images/dock.webp" alt="" height="40"> | [Meander Key](skins/meander-key) | A honed black stone Dock with bronze Greek keys that march around each plaque in pale gold. |
+| <img src="skins/sundial-niches/images/dock.webp" alt="" height="40"> | [Plaster Niches](skins/sundial-niches) | Hard sunlight cuts a sharp shadow into each square-edged recess in a chalk-white plaster wall. |
 | <img src="skins/perforated-steel/images/dock.webp" alt="" height="40"> | [Punched Mesh](skins/perforated-steel) | A single sheet of matte white powder-coated steel wraps the Dock, with warm amber light shining through staggered rows of round holes. |
+| <img src="skins/lenticular-ridge/images/dock.webp" alt="" height="40"> | [Ridge Shift](skins/lenticular-ridge) | A strip of cobalt and tangerine folds changes colour as you move along the Dock, like a tilting picture card. |
 | <img src="skins/milled-pocket/images/dock.webp" alt="" height="40"> | [Soft Pocket](skins/milled-pocket) | A rounded block of pale putty grey holds a row of shallow pockets that rise to meet your pointer. |
 | <img src="skins/single-line/images/dock.webp" alt="" height="40"> | [Unbroken Line](skins/single-line) | One fine black line curls around every tile on a warm off-white strip. |
 
@@ -794,10 +839,12 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 | | Name | What it is |
 |---|---|---|
+| <img src="skins/bubble-film/images/dock.webp" alt="" height="40"> | [Bubble Film](skins/bubble-film) | Soap bubbles press together along the Dock, with pink, aqua and lemon light caught in their shared walls. |
 | <img src="skins/fiber-optic/images/dock.webp" alt="" height="40"> | [Fiber Optic](skins/fiber-optic) | Fine glass fibres part around smoked lenses and carry violet and lime light to the tile you point at. |
 | <img src="skins/glass-block/images/dock.webp" alt="" height="40"> | [Glass Block](skins/glass-block) | Turn your Dock into a sunlit wall of pale aqua glass bricks set in white grout. |
 | <img src="skins/lighthouse-fresnel/images/dock.webp" alt="" height="40"> | [Lighthouse Fresnel](skins/lighthouse-fresnel) | Pale sea-green prisms and riveted brass turn your Dock into a lighthouse lens with a slow golden beam. |
 | <img src="skins/neon-bender/images/dock.webp" alt="" height="40"> | [Neon Bender](skins/neon-bender) | A single bent glass tube frames each tile against a wall of dark plum painted brick. |
+| <img src="skins/pressed-glass/images/dock.webp" alt="" height="40"> | [Pressed Glass](skins/pressed-glass) | Pale pink glass, a scalloped edge and tiny diamond cuts give the Dock the look of an old-fashioned sweet dish. |
 | <img src="skins/prism-bevel/images/dock.webp" alt="" height="40"> | [Prism Bevel](skins/prism-bevel) | A long slab of cut crystal holds dark glass tiles that catch a rainbow when you point at them. |
 | <img src="skins/sea-glass/images/dock.webp" alt="" height="40"> | [Sea Glass](skins/sea-glass) | Frosted sea glass fits together on pale sand, with a passing wash of water when you point at a tile. |
 
@@ -809,6 +856,8 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/cactus-ribs/images/dock.webp" alt="" height="40"> | [Cactus Ribs](skins/cactus-ribs) | A plump blue-green cactus wraps around the Dock, with little fans of ivory spines that blush rose as you pass. |
 | <img src="skins/clipped-boxwood/images/dock.webp" alt="" height="40"> | [Clipped Boxwood](skins/clipped-boxwood) | A neatly trimmed hedge of glossy boxwood leaves surrounds each widget with a square-cut pocket of shade. |
 | <img src="skins/ginkgo-pleats/images/dock.webp" alt="" height="40"> | [Ginkgo Pleats](skins/ginkgo-pleats) | Golden ginkgo leaves unfold in light along a pale butter-yellow Dock. |
+| <img src="skins/hydrangea-shift/images/dock.webp" alt="" height="40"> | [Hydrangea Drift](skins/hydrangea-shift) | A bed of powder blue and lilac hydrangeas surrounds milky white panels that bloom rose pink at the edges. |
+| <img src="skins/skeleton-leaf/images/dock.webp" alt="" height="40"> | [Lace Skeleton](skins/skeleton-leaf) | Fine brown leaf veins frame each widget on a warm cream Dock, with liquid gold that appears on hover. |
 | <img src="skins/leaf-veins/images/dock.webp" alt="" height="40"> | [Living Veins](skins/leaf-veins) | A single glossy tropical leaf stretches along your Dock, with lime light flowing through its veins. |
 | <img src="skins/pansy-velvet/images/dock.webp" alt="" height="40"> | [Pansy Velvet](skins/pansy-velvet) | Violet and plum pansies peek around dark velvet panels edged in saffron. |
 
@@ -816,6 +865,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 | | Name | What it is |
 |---|---|---|
+| <img src="skins/luggage-tags/images/dock.webp" alt="" height="40"> | [Baggage Tags](skins/luggage-tags) | Kraft luggage tags hang from a red waxed cord above a slowly moving rubber baggage belt. |
 | <img src="skins/deckchairs/images/dock.webp" alt="" height="40"> | [Beach Loungers](skins/deckchairs) | Cream canvas slings hang between turned teak dowels on a blue-and-white striped Dock. |
 | <img src="skins/highway-signs/images/dock.webp" alt="" height="40"> | [Road Signs](skins/highway-signs) | Turn your Dock into a highway gantry with green enamel signs against a dusk-blue sky. |
 | <img src="skins/steamer-trunk/images/dock.webp" alt="" height="40"> | [Steamer Trunk](skins/steamer-trunk) | Deep green waxed canvas, wooden slats and riveted brass give your Dock the look of a vintage ocean-liner trunk. |
@@ -852,6 +902,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | | Name | What it is |
 |---|---|---|
 | <img src="skins/damascus-billet/images/dock.webp" alt="" height="40"> | [Damascus Billet](skins/damascus-billet) | Broad, irregular layers of light steel and gunmetal glow with forge heat around the tile under your pointer. |
+| <img src="skins/guilloche-dial/images/dock.webp" alt="" height="40"> | [Guilloche Dial](skins/guilloche-dial) | A satin silver Dock with the interlacing waves and barleycorn engraving of a classic watch dial. |
 | <img src="skins/heatsink-fins/images/dock.webp" alt="" height="40"> | [Heatsink Fins](skins/heatsink-fins) | A deep-blue anodised aluminium heatsink carries matte black plates that glow at the edges as heat spreads through the fins. |
 | <img src="skins/stove-door/images/dock.webp" alt="" height="40"> | [Stove Door](skins/stove-door) | Turn your Dock into an old kitchen range with orange firelight peeking through black iron doors. |
 | <img src="skins/tin-ceiling/images/dock.webp" alt="" height="40"> | [Tin Ceiling](skins/tin-ceiling) | Soft cream paint wears through to grey metal on the raised details of this pressed-tin Dock. |
@@ -921,6 +972,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/ebru-marbling/images/dock.webp" alt="" height="40"> | [Ebru Marbling](skins/ebru-marbling) | Indigo, ochre and crimson curl around ivory bookplates in a Dock look inspired by ebru, the Turkish art of paper marbling. |
 | <img src="skins/kraft-parcel/images/dock.webp" alt="" height="40"> | [Kraft Parcel](skins/kraft-parcel) | Wrap your Dock in brown kraft paper with folded ends and white labels tied in red and white twine. |
 | <img src="skins/letterpress-bite/images/dock.webp" alt="" height="40"> | [Letterpress Bite](skins/letterpress-bite) | A square-cut strip of off-white cotton paper takes a fresh impression of vermilion ink wherever you hover. |
+| <img src="skins/quilled-coils/images/dock.webp" alt="" height="40"> | [Quilled Coils](skins/quilled-coils) | Tightly rolled strips of coloured paper give the Dock a scalloped edge, with four curls that unfurl around each cream card. |
 | <img src="skins/stamp-perforation/images/dock.webp" alt="" height="40"> | [Stamp Perforation](skins/stamp-perforation) | A faintly ruled slate blue album page holds a row of cream postage stamps, one for each Dock tile. |
 
 ### Places
@@ -978,6 +1030,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | | Name | What it is |
 |---|---|---|
 | <img src="skins/cord-pockets/images/dock.webp" alt="" height="40"> | [Corduroy Pockets](skins/cord-pockets) | Give your Dock a pair of ’70s cords with a caramel patch pocket for every tile. |
+| <img src="skins/floppy-box/images/dock.webp" alt="" height="40"> | [Floppy Disks](skins/floppy-box) | Turn your Dock into an early ’90s box of colorful floppy disks with metal shutters that spring open on hover. |
 | <img src="skins/macrame-frames/images/dock.webp" alt="" height="40"> | [Macrame Wall](skins/macrame-frames) | A 1970s wall hanging for your Dock, with cream cotton knots and natural linen against warm terracotta. |
 | <img src="skins/mixtape/images/dock.webp" alt="" height="40"> | [Mixtape](skins/mixtape) | Turn your Dock into a shelf of homemade ’80s cassettes on a silver-trimmed speaker grille. |
 | <img src="skins/mod-pods/images/dock.webp" alt="" height="40"> | [Mod Pods](skins/mod-pods) | Glossy tangerine plastic, moulded white pods and one hot pink pinstripe give your Dock a little 1960s space-age flair. |
@@ -991,6 +1044,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/android-shell/images/dock.webp" alt="" height="40"> | [Android Shell](skins/android-shell) | A satin-white ceramic Dock with fitted plates that lift to reveal a soft cyan glow. |
 | <img src="skins/cryo-sleep/images/dock.webp" alt="" height="40"> | [Cryo Bay](skins/cryo-sleep) | Turn your Dock into a friendly starship’s sleeper bay, with a frosted window for every tile. |
 | <img src="skins/hard-light/images/dock.webp" alt="" height="40"> | [Hard Light](skins/hard-light) | Each widget rests on a translucent slab of pale cyan light held between two chrome emitters. |
+| <img src="skins/living-hull/images/dock.webp" alt="" height="40"> | [Living Hull](skins/living-hull) | A blue-green shell wraps the Dock in gently breathing chambers with a pearly plum sheen. |
 | <img src="skins/target-brackets/images/dock.webp" alt="" height="40"> | [Lock Brackets](skins/target-brackets) | Four amber brackets close around each tile like a spaceship’s targeting display. |
 | <img src="skins/memory-shards/images/dock.webp" alt="" height="40"> | [Memory Shards](skins/memory-shards) | A pearly archive console seats each Dock tile in a milled slot as a slab of frosted data crystal. |
 | <img src="skins/swarm-matter/images/dock.webp" alt="" height="40"> | [Nano Swarm](skins/swarm-matter) | Dark triangular metal scales lock together around smooth black plates and turn violet under your pointer. |
@@ -1004,6 +1058,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/boro-flasks/images/dock.webp" alt="" height="40"> | [Bench Glassware](skins/boro-flasks) | A dark soapstone bench holds flat, double-walled glass tiles filled with turquoise liquid. |
 | <img src="skins/element-cards/images/dock.webp" alt="" height="40"> | [Element Cards](skins/element-cards) | Turn your Dock into a strip of a periodic table wall chart, with glossy white enamel and colour-banded cells. |
 | <img src="skins/lightbox-film/images/dock.webp" alt="" height="40"> | [Film Lightbox](skins/lightbox-film) | A slim steel lightbox holds blue-black sheets of film behind your Dock tiles. |
+| <img src="skins/gel-bands/images/dock.webp" alt="" height="40"> | [Gene Lanes](skins/gel-bands) | A black tray of indigo gel turns each Dock tile into a sample well flanked by fluorescent green bands. |
 | <img src="skins/pulse-paper/images/dock.webp" alt="" height="40"> | [Pulse Paper](skins/pulse-paper) | Turn your Dock into a roll of rose-pink chart paper with a heartbeat that follows your pointer. |
 | <img src="skins/specimen-slides/images/dock.webp" alt="" height="40"> | [Specimen Slides](skins/specimen-slides) | A bright white slide tray holds clear glass tiles with frosted writing ends and square-edged cover slips. |
 
@@ -1012,6 +1067,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | | Name | What it is |
 |---|---|---|
 | <img src="skins/black-ice/images/dock.webp" alt="" height="40"> | [Black Ice](skins/black-ice) | A frozen lake at night runs the length of your Dock, with white air bubbles caught beneath the surface. |
+| <img src="skins/brain-coral/images/dock.webp" alt="" height="40"> | [Coral Maze](skins/brain-coral) | Pink and mint flow through the winding grooves of a pale brain coral dome when you point at a tile. |
 | <img src="skins/pancake-ice/images/dock.webp" alt="" height="40"> | [Pancake Ice](skins/pancake-ice) | Each widget rests on a white slab of sea ice in dark slate-teal water flecked with slush. |
 | <img src="skins/sailcloth-panels/images/dock.webp" alt="" height="40"> | [Sailcloth Seams](skins/sailcloth-panels) | Creamy woven sailcloth wraps the Dock, and each widget catches the wind like a small sail. |
 | <img src="skins/scallop-ribs/images/dock.webp" alt="" height="40"> | [Scallop Ribs](skins/scallop-ribs) | A peach and cream scallop shell wraps the Dock, with a pale oval for each widget and ribs that fan open under the pointer. |
@@ -1049,6 +1105,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/cumulus-pillows/images/dock.webp" alt="" height="40"> | [Cumulus Pillows](skins/cumulus-pillows) | Each widget rides a white cloud in a clear cornflower blue sky. |
 | <img src="skins/isobar-cells/images/dock.webp" alt="" height="40"> | [Isobar Cells](skins/isobar-cells) | A hand-drawn weather map of nowhere gives each widget a quiet eye of its own. |
 | <img src="skins/mackerel-sky/images/dock.webp" alt="" height="40"> | [Mackerel Sky](skins/mackerel-sky) | Rows of white clouds ripple across a powder-blue Dock, catching a little sunset wherever you point. |
+| <img src="skins/ripstop-kite/images/dock.webp" alt="" height="40"> | [Ripstop Kite](skins/ripstop-kite) | A tangerine and turquoise stunt kite stretches across your Dock, with a white sail for each widget. |
 | <img src="skins/slate-sundial/images/dock.webp" alt="" height="40"> | [Sundial Stone](skins/slate-sundial) | A pale honey limestone Dock gives each widget its own carved sundial with an upright bronze gnomon. |
 | <img src="skins/earth-shadow/images/dock.webp" alt="" height="40"> | [Twilight Bands](skins/earth-shadow) | A slim Dock in the colours of the sky opposite a sunset, with dark glass panes and a rising rose glow. |
 
@@ -1057,6 +1114,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | | Name | What it is |
 |---|---|---|
 | <img src="skins/diffraction-slide/images/dock.webp" alt="" height="40"> | [Diffraction Slide](skins/diffraction-slide) | Frosted glass slides sit in a pearly silver Dock that splits light into fans of colour. |
+| <img src="skins/field-lines/images/dock.webp" alt="" height="40"> | [Field Lines](skins/field-lines) | A sprinkle of fine iron filings on white card turns the Dock into a classroom magnet experiment. |
 | <img src="skins/reentry-tiles/images/dock.webp" alt="" height="40"> | [Heat Shield](skins/reentry-tiles) | Turn your Dock into the underside of a spacecraft, with matte black ceramic tiles that glow orange under the pointer. |
 | <img src="skins/moon-imprint/images/dock.webp" alt="" height="40"> | [Lunar Imprint](skins/moon-imprint) | A strip of pale moon dust holds a row of boot-tread impressions beneath a sliver of black sky. |
 | <img src="skins/meteorite-lattice/images/dock.webp" alt="" height="40"> | [Meteorite Lattice](skins/meteorite-lattice) | Three sets of straight silver plates cross a slab of dark iron framed by a rough, rusty crust. |
@@ -1071,6 +1129,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/clay-court/images/dock.webp" alt="" height="40"> | [Clay Court](skins/clay-court) | Turn your Dock into a brick-red tennis court with fresh brush marks and a deep green mesh windscreen. |
 | <img src="skins/grip-tape/images/dock.webp" alt="" height="40"> | [Grip Tape](skins/grip-tape) | Turn your Dock into a skateboard deck with sparkling black grip and a striped maple edge. |
 | <img src="skins/hoop-leather/images/dock.webp" alt="" height="40"> | [Pebbled Leather](skins/hoop-leather) | Warm orange grain and curved black rubber seams give your Dock the look of a basketball. |
+| <img src="skins/ring-ropes/images/dock.webp" alt="" height="40"> | [Ring Ropes](skins/ring-ropes) | Turn your Dock into a boxing gym with a little ring for every tile on one long stretch of canvas worn by footwork. |
 | <img src="skins/running-track/images/dock.webp" alt="" height="40"> | [Sprint Lanes](skins/running-track) | Turn your Dock into a finely speckled blue running track with a flash of lime on hover. |
 | <img src="skins/surf-resin/images/dock.webp" alt="" height="40"> | [Surf Resin](skins/surf-resin) | A sea-glass aqua surfboard for your Dock, with pale sand laminate and a wave of light that rolls along a poured coral rim. |
 
@@ -1080,6 +1139,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 |---|---|---|
 | <img src="skins/accordion-bellows/images/dock.webp" alt="" height="40"> | [Accordion Bellows](skins/accordion-bellows) | Red and black bellows open around pearly white tiles as you move along the Dock. |
 | <img src="skins/drum-shell/images/dock.webp" alt="" height="40"> | [Drum Heads](skins/drum-shell) | A champagne sparkle shell turns your Dock into a row of cream drumheads with polished chrome hoops. |
+| <img src="skins/lathed-cymbal/images/dock.webp" alt="" height="40"> | [Lathed Cymbal](skins/lathed-cymbal) | A sweep of golden light follows the grooves around each satin bronze plate. |
 | <img src="skins/marimba-bars/images/dock.webp" alt="" height="40"> | [Marimba Bars](skins/marimba-bars) | Polished rosewood bars hang from a red cord above dim brass tubes and bounce softly under your pointer. |
 | <img src="skins/road-case/images/dock.webp" alt="" height="40"> | [Road Case](skins/road-case) | Turn your Dock into a row of touring flight cases with bright aluminium rails and worn strips of white gaffer tape. |
 | <img src="skins/tweed-amp/images/dock.webp" alt="" height="40"> | [Tweed Amplifier](skins/tweed-amp) | Turn your Dock into a vintage guitar amp wrapped in striped amber tweed, with a tiny red pilot light and a grille for every tile. |
@@ -1104,6 +1164,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | | Name | What it is |
 |---|---|---|
 | <img src="skins/brulee-torch/images/dock.webp" alt="" height="40"> | [Caramel Crack](skins/brulee-torch) | A blue-tipped flame turns pale sugar into glossy, crackled caramel around the edges of your Dock tiles. |
+| <img src="skins/fluted-tart/images/dock.webp" alt="" height="40"> | [Fluted Tart](skins/fluted-tart) | Little rectangular lemon tarts sit on a flour-dusted strip of natural linen with a stitched hem. |
 | <img src="skins/drip-cake/images/dock.webp" alt="" height="40"> | [Ganache Drip](skins/drip-cake) | A close-up slice of strawberry buttercream with glossy berry drips and a border of overlapping buttercream shells. |
 | <img src="skins/liquorice-twist/images/dock.webp" alt="" height="40"> | [Liquorice Twist](skins/liquorice-twist) | Glossy black liquorice laces weave around matte sweet slabs with pink and lemon fondant layered between three black stripes at each cut end. |
 | <img src="skins/macaron-shells/images/dock.webp" alt="" height="40"> | [Macaron Shells](skins/macaron-shells) | Turn your Dock into a row of pastel macarons on pinstriped pastry paper. |
@@ -1136,6 +1197,7 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 
 | | Name | What it is |
 |---|---|---|
+| <img src="skins/ashlar-blocks/images/dock.webp" alt="" height="40"> | [Ashlar Blocks](skins/ashlar-blocks) | Turn your Dock into a golden sandstone wall with a hand-dressed block for each tile. |
 | <img src="skins/cane-webbing/images/dock.webp" alt="" height="40"> | [Cane Webbing](skins/cane-webbing) | Turn your Dock into a mid-century chair seat with open cane webbing, rounded beech hoops and cream linen pads. |
 | <img src="skins/cedar-shingles/images/dock.webp" alt="" height="40"> | [Cedar Shingles](skins/cedar-shingles) | A little cedar roof wraps the Dock in overlapping scallops, with a copper-flashed skylight for each tile. |
 | <img src="skins/charred-cedar/images/dock.webp" alt="" height="40"> | [Charred Cedar](skins/charred-cedar) | A yakisugi-inspired Dock with brushed black cedar planks and a faint ember glow in the cracks. |
@@ -1152,3 +1214,4 @@ Describe what you want to your agent: what the tile shows, what the popup does, 
 | <img src="skins/bogolan-mud/images/dock.webp" alt="" height="40"> | [Mud Cloth](skins/bogolan-mud) | A Dock inspired by Malian bogolan, with hand-painted patterns on warm ochre cotton. |
 | <img src="skins/kuba-raffia/images/dock.webp" alt="" height="40"> | [Raffia Velvet](skins/kuba-raffia) | A strip of woven straw with soft geometric borders inspired by Kuba raffia cloth from the Congo. |
 | <img src="skins/shweshwe-print/images/dock.webp" alt="" height="40"> | [Shweshwe Dots](skins/shweshwe-print) | A chocolate-brown Dock inspired by South African shweshwe cotton, with white dotted rosettes and terracotta pleats. |
+| <img src="skins/tatreez-stitch/images/dock.webp" alt="" height="40"> | [Tatreez Border](skins/tatreez-stitch) | Crimson and olive stitches honour Palestinian tatreez on a strip of natural, undyed linen. |

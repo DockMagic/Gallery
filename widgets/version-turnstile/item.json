@@ -1,0 +1,11 @@
+{
+ "slug": "version-turnstile",
+ "name": "Version Turnstile",
+ "kind": "widget",
+ "category": "Software Dev",
+ "complexity": 3,
+ "summary": "See which releases fit a version range and why the others stop at the gate.",
+ "style": "subway station turnstiles with enamel signs and paper tickets",
+ "animation": "Version tickets slide to the gate and either spin through or bump back once.",
+ "permissions": []
+}

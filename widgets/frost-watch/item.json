@@ -1,0 +1,15 @@
+{
+ "slug": "frost-watch",
+ "name": "Frost Watch",
+ "kind": "widget",
+ "category": "Gardening",
+ "complexity": 3,
+ "summary": "See which night to cover tender plants and how cold it could get.",
+ "style": "frosted greenhouse pane with ice ferns",
+ "animation": "Ice ferns grow across the pane according to the low, then stop.",
+ "permissions": [
+  "network:geocoding-api.open-meteo.com",
+  "network:api.open-meteo.com",
+  "notifications"
+ ]
+}

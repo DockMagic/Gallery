@@ -1,0 +1,11 @@
+{
+ "slug": "gel-bands",
+ "name": "Gene Lanes",
+ "kind": "skin",
+ "category": "Science & Medicine",
+ "complexity": 3,
+ "summary": "A black tray of indigo gel turns each Dock tile into a sample well flanked by fluorescent green bands.",
+ "style": "UV lab photograph, soft fluorescent bars",
+ "animation": "Side bands migrate at different speeds on hover and settle.",
+ "permissions": []
+}

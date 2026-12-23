@@ -1,0 +1,11 @@
+{
+ "slug": "gauged-brick",
+ "name": "Gauged Arches",
+ "kind": "skin",
+ "category": "Architecture & Interiors",
+ "complexity": 2,
+ "summary": "A warm red brick wall frames each Dock tile in pale limestone and a course of hand-cut bricks.",
+ "style": "Georgian masonry, orderly and warm",
+ "animation": "Window-light shadow slides very slowly across the wall.",
+ "permissions": []
+}

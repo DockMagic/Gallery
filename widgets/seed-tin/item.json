@@ -1,0 +1,11 @@
+{
+ "slug": "seed-tin",
+ "name": "Seed Tin",
+ "kind": "widget",
+ "category": "Gardening",
+ "complexity": 3,
+ "summary": "Keep track of your seed packets and see which ones to sow this year.",
+ "style": "illustrated seed packets in a dented biscuit tin",
+ "animation": "Packets tip forward one by one as I flick through them.",
+ "permissions": []
+}

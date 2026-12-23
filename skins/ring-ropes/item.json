@@ -1,0 +1,11 @@
+{
+ "slug": "ring-ropes",
+ "name": "Ring Ropes",
+ "kind": "skin",
+ "category": "Sport & Play",
+ "complexity": 3,
+ "summary": "Turn your Dock into a boxing gym with a little ring for every tile on one long stretch of canvas worn by footwork.",
+ "style": "old gym equipment, soft padding",
+ "animation": "Ropes bow and vibrate to rest.",
+ "permissions": []
+}

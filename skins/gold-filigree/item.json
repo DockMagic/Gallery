@@ -1,0 +1,11 @@
+{
+ "slug": "gold-filigree",
+ "name": "Filigree Scroll",
+ "kind": "skin",
+ "category": "Gems & Jewellery",
+ "complexity": 5,
+ "summary": "Gold wire curls around ivory enamel plaques to give the Dock an open, lacy edge.",
+ "style": "delicate wire and granulation craft",
+ "animation": "Wire spirals uncurl in sequence with a travelling highlight.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "commission-queue",
+ "name": "Commissions",
+ "kind": "widget",
+ "category": "Art & Photo",
+ "complexity": 3,
+ "summary": "Keep portrait jobs, deadlines, revisions and payments together on a miniature studio drying rack.",
+ "style": "painter's drying rack with little canvases",
+ "animation": "A canvas slides to its new shelf and gains a layer of paint.",
+ "permissions": [
+  "notifications"
+ ]
+}

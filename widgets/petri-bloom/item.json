@@ -1,0 +1,13 @@
+{
+ "slug": "petri-bloom",
+ "name": "Petri Bloom",
+ "kind": "widget",
+ "category": "Toys & Ambient",
+ "complexity": 5,
+ "summary": "Grow spots, stripes and branching patterns in a glass dish with a Gray–Scott reaction-diffusion simulation.",
+ "style": "Laboratory petri dish with stained agar",
+ "animation": "Patterns creep outward from each seed until they fill the dish.",
+ "permissions": [
+  "files.save"
+ ]
+}

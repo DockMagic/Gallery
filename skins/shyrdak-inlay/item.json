@@ -1,0 +1,11 @@
+{
+ "slug": "shyrdak-inlay",
+ "name": "Shyrdak Scrolls",
+ "kind": "skin",
+ "category": "Asian Textiles",
+ "complexity": 2,
+ "summary": "Inspired by Kyrgyz shyrdak rugs, this Dock pairs walnut felt with cream horn scrolls that trade colours under the pointer.",
+ "style": "thick matte felt with crisp positive and negative shapes",
+ "animation": "Colours trade places in a slow sweep around the hovered scrolls.",
+ "permissions": []
+}

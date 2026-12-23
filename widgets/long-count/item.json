@@ -1,0 +1,11 @@
+{
+ "slug": "long-count",
+ "name": "Long Count",
+ "kind": "widget",
+ "category": "History & Culture",
+ "complexity": 3,
+ "summary": "Explore a birthday or a day in history on two interlocking jade wheels set in red stucco.",
+ "style": "carved jade and red stucco with geometric ornament",
+ "animation": "Interlocking calendar wheels rotate to the date and stop together.",
+ "permissions": []
+}

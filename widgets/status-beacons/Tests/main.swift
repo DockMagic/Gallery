@@ -30,3 +30,26 @@ expect(!chart.alarm,"stale")
 expectEqual(sweep(0),1)
 expectEqual(sweep(5),-1)
 expectEqual(sweep(10),1)
+
+var storage = ChartStorage.idle
+expect(storage.payload(for:chart) == nil, "no writes before reading")
+storage = .reading
+expect(storage.payload(for:chart) == nil, "no writes during a read")
+expect(storage.restore(.failure(CocoaError(.fileReadUnknown))) == nil, "failed read")
+expect(storage == .failed && storage.payload(for:Chart()) == nil, "no overwrite after failed read")
+expect(storage.restore(.success("{")) == nil, "corrupt saved data")
+expect(storage == .failed && storage.payload(for:chart) == nil, "no overwrite after decode failure")
+let encoded = String(decoding:try! JSONEncoder().encode(chart),as:UTF8.self)
+let restored = storage.restore(.success(encoded))
+expectEqual(restored?.stations.first?.id,chart.stations.first?.id)
+expect(storage.payload(for:chart) != nil,"successful retry permits writing")
+var firstRun = ChartStorage.idle
+expectEqual(firstRun.restore(.success(nil))?.stations.count,0)
+expect(firstRun.payload(for:Chart()) != nil,"nil permits first save")
+
+let calm = BuoyMotion(time:0,trouble:false)
+let rough = BuoyMotion(time:0,trouble:true)
+expect(rough.angle > 3 * calm.angle,"larger roll")
+expect(BuoyMotion(time:1.2,trouble:true).angle < 0 && BuoyMotion(time:1.2,trouble:false).angle > 0,"faster roll")
+expect(BuoyMotion(time:1.4,trouble:false).lift > 1 && BuoyMotion(time:4.2,trouble:false).lift < -1,"gentle bob")
+expect(BuoyMotion(time:0.6,trouble:true).lift > 2,"trouble bob")

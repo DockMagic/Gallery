@@ -1,0 +1,11 @@
+{
+ "slug": "foil-crackers",
+ "name": "Party Foil",
+ "kind": "skin",
+ "category": "Festivals & Folklore",
+ "complexity": 2,
+ "summary": "A festive cracker wraps your Dock in crinkled emerald foil with crisp white labels and a little gold confetti.",
+ "style": "celebration wrapping",
+ "animation": "Ends snap apart and foil glimmers.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "floppy-box",
+ "name": "Floppy Disks",
+ "kind": "skin",
+ "category": "Retro Decades",
+ "complexity": 2,
+ "summary": "Turn your Dock into an early ’90s box of colorful floppy disks with metal shutters that spring open on hover.",
+ "style": "flat coloured plastic with brushed metal",
+ "animation": "Disk lifts and the spring shutter slides and snaps back.",
+ "permissions": []
+}

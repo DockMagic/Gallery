@@ -1,0 +1,11 @@
+{
+ "slug": "chord-spelling",
+ "name": "Chord Builder",
+ "kind": "widget",
+ "category": "Music Practice",
+ "complexity": 3,
+ "summary": "Practise spelling chords by seeing them on a staff, hearing them and finding their notes on a piano.",
+ "style": "ivory keys under a green banker's lamp",
+ "animation": "Keys press down in a quick upward arpeggio.",
+ "permissions": []
+}

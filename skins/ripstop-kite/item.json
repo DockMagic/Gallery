@@ -1,0 +1,11 @@
+{
+ "slug": "ripstop-kite",
+ "name": "Ripstop Kite",
+ "kind": "skin",
+ "category": "Sky & Weather",
+ "complexity": 3,
+ "summary": "A tangerine and turquoise stunt kite stretches across your Dock, with a white sail for each widget.",
+ "style": "sporty sheer nylon, bold blocks",
+ "animation": "Panel bows and hem flutters briefly.",
+ "permissions": []
+}

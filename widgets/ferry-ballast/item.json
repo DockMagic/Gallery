@@ -1,0 +1,11 @@
+{
+ "slug": "ferry-ballast",
+ "name": "Ferry Ballast",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 2,
+ "summary": "Take charge of a little car ferry and see how many tonnes you can load before she lists.",
+ "style": "1950s travel poster in flat blues and cream",
+ "animation": "The hull rocks toward the new balance and settles.",
+ "permissions": []
+}

@@ -1,0 +1,13 @@
+{
+ "slug": "heat-flag",
+ "name": "Heat Flag",
+ "kind": "widget",
+ "category": "Weather & Space",
+ "complexity": 2,
+ "summary": "Turn a handheld meter reading into a heat index on a worksite pennant and keep a daily log for your crew.",
+ "style": "Construction site signboard with stencil lettering",
+ "animation": "The pennant drops and unfurls in the new category colour.",
+ "permissions": [
+  "files.save"
+ ]
+}

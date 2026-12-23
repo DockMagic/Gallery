@@ -1,0 +1,11 @@
+{
+ "slug": "lathed-cymbal",
+ "name": "Lathed Cymbal",
+ "kind": "skin",
+ "category": "Stage & Music",
+ "complexity": 3,
+ "summary": "A sweep of golden light follows the grooves around each satin bronze plate.",
+ "style": "metallic percussion, anisotropic shine",
+ "animation": "A light wedge rotates around the grooves.",
+ "permissions": []
+}

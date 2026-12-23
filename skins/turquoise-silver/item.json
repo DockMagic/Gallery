@@ -1,0 +1,11 @@
+{
+ "slug": "turquoise-silver",
+ "name": "Stamped Silver",
+ "kind": "skin",
+ "category": "Gems & Jewellery",
+ "complexity": 2,
+ "summary": "A silver cuff wraps your Dock in hand-stamped crescents and dots, with a pair of veined turquoise stones on every tile.",
+ "style": "hand-stamped metal with natural stones",
+ "animation": "A polishing sweep brightens the hovered plate and its stones.",
+ "permissions": []
+}

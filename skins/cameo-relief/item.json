@@ -1,0 +1,11 @@
+{
+ "slug": "cameo-relief",
+ "name": "Cameo Relief",
+ "kind": "skin",
+ "category": "Ceramics & Tile",
+ "complexity": 5,
+ "summary": "Matte dusty blue stoneware frames each tile with raised white acanthus leaves and beads.",
+ "style": "neoclassical relief ware",
+ "animation": "Relief leaves unfurl sequentially around the frame.",
+ "permissions": []
+}

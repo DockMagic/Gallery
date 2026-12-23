@@ -1,0 +1,11 @@
+{
+ "slug": "bramble-luck",
+ "name": "Bramble Luck",
+ "kind": "widget",
+ "category": "Games",
+ "complexity": 1,
+ "summary": "Pick blackberries for seven outings and decide when to head home before the rain catches you.",
+ "style": "Old seed packet hedgerow illustration",
+ "animation": "Berries drop into the apron; a second cloud brings a brief rain shower.",
+ "permissions": []
+}

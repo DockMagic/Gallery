@@ -1,0 +1,11 @@
+{
+ "slug": "buncheong-brush",
+ "name": "Buncheong Brush",
+ "kind": "skin",
+ "category": "Ceramics & Tile",
+ "complexity": 3,
+ "summary": "Inspired by Korean buncheong pottery, this Dock pairs grey-green glazed clay with sweeping strokes of white slip.",
+ "style": "Korean slipware brushwork",
+ "animation": "A wet slip stroke sweeps around and dries.",
+ "permissions": []
+}

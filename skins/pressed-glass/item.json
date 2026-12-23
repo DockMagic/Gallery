@@ -1,0 +1,11 @@
+{
+ "slug": "pressed-glass",
+ "name": "Pressed Glass",
+ "kind": "skin",
+ "category": "Glass & Light",
+ "complexity": 3,
+ "summary": "Pale pink glass, a scalloped edge and tiny diamond cuts give the Dock the look of an old-fashioned sweet dish.",
+ "style": "vintage moulded glassware",
+ "animation": "Glints hop around the scalloped rim.",
+ "permissions": []
+}

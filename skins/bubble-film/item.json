@@ -1,0 +1,11 @@
+{
+ "slug": "bubble-film",
+ "name": "Bubble Film",
+ "kind": "skin",
+ "category": "Glass & Light",
+ "complexity": 4,
+ "summary": "Soap bubbles press together along the Dock, with pink, aqua and lemon light caught in their shared walls.",
+ "style": "airy iridescent film",
+ "animation": "The hovered bubble swells while film colours swirl.",
+ "permissions": []
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "hydrangea-shift",
+ "name": "Hydrangea Drift",
+ "kind": "skin",
+ "category": "Leaves & Flowers",
+ "complexity": 3,
+ "summary": "A bed of powder blue and lilac hydrangeas surrounds milky white panels that bloom rose pink at the edges.",
+ "style": "powdery petal mass, gentle pastel",
+ "animation": "Colour ripples floret to floret around the tile.",
+ "permissions": []
+}

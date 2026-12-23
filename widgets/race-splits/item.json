@@ -1,0 +1,13 @@
+{
+ "slug": "race-splits",
+ "name": "Race Splits",
+ "kind": "widget",
+ "category": "Fitness & Sport",
+ "complexity": 3,
+ "summary": "Turn a finish-time goal into a printable pace band and keep race day in sight on your Dock.",
+ "style": "race bib and perforated paper pace band",
+ "animation": "The pace band unrolls segment by segment.",
+ "permissions": [
+  "files.save"
+ ]
+}

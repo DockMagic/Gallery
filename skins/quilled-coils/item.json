@@ -1,0 +1,11 @@
+{
+ "slug": "quilled-coils",
+ "name": "Quilled Coils",
+ "kind": "skin",
+ "category": "Paper & Print",
+ "complexity": 5,
+ "summary": "Tightly rolled strips of coloured paper give the Dock a scalloped edge, with four curls that unfurl around each cream card.",
+ "style": "paper quilling craft",
+ "animation": "Corner coils unwind and rewind.",
+ "permissions": []
+}

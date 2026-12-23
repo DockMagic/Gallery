@@ -1,0 +1,11 @@
+{
+ "slug": "tatreez-stitch",
+ "name": "Tatreez Border",
+ "kind": "skin",
+ "category": "World Textiles",
+ "complexity": 3,
+ "summary": "Crimson and olive stitches honour Palestinian tatreez on a strip of natural, undyed linen.",
+ "style": "counted-thread embroidery with exact crosses",
+ "animation": "Crosses are restitched one at a time around the hovered tile.",
+ "permissions": []
+}

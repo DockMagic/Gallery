@@ -1,0 +1,11 @@
+{
+ "slug": "sentence-rhythm",
+ "name": "Sentence Rhythm",
+ "kind": "widget",
+ "category": "Reading & Writing",
+ "complexity": 3,
+ "summary": "Turn a draft into a piano roll and spot stretches where the sentences sound alike.",
+ "style": "two-ink piano roll on score paper",
+ "animation": "Sentence bars resize smoothly as the text is edited.",
+ "permissions": []
+}
