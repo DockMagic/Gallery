@@ -199,9 +199,8 @@ struct Editor: View {
             field("Meaning",$model.deck.draft.meaning)
             field("Example sentence",$model.deck.draft.example)
             Picker("Voice",selection:$model.deck.draft.language) {
-                Text("Detect language").tag("")
-                ForEach(Array(Set(AVSpeechSynthesisVoice.speechVoices().map(\.language))).sorted(),id:\.self) { code in
-                    Text(Locale(identifier:"en").localizedString(forIdentifier:code) ?? code).tag(code)
+                ForEach([""]+Set(AVSpeechSynthesisVoice.speechVoices().map(\.language)).sorted(),id:\.self) { code in
+                    Text(code.isEmpty ? "Detect language" : Locale(identifier:"en").localizedString(forIdentifier:code) ?? code)
                 }
             }
             Spacer()

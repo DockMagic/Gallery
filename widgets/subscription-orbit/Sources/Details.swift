@@ -12,7 +12,7 @@ extension OrbitPopup {
                     state.book.reverse = value == .price || value == .monthly
                     state.save()
                 })) {
-                    ForEach(Order.allCases,id:\.self) { Text($0.rawValue).tag($0) }
+                    ForEach(Order.allCases,id:\.self) { Text($0.rawValue) }
                 }.frame(width:192)
                 Button { state.book.reverse.toggle(); state.save() } label: {
                     Image(systemName:b.reverse ? "arrow.down" : "arrow.up").frame(width:24,height:24)
@@ -167,7 +167,7 @@ extension OrbitPopup {
                         TextField(d.currency.unit == 1 ? "0" : "0.00",text:field(d,\.price)).textFieldStyle(.roundedBorder)
                         if book.plans.isEmpty {
                             Picker("Currency",selection:field(d,\.currency)) {
-                                ForEach(Currency.allCases,id:\.self) { Text($0.rawValue).tag($0) }
+                                ForEach(Currency.allCases,id:\.self) { Text($0.rawValue) }
                             }.labelsHidden().frame(width:84)
                         } else { Text(d.currency.rawValue) }
                     }
@@ -175,7 +175,7 @@ extension OrbitPopup {
                 GridRow {
                     Text("Cycle")
                     Picker("Cycle",selection:field(d,\.cycle)) {
-                        ForEach(Cycle.allCases,id:\.self) { Text($0.rawValue).tag($0) }
+                        ForEach(Cycle.allCases,id:\.self) { Text($0.rawValue) }
                     }.labelsHidden().pickerStyle(.segmented)
                 }
                 GridRow {
@@ -187,7 +187,7 @@ extension OrbitPopup {
                 GridRow {
                     Text("Category")
                     Picker("Category",selection:field(d,\.group)) {
-                        ForEach(Group.allCases,id:\.self) { Text($0.rawValue).tag($0) }
+                        ForEach(Group.allCases,id:\.self) { Text($0.rawValue) }
                     }.labelsHidden()
                 }
             }.padding(20).background(Color.deep,in:RoundedRectangle(cornerRadius:18))

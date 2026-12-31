@@ -63,7 +63,7 @@ struct Wheel:View {
                 let next = index + (drag.translation.height < 0 ? 1 : -1)
                 if years.indices.contains(next) { year = years[next] }
             })
-            .popover(isPresented:$picking) {
+            .flyout($picking) {
                 ScrollView {
                     LazyVGrid(columns:Array(repeating:GridItem(.fixed(65)),count:3)) {
                         ForEach(years.reversed(),id:\.self) { y in
@@ -117,7 +117,7 @@ struct Console:View {
             HStack {
                 Button { search = ""; countries = true } label:{
                     HStack { Text(t.country.isEmpty ? "Pick a country" : IndexBook.name(t.country)).lineLimit(1); Spacer(); Image(systemName:"chevron.down") }
-                }.popover(isPresented:$countries) { countryPicker }
+                }.flyout($countries) { countryPicker }
                 TextField("Local amount",text:field(\.amount)).well().frame(width:153)
                 Button(offline ? "Retry" : "Refresh") { m.fetch(t.country) }.disabled(t.country.isEmpty || loading)
             }

@@ -5,20 +5,24 @@ let brass = Color(red:0.94,green:0.74,blue:0.4)
 let ink = Color(red:0.20,green:0.095,blue:0.05)
 let patina = Color(red:0.08,green:0.33,blue:0.29)
 struct Walnut: View {
-    var body: some View {
-        Canvas { g,s in
-            let box = Path(CGRect(origin:.zero,size:s))
-            g.fill(box,with:.radialGradient(Gradient(colors:[Color(red:0.35,green:0.175,blue:0.095),ink,Color(red:0.11,green:0.047,blue:0.03)]),center:CGPoint(x:s.width/2,y:s.height*0.33),startRadius:0,endRadius:s.height*0.78))
-            for i in 0...Int(s.width/3) {
-                var p = Path()
-                for j in 0...24 {
-                    let x = Double(i*3)+sin(Double(j)*0.4+Double(i)*0.13)*3
-                    let pt = CGPoint(x:x,y:Double(j)*s.height/24)
-                    if j == 0 { p.move(to:pt) } else { p.addLine(to:pt) }
-                }
-                g.stroke(p,with:.color(i%3 == 0 ? brass.opacity(0.055) : .black.opacity(0.09)),lineWidth:1+sin(Double(i)))
+    func draw(_ g: GraphicsContext,_ s: CGSize) {
+        let box = Path(CGRect(origin:.zero,size:s))
+        let glow = Gradient(colors:[Color(red:0.35,green:0.175,blue:0.095),ink,Color(red:0.11,green:0.047,blue:0.03)])
+        g.fill(box,with:.radialGradient(glow,center:CGPoint(x:s.width/2,y:s.height*0.33),startRadius:0,endRadius:s.height*0.78))
+        for i in 0...Int(s.width/3) {
+            var p = Path()
+            for j in 0...24 {
+                let wave: Double = sin(Double(j)*0.4+Double(i)*0.13)
+                let x: Double = Double(i*3)+wave*3
+                let pt = CGPoint(x:x,y:CGFloat(j)*s.height/24)
+                if j == 0 { p.move(to:pt) } else { p.addLine(to:pt) }
             }
+            let grain: Color = i%3 == 0 ? brass.opacity(0.055) : .black.opacity(0.09)
+            g.stroke(p,with:.color(grain),lineWidth:1+sin(Double(i)))
         }
+    }
+    var body: some View {
+        Canvas { g,s in draw(g,s) }
     }
 }
 

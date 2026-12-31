@@ -18,20 +18,24 @@ struct Felt: View {
     var inset: CGFloat = 5
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: radius)
+        let thread: Color = color == milk || color == honey ? pine.opacity(0.38) : milk.opacity(0.62)
+        let stitch = StrokeStyle(lineWidth:1.2,lineCap:.round,dash:[3,4])
         shape.fill(color.gradient)
             .overlay {
                 Canvas { ctx, size in
                     var fuzz = Path()
                     for i in 0..<Int(size.width * size.height / 6) {
-                        let x = CGFloat((i*15485863)%10007)/10007 * size.width
-                        let y = CGFloat((i*i*17+i*211)%10009)/10009 * size.height
+                        let u: Int = (i*15485863)%10007, v: Int = (i*i*17+i*211)%10009
+                        let x: CGFloat = CGFloat(u)/10007 * size.width
+                        let y: CGFloat = CGFloat(v)/10009 * size.height
+                        let dy: CGFloat = i.isMultiple(of:2) ? 1 : -1
                         fuzz.move(to: CGPoint(x:x,y:y))
-                        fuzz.addLine(to: CGPoint(x:x+1.6,y:y+(i.isMultiple(of:2) ? 1 : -1)))
+                        fuzz.addLine(to: CGPoint(x:x+1.6,y:y+dy))
                     }
                     ctx.stroke(fuzz, with:.color(.white.opacity(0.075)), lineWidth:0.7)
                 }.clipShape(shape)
             }
-            .overlay(shape.inset(by: inset).stroke(color == milk || color == honey ? pine.opacity(0.38) : milk.opacity(0.62), style:StrokeStyle(lineWidth:1.2,lineCap:.round,dash:[3,4])))
+            .overlay(shape.inset(by: inset).stroke(thread, style:stitch))
             .shadow(color:.black.opacity(0.24),radius:1,y:2)
             .allowsHitTesting(false)
     }

@@ -277,11 +277,12 @@ private struct Grain: View {
                 }
             }
         } symbols: {
-            Canvas { g,size in
-                drawGrain(&g,size)
+            ForEach([0],id:\.self) { _ in
+                Canvas { g,size in
+                    drawGrain(&g,size)
+                }
+                .frame(width:width,height:height)
             }
-            .frame(width:width,height:height)
-            .tag(0)
         }
     }
 }

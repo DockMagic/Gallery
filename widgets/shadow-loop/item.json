@@ -1,0 +1,11 @@
+{
+ "slug": "shadow-loop",
+ "name": "Shadow Loop",
+ "kind": "widget",
+ "category": "Languages",
+ "complexity": 3,
+ "summary": "Listen to a sentence, repeat it aloud in the quiet gap, and build speed at your own pace.",
+ "style": "reel to reel tape machine",
+ "animation": "The spools turn during speech and gaps and halt on pause.",
+ "permissions": []
+}

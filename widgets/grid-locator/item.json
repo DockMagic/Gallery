@@ -1,0 +1,13 @@
+{
+ "slug": "grid-locator",
+ "name": "Grid Locator",
+ "kind": "widget",
+ "category": "Hobbies & Makers",
+ "complexity": 2,
+ "summary": "Turn a Maidenhead grid into an antenna bearing and pin each radio contact to a map centred on your station.",
+ "style": "Vintage QSL cards around an azimuthal map",
+ "animation": "An arc draws from home to the new contact and the arrow swings to the bearing.",
+ "permissions": [
+  "files.save"
+ ]
+}

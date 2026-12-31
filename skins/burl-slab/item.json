@@ -1,0 +1,11 @@
+{
+ "slug": "burl-slab",
+ "name": "Burl Slab",
+ "kind": "skin",
+ "category": "Wood & Stone",
+ "complexity": 3,
+ "summary": "A single piece of amber maple burl wraps around smoky resin pools that turn deep teal under your pointer.",
+ "style": "live-edge artisan slab",
+ "animation": "Teal pigment swirls slowly inside the hovered pool.",
+ "permissions": []
+}

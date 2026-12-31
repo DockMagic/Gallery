@@ -1,0 +1,11 @@
+{
+ "slug": "day-rate-blueprint",
+ "name": "Rate Blueprint",
+ "kind": "widget",
+ "category": "Freelance & Business",
+ "complexity": 2,
+ "summary": "Turn your yearly take-home goal into freelance day and hourly rates, then compare two ways to get there.",
+ "style": "architect's cyanotype blueprint with white dimension lines",
+ "animation": "Walls redraw to the new room sizes as the sliders move.",
+ "permissions": []
+}

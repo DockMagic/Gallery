@@ -118,7 +118,7 @@ struct Edition: View {
     }
     @ViewBuilder var editor: some View {
         field("Claim",\.title,88)
-        Picker("Answer",selection:$store.game.draft.fact) { Text("True").tag(true); Text("Myth").tag(false) }
+        Picker("Answer",selection:$store.game.draft.fact) { ForEach([true,false],id:\.self) { Text($0 ? "True" : "Myth") } }
             .pickerStyle(.segmented).onChange(of:store.game.draft.fact) { _,_ in store.save() }
         field("Explanation",\.why,136)
         Spacer(minLength:0)

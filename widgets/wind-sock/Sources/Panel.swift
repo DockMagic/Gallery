@@ -50,7 +50,7 @@ struct WindSockPopup:View {
                 Text("Wind Sock").font(.system(size:17,weight:.bold))
                 Spacer()
                 Picker("Units",selection:Binding(get:{data.unit},set:{model.settings.unit = $0})) {
-                    ForEach(UnitSpeed.allCases,id:\.self){ Text($0.rawValue).tag($0) }
+                    ForEach(UnitSpeed.allCases,id:\.self){ Text($0.rawValue) }
                 }.labelsHidden().pickerStyle(.segmented).frame(width:172)
             }
             if search {

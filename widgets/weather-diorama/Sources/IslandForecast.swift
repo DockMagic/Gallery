@@ -26,6 +26,10 @@ struct Face {
     var now:Double
     var stale:Bool { failure != nil || saved.age(now) >= 60 }
     var w:Weather? { saved.forecast?.current }
+    var climate:Climate {
+        guard let forecast = saved.forecast else { return .zero }
+        return forecast.climate(forecast.current,0)
+    }
     var status:String {
         if busy { return "Loading" }
         if failure != nil { return "Retry" }
@@ -77,7 +81,7 @@ struct IslandForecastTile: View {
     var body:some View {
         TimelineView(.periodic(from:.now,by:60)) { tick in
             let f = Face.snapshot(model,c.isPreview,c.previewState,c.previewExample,tick.date)
-            let s = f.w.map{ f.saved.forecast?.climate($0,0) ?? .zero } ?? .zero
+            let s = f.climate
             let width = c.size.width
             let height = c.size.height
             let tiny = width < 48 || height < 27

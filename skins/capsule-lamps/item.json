@@ -1,0 +1,11 @@
+{
+ "slug": "capsule-lamps",
+ "name": "Crew Capsules",
+ "kind": "skin",
+ "category": "Sci-Fi Interfaces",
+ "complexity": 1,
+ "summary": "A warm cream spaceship wall gives every Dock tile a raised capsule and a little orange lamp.",
+ "style": "soft rounded retro-future, matte cream, single accent",
+ "animation": "Pill lamps fill and drain with hover.",
+ "permissions": []
+}

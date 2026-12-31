@@ -324,10 +324,10 @@ struct Pages:View {
                     VStack(alignment:.leading,spacing:10) {
                         Text("Treatment record").font(.system(size:18,weight:.bold,design:.serif))
                 HStack { Picker("Pet",selection:$m.book.form.pet) {
-                    ForEach(m.book.pets,id:\.self){Text($0).tag($0)}
+                    ForEach(m.book.pets,id:\.self){Text($0)}
                 }; Image(systemName:"chevron.down").font(.caption).foregroundStyle(teal) }
                 HStack { Picker("Treatment",selection:$m.book.form.kind) {
-                    ForEach(["Flea drops","Worming","Vaccine","Other"],id:\.self){Text($0).tag($0)}
+                    ForEach(["Flea drops","Worming","Vaccine","Other"],id:\.self){Text($0)}
                 }; Image(systemName:"chevron.down").font(.caption).foregroundStyle(teal) }
                     }
                     Seat(size:52,kind:f.kind).padding(14).modifier(Ticket(color:Art(f.kind).color))
@@ -337,7 +337,7 @@ struct Pages:View {
                 HStack {
                     TextField("Vet’s interval",text:$m.book.form.interval)
                     Picker("Unit",selection:$m.book.form.unit){
-                        ForEach(Span.allCases,id:\.self){Text($0.rawValue).tag($0)}
+                        ForEach(Span.allCases,id:\.self){Text($0.rawValue)}
                     }.frame(width:120)
                     Image(systemName:"chevron.down").font(.caption).foregroundStyle(teal)
                 }.ruled()

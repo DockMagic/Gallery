@@ -58,7 +58,7 @@ struct Converter: View {
                     }
                 }.padding(.horizontal,10).frame(height:38).background(.white.opacity(0.75),in:RoundedRectangle(cornerRadius:8))
                 Picker("Input unit",selection:Binding(get:{r.unit},set:{book.edit(r.raw,$0)})) {
-                    ForEach(Units.allCases,id:\.self) { Text($0.rawValue).tag($0) }
+                    ForEach(Units.allCases,id:\.self) { Text($0.rawValue) }
                 }.labelsHidden().pickerStyle(.segmented)
                 HStack {
                     Text("Local date").fontWeight(.semibold)

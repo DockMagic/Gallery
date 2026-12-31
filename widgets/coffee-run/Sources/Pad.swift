@@ -104,7 +104,7 @@ struct Pad:View {
             if !run.groups.isEmpty {
                 HStack {
                     Picker("Fetched by",selection:Binding(get:{run.fetcher?.id},set:{model.run.runner = $0})) {
-                        ForEach(run.people) { p in Text(p.name).tag(Optional(p.id)) }
+                        ForEach(run.people,id:\.choice) { p in Text(p.name) }
                     }.lineLimit(1)
                 }.padding(.top,10)
                 HStack {

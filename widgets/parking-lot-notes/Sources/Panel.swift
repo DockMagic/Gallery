@@ -75,7 +75,7 @@ struct Panel:View {
                 .onAppear { focus = lot.assigning == nil ? .topic : .owner }
                 Picker("List",selection:Binding(get:{lane},set:{tab = $0})) {
                     ForEach(Lane.allCases,id:\.self) { item in
-                        Text("\(item.rawValue) \(lot.cars.filter{$0.lane == item}.count)").tag(item)
+                        Text("\(item.rawValue) \(lot.cars.filter{$0.lane == item}.count)")
                     }
                 }.labelsHidden().pickerStyle(.segmented)
                 .onAppear { if c.isPreview { tab = lane } }

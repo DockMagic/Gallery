@@ -1,0 +1,11 @@
+{
+ "slug": "grape-clear",
+ "name": "Clear Grape",
+ "kind": "skin",
+ "category": "Retro Decades",
+ "complexity": 3,
+ "summary": "A translucent grape-purple Dock with smoky buttons that light up like a see-through gadget from the late ’90s.",
+ "style": "candy translucent plastic, glossy highlights",
+ "animation": "Internal light reveals parts around the pressed panel.",
+ "permissions": []
+}

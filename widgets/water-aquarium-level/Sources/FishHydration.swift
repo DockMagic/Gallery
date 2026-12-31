@@ -169,7 +169,7 @@ struct Journal: View {
     }
     func hour(_ value:Binding<Int>,_ range:ClosedRange<Int>) -> some View {
         Picker("Hour",selection:value) {
-            ForEach(Array(range),id:\.self) { i in Text(String(format:"%02d:00",i)).tag(i) }
+            ForEach(Array(range),id:\.self) { i in Text(String(format:"%02d:00",i)) }
         }.labelsHidden().frame(width:72,height:26).background(.white,in:Capsule())
     }
 }

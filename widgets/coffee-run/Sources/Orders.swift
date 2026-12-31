@@ -16,6 +16,8 @@ struct Drink: Codable, Hashable {
 }
 struct Person: Codable, Equatable, Identifiable {
     var id = UUID()
+    /// The picker's value: nobody may be chosen yet.
+    var choice:UUID? { id }
     var name:String
     var usual:Drink
     var count:Int? = nil

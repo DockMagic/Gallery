@@ -1,0 +1,11 @@
+{
+ "slug": "fifths-compass",
+ "name": "Fifths Compass",
+ "kind": "widget",
+ "category": "Music Practice",
+ "complexity": 2,
+ "summary": "Turn a brass compass on a sea chart to explore major keys by ear and build a song one chord at a time.",
+ "style": "brass compass rose on a sea chart",
+ "animation": "The dial rotates and snaps to a key with a small overshoot.",
+ "permissions": []
+}

@@ -66,7 +66,7 @@ struct LedgerDate:View {
             Label(selection.formatted(.dateTime.locale(Locale(identifier:"en_US")).month().day().year()),systemImage:"calendar")
                 .font(.system(size:13,weight:.medium))
         }.buttonStyle(.plain).ruled().accessibilityLabel(title)
-        .popover(isPresented:$open) {
+        .flyout($open) {
             DatePicker(title,selection:$selection,in:dateOf(-719162)...dateOf(today),displayedComponents:.date)
                 .datePickerStyle(.graphical).padding().foregroundStyle(ink).background(paper)
                 .onChange(of:selection) { _,_ in open = false }

@@ -169,8 +169,7 @@ struct PaperTurn<Page:View>: View, Animatable {
                 g.fill(Path(rect),with:.color(ink.opacity(shade*lift)))
             }
         } symbols: {
-            front.tag(0)
-            back.tag(1)
+            ForEach([0,1],id:\.self) { $0 == 0 ? front : back }
         }.clipped()
     }
 }

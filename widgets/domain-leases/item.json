@@ -1,0 +1,14 @@
+{
+ "slug": "domain-leases",
+ "name": "Domain Leases",
+ "kind": "widget",
+ "category": "IT & Networks",
+ "complexity": 3,
+ "summary": "Keep client domains in a little filing drawer and see which renewal comes next.",
+ "style": "legal filing drawer with folded deeds and coloured ribbon tabs",
+ "animation": "The most urgent deed lifts out of the drawer when the popup opens.",
+ "permissions": [
+  "network:rdap.verisign.com",
+  "notifications"
+ ]
+}

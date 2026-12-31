@@ -154,8 +154,7 @@ struct Desk: View {
                 TextField("Child’s name or nickname",text:field(\.name)).entry()
                 TextField("Item to pack",text:field(\.item.name)).entry()
                 Picker("Schedule",selection:field(\.dated)) {
-                    Text("Weekly").tag(false)
-                    Text("One date").tag(true)
+                    ForEach([false,true],id:\.self) { Text($0 ? "One date" : "Weekly") }
                 }.pickerStyle(.segmented)
                 if d.dated {
                     DatePicker("School day",selection:field(\.date),displayedComponents:.date)

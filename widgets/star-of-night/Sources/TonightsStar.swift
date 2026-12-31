@@ -173,8 +173,7 @@ private struct Atlas:View {
                     label("WHERE TO LOOK")
                     Spacer()
                     Picker("Hemisphere",selection:Binding(get:{ southern },set:{journal.select($0)})) {
-                        Text("Northern").tag(false)
-                        Text("Southern").tag(true)
+                        ForEach([false,true],id:\.self) { Text($0 ? "Southern" : "Northern") }
                     }.labelsHidden().pickerStyle(.segmented).frame(width:174).disabled(loading)
                 }
                 Text(n.guide(south:southern)).frame(height:43,alignment:.leading)

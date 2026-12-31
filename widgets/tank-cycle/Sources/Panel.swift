@@ -196,7 +196,7 @@ struct Panel:View {
                 Picker("Weekday",selection:Binding(get:{rule.weekday},set:{n in
                     change{$0.draft?.repeatRule=RepeatRule(weekday:n)}
                 })){
-                    ForEach(1...7,id:\.self){n in Text(RepeatRule.weekdays[n]).tag(n)}
+                    ForEach(1...7,id:\.self){n in Text(RepeatRule.weekdays[n])}
                 }.pickerStyle(.menu)
             } else if mode==2 {
                 Stepper(rule.label,value:Binding(get:{rule.interval},set:{n in

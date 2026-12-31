@@ -108,8 +108,7 @@ struct Page:View {
                 Picker("Units",selection:Binding(get:{b.feet},set:{v in
                     if v != model.book.feet {model.book.switchUnits();model.save()}
                 })){
-                    Text("ft").tag(true)
-                    Text("m").tag(false)
+                    ForEach([true,false],id:\.self){Text($0 ? "ft" : "m")}
                 }.labelsHidden().pickerStyle(.segmented).frame(width:76)
             }.disabled(s.busy || (!c.isPreview && !model.loaded && s.error.isEmpty))
             HStack {

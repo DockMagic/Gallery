@@ -1,0 +1,11 @@
+{
+ "slug": "paint-tins",
+ "name": "Paint Tins",
+ "kind": "widget",
+ "category": "Home & Repairs",
+ "complexity": 3,
+ "summary": "Work out how much paint a room needs, find the tin mix with the least left over and keep the colour handy for touch-ups.",
+ "style": "isometric dollhouse room with paint tins and roller",
+ "animation": "A roller sweeps the chosen colour across the walls once.",
+ "permissions": []
+}

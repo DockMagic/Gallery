@@ -1,0 +1,8 @@
+{
+ "slug": "team-overlap",
+ "name": "Team Overlap",
+ "kind": "widget",
+ "category": "Office & Meetings",
+ "summary": "Who is at work now, across four time zones.",
+ "permissions": []
+}

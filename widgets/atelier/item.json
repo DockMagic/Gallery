@@ -1,0 +1,8 @@
+{
+ "slug": "atelier",
+ "name": "Atelier",
+ "kind": "widget",
+ "category": "Time",
+ "summary": "A mechanical clock with its gears turning.",
+ "permissions": []
+}

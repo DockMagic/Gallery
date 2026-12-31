@@ -1,0 +1,11 @@
+{
+ "slug": "watch-bridges",
+ "name": "Watch Bridges",
+ "kind": "skin",
+ "category": "Metal & Machines",
+ "complexity": 5,
+ "summary": "A mechanical watch opens across your Dock, with ruby-set bridges over slow gold wheels.",
+ "style": "exposed horology",
+ "animation": "Gear teeth turn steadily around the raised bridge.",
+ "permissions": []
+}

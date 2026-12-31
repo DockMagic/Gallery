@@ -151,7 +151,7 @@ struct Sheet:View {
                 Text(b.draft.issue ?? "Drag to focus   ·   Person at 3 m   ·   Mountains at 1 km   ·   ∞ Infinity")
                     .foregroundStyle(b.draft.issue == nil ? ice : gold).font(.system(size:12))
                 Picker("Sensor",selection:binding(\.sensor)) {
-                    ForEach(Sensor.allCases,id:\.self) { sensor in Text(sensor.rawValue).tag(sensor) }
+                    ForEach(Sensor.allCases,id:\.self) { sensor in Text(sensor.rawValue) }
                 }.pickerStyle(.segmented).labelsHidden()
                 HStack(spacing:12) {
                     field("Focal length (mm)",\.focal,"mm")

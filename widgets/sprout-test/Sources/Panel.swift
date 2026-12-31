@@ -177,8 +177,7 @@ struct Panel:View {
                     Sill(trial:showing ? j.latest : (j.active.first ?? j.latest),roots:c.isPreview ? 1 : book.growth).frame(width:108)
                 }
                 Picker("Journal",selection:Binding(get:{showing},set:{results = $0; growing = nil; error = ""})){
-                    Text("Tests (\(j.active.count))").tag(false)
-                    Text("Results").tag(true)
+                    ForEach([false,true],id:\.self){Text($0 ? "Results" : "Tests (\(j.active.count))")}
                 }.labelsHidden().pickerStyle(.segmented)
                 if book.unsaved {
                     HStack{Text("Changes unsaved. Check storage.").foregroundStyle(rust); action("Retry"){book.save()}}

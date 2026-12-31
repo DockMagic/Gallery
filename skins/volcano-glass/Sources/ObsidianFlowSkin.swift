@@ -113,7 +113,8 @@ struct ObsidianFlowSkin: DockSkin {
                     g.fill(inside,with:.color(.black.opacity(0.57)))
                     ridges.append(inside)
                     let fine = scar(x+span*0.015,span*0.92,d*(0.87+0.08*k),below,k)
-                    for (j,line) in (i%3 == 1 ? [lip,inside] : [lip,inside,fine]).enumerated() {
+                    let edges: [Path] = i%3 == 1 ? [lip,inside] : [lip,inside,fine]
+                    for (j,line) in edges.enumerated() {
                         let tint = j == 1 ? olive : silver
                         g.stroke(line,with:.linearGradient(Gradient(colors:[
                             tint.opacity(0.19),tint.opacity(0.06),tint.opacity(0.18),.clear]),

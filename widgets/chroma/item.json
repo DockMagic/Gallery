@@ -1,0 +1,8 @@
+{
+ "slug": "chroma",
+ "name": "Chroma",
+ "kind": "widget",
+ "category": "Creator",
+ "summary": "A colour palette with tints, shades and contrast.",
+ "permissions": []
+}

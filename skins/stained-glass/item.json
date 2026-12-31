@@ -1,0 +1,8 @@
+{
+ "slug": "stained-glass",
+ "name": "Stained Glass",
+ "kind": "skin",
+ "category": "Glass & Light",
+ "summary": "Leaded glass that lights up under the pointer.",
+ "permissions": []
+}

@@ -169,9 +169,7 @@ struct Desk:View {
                 if p.trip {
                     Text("Validity rule you checked")
                     Picker("Rule",selection:Binding(get:{p.rule ?? 0},set:{w.book.draft?.rule=$0;w.save()})){
-                        Text("Until return").tag(0)
-                        Text("+3 months").tag(3)
-                        Text("+6 months").tag(6)
+                        ForEach([0,3,6],id:\.self){Text($0==0 ? "Until return" : "+\($0) months")}
                     }.labelsHidden().pickerStyle(.segmented)
                 }
                 HStack {

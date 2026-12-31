@@ -12,18 +12,22 @@ struct Key:ButtonStyle{
     }
 }
 struct Wood:View{
-    var body:some View{
-        Canvas{ctx,s in
-            for i in 0..<Int(s.width){
-                var p=Path()
-                for j in 0...40{
-                    let x=Double(i)+sin(Double(i)/16+Double(j)/6)*2
-                    let q=CGPoint(x:x,y:s.height*Double(j)/40)
-                    if j==0{p.move(to:q)}else{p.addLine(to:q)}
-                }
-                ctx.stroke(p,with:.color(.black.opacity(i%92==0 ? 0.7:0.1+0.095*sin(Double(i)*23))),lineWidth:i%92==0 ? 3:1)
+    func draw(_ ctx:GraphicsContext,_ s:CGSize){
+        for i in 0..<Int(s.width){
+            var p=Path()
+            for j in 0...40{
+                let wave:Double=sin(Double(i)/16+Double(j)/6)
+                let x:Double=Double(i)+wave*2
+                let q=CGPoint(x:x,y:s.height*CGFloat(j)/40)
+                if j==0{p.move(to:q)}else{p.addLine(to:q)}
             }
-        }.background(sheen([Color(red:0.45,green:0.24,blue:0.13),Color(red:0.19,green:0.095,blue:0.06)]))
+            let seam=i%92==0
+            let shade:Double=seam ? 0.7:0.1+0.095*sin(Double(i)*23)
+            ctx.stroke(p,with:.color(.black.opacity(shade)),lineWidth:seam ? 3:1)
+        }
+    }
+    var body:some View{
+        Canvas{ctx,s in draw(ctx,s)}.background(sheen([Color(red:0.45,green:0.24,blue:0.13),Color(red:0.19,green:0.095,blue:0.06)]))
     }
 }
 struct Cupboard:View{
@@ -154,7 +158,7 @@ struct Cupboard:View{
                 VStack(alignment:.leading){Text("£ per day");field("Standing charge",\.charge,tariff(m.standing))}
                 VStack(alignment:.leading){
                     Text("Reading date")
-                    Button(stamp(b.when ?? day(now))){calendar=true}.popover(isPresented:$calendar){
+                    Button(stamp(b.when ?? day(now))){calendar=true}.flyout($calendar){
                         VStack{
                             DatePicker("Date",selection:Binding(get:{dateOf(b.when ?? day(now))},set:{b.when=day($0)}),in:dateOf(-25567)...Date(),displayedComponents:.date).datePickerStyle(.graphical).tint(brass).environment(\.locale,Locale(identifier:"en_GB"))
                             Button("Done"){calendar=false}

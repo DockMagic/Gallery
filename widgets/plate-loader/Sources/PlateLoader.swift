@@ -238,7 +238,7 @@ struct LoadPanel:View {
                 HStack {
                     Text("Bar")
                     Picker("Bar",selection:Binding(get:{r.bar},set:{ b in change{$0.bar = b} })) {
-                        ForEach(Rack.bars,id:\.self) { b in Text("\(b) "+(b == 45 ? "lb" : "kg")).tag(b) }
+                        ForEach(Rack.bars,id:\.self) { b in Text("\(b) "+(b == 45 ? "lb" : "kg")) }
                     }.labelsHidden().pickerStyle(.segmented)
                 }
                 VStack(spacing:7) {

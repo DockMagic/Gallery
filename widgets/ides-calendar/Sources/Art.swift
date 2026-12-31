@@ -189,7 +189,7 @@ struct Inscription:View {
             if smoothing {ctx.scaleBy(x:-1,y:1)}
             ctx.draw(pen,in:CGRect(x:smoothing ? -length:0,y:-thickness/2,width:length,height:thickness))
         } symbols: {
-            Stylus().frame(width:160,height:16).tag(0)
+            ForEach([0],id:\.self) {_ in Stylus().frame(width:160,height:16)}
         }.accessibilityLabel(lines.joined(separator:" "))
     }
 }

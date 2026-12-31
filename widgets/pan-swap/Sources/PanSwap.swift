@@ -237,12 +237,11 @@ private struct TinEditor:View {
                 Text(title).font(.system(size:17,weight:.bold,design:.serif)).foregroundStyle(color)
                 Spacer()
                 Picker("Units",selection:$tin.inches) {
-                    Text("cm").tag(false)
-                    Text("in").tag(true)
+                    ForEach([false,true],id:\.self) { Text($0 ? "in" : "cm") }
                 }.labelsHidden().pickerStyle(.segmented).frame(width:78)
             }
             Picker(title,selection:$tin.kind) {
-                ForEach(FormKind.allCases,id:\.self){ Text($0.rawValue).tag($0) }
+                ForEach(FormKind.allCases,id:\.self){ Text($0.rawValue) }
             }.labelsHidden().pickerStyle(.segmented)
             HStack {
                 field(tin.kind == .round ? "Diameter" : tin.kind == .square ? "Side" : "Length",$tin.a)

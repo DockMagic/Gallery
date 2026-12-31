@@ -92,8 +92,7 @@ struct Guide: View {
                     }
                 } else if loading { Text("Reading settings…") }
                 Picker("Units",selection:Binding(get:{s.f},set:{ v in change { $0.changeUnit(v) } })) {
-                    Text("°C").tag(false)
-                    Text("°F").tag(true)
+                    ForEach([false,true],id:\.self) { Text($0 ? "°F" : "°C") }
                 }.labelsHidden().pickerStyle(.segmented).frame(width:100).disabled(blocked)
             }
             HStack(spacing:20) {

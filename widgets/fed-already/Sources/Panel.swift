@@ -48,7 +48,7 @@ struct Panel:View {
                     HStack {
                         Text("Feeding as")
                         Picker("Feeding as",selection:Binding(get:{k.feeder ?? ""},set:{ name in store.edit{$0.selected = name} })) {
-                            ForEach(k.people,id:\.self) { Text($0).tag($0) }
+                            ForEach(k.people,id:\.self) { Text($0) }
                         }.labelsHidden().frame(width:155)
                         Spacer()
                         if k.late(now) { Label("Late",systemImage:"bell.fill").foregroundStyle(.orange) }

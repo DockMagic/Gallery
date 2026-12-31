@@ -1,0 +1,11 @@
+{
+ "slug": "punch-card",
+ "name": "Punch Card",
+ "kind": "skin",
+ "category": "Paper & Print",
+ "complexity": 3,
+ "summary": "A strip of buff card stock turns each Dock tile into a clipped-corner punch card with teal showing through the slots.",
+ "style": "retro data stationery",
+ "animation": "Border slots punch sequentially and light up.",
+ "permissions": []
+}
