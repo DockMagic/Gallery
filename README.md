@@ -7,6 +7,8 @@
 
 Each folder holds the Swift sources, a README with pictures, and `item.json` (name, category, permissions).
 
+Share your Dock, ask questions or request a Widget on r/DockMagic: https://www.reddit.com/r/DockMagic/
+
 ## Use one
 
 1. Connect your AI agent (Claude Code, Codex…) to DockMagic's MCP server.
